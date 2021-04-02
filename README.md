@@ -23,6 +23,7 @@ http://localhost:3000
 
 ## Available commands
 
+### Development
 Start the application in development mode with hot-reloading enabled
 ```bash
 npm start
@@ -31,12 +32,14 @@ or alternatively
 ```bash
 npm run start
 ```
----
+
+### Production
 Compile the source code with production optimizations
 ```bash
 npm run build
 ```
----
+
+### Eject from react-scripts
 Eject from the `react-scripts` development environment and gain complete control of the Webpack and Babel configurations.
 ```bash
 npm run eject
@@ -48,9 +51,9 @@ npm run eject
 - **build** contains the compiled source code
 - **node_modules** contains the project dependencies
 - **public** contains publicly available files such as index.html or manifest.json
-    - *index.html* is the file served by the development server and will house the application
+  - *index.html* is the file served by the development server and will house the application
 - **src** contains the project source code
-    - *index.js* mounts the react application to the index.html file
+  - *index.js* mounts the react application to the index.html file
 - *.gitattributes* holds git settings, especially about end-of-line normalization
 - *.gitignore* holds files and folders that will not be tracked by git
 - *package.json* describes project details, such as scripts and dependencies
