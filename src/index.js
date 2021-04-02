@@ -1,6 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
-import './scss/styles.css';
+import './scss/styles.scss';
 import App from './screens/App';
 
 ReactDOM.render(
