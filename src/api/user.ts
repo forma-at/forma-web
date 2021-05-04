@@ -1,65 +1,49 @@
 import apiClient from '../utils/apiClient';
 import { User } from '../types/User';
 
-interface Authenticate {
+interface OkResponse {
   ok: true;
+}
+
+interface AuthenticationResponse extends OkResponse {
   token: string;
   userId: string;
 }
 
+interface UserResponse extends OkResponse {
+  user: User;
+}
+
 export const authenticate = (email: string, password: string) => {
-  return apiClient(false).post<Authenticate>('/user/auth', {
+  return apiClient(false).post<AuthenticationResponse>('/user/auth', {
     email, password,
   });
 };
 
-interface ForgotPassword {
-  ok: true;
-}
-
 export const forgotPassword = (email: string) => {
-  return apiClient(false).post<ForgotPassword>('/user/forgotPassword', {
+  return apiClient(false).post<OkResponse>('/user/forgotPassword', {
     email,
   });
 };
 
-interface CreateAccount {
-  ok: true;
-  token: string;
-  userId: string;
-}
-
 export const createAccount = (email: string, firstName: string, lastName: string, password: string) => {
-  return apiClient(false).put<CreateAccount>('/user', {
+  return apiClient(false).put<AuthenticationResponse>('/user', {
     email, firstName, lastName, password,
   });
 };
 
-interface GetUserData {
-  ok: true;
-  user: User;
-}
-
 export const getUserData = (userId: string) => {
-  return apiClient(true).get<GetUserData>(`/user/${userId}`);
+  return apiClient(true).get<UserResponse>(`/user/${userId}`);
 };
 
-interface VerifyAccount {
-  ok: true;
-}
-
 export const verifyAccount = (userId: string, code: string) => {
-  return apiClient(false).post<VerifyAccount>(`/user/${userId}/verify`, {
+  return apiClient(false).post<OkResponse>(`/user/${userId}/verify`, {
     code,
   });
 };
 
-interface ResetPassword {
-  ok: true;
-}
-
 export const resetPassword = (userId: string, code: string, password: string) => {
-  return apiClient(false).post<ResetPassword>(`/user/${userId}/password/reset`, {
+  return apiClient(false).post<OkResponse>(`/user/${userId}/password/reset`, {
     code, password,
   });
 };
