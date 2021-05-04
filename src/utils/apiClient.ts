@@ -2,21 +2,23 @@ import axios, { AxiosResponse, AxiosRequestConfig } from 'axios';
 
 const API_URL = process.env.REACT_APP_API_URL;
 
+export const tokenLocalStorageItem = 'BearerToken';
+
 type Response<T> = Promise<AxiosResponse<T>>;
 
 const getAuthorizationToken = (): string | null => {
   try {
-    return localStorage.getItem('BearerToken');
+    return localStorage.getItem(tokenLocalStorageItem);
   } catch (err) {
     console.error(err);
     return null;
   }
 };
 
-const getRequestConfig = (withToken = true): AxiosRequestConfig => ({
+const getRequestConfig = (authorization = true): AxiosRequestConfig => ({
   baseURL: API_URL,
   headers: {
-    Authorization: withToken ? getAuthorizationToken() : undefined,
+    Authorization: authorization ? getAuthorizationToken() : undefined,
   },
 });
 

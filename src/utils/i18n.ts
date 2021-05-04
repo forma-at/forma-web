@@ -4,7 +4,7 @@ import LanguageDetector  from 'i18next-browser-languagedetector'
 import translationEN from '../assets/i18n/en.json';
 import translationFI from '../assets/i18n/fi.json';
 
-export const localStorageItem = 'forma_preferred_language';
+export const i18nLocalStorageItem = 'FormaPreferredLanguage';
 
 export const resources = {
   en: { common: translationEN },
@@ -24,7 +24,7 @@ i18n
     detection: {
       order: ['path', 'localStorage', 'navigator'],
       lookupFromPathIndex: 0,
-      lookupLocalStorage: localStorageItem,
+      lookupLocalStorage: i18nLocalStorageItem,
       caches: ['localStorage'],
     },
   });
