@@ -1,6 +1,15 @@
 {
   "general": {
     "forma": "Forma",
-    "welcome": "Tervetuloa!"
+    "loading": "Ladataan"
+  },
+  "auth": {
+    "signin": "Kirjaudu",
+    "signup": "Rekisteröidy",
+    "forgotPassword": "Unohditko salanasi?",
+    "resetPassword": "Uusi salasanasi"
+  },
+  "dashboard": {
+    "welcome": "Tervetuloa takaisin!"
   }
 }

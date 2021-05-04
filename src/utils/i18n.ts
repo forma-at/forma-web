@@ -11,6 +11,8 @@ export const resources = {
   fi: { common: translationFI },
 };
 
+export const supportedLanguages = Object.keys(resources);
+
 i18n
   .use(initReactI18next)
   .use(LanguageDetector)
@@ -22,8 +24,7 @@ i18n
     resources,
     defaultNS: 'common',
     detection: {
-      order: ['path', 'localStorage', 'navigator'],
-      lookupFromPathIndex: 0,
+      order: ['localStorage', 'navigator'],
       lookupLocalStorage: i18nLocalStorageItem,
       caches: ['localStorage'],
     },
