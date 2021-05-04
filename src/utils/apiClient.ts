@@ -2,7 +2,7 @@ import axios, { AxiosResponse, AxiosRequestConfig } from 'axios';
 
 const API_URL = process.env.REACT_APP_API_URL;
 
-export const tokenLocalStorageItem = 'BearerToken';
+export const tokenLocalStorageItem = 'FormaBearerToken';
 
 type Response<T> = Promise<AxiosResponse<T>>;
 
