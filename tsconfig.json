@@ -18,9 +18,21 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    "baseUrl": "./src",
+    "paths": {
+      "@api/*": ["./api/*"],
+      "@assets/*": ["./assets/*"],
+      "@components/*": ["./components/*"],
+      "@screens/*": ["./screens/*"],
+      "@scss/*": ["./scss/*"],
+      "@store/*": ["./store/*"],
+      "@type/*": ["./type/*"],
+      "@utils/*": ["./utils/*"]
+    }
   },
   "include": [
     "src"
-  ]
+  ],
+  "exclude": ["node_modules", "**/node_modules/**", "build"]
 }

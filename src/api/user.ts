@@ -1,5 +1,5 @@
-import apiClient from '../utils/apiClient';
-import { User } from '../types/User';
+import apiClient from '@utils/apiClient';
+import { User } from '@type/User';
 
 interface OkResponse {
   ok: true;
