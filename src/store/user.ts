@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { User } from '@type/User';
+import { User } from '../types/User';
 import { RootState } from './store';
 
 export interface UserState {

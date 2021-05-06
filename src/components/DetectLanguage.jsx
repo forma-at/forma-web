@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { supportedLanguages } from '@utils/i18n';
+import { supportedLanguages } from '../utils/i18n';
 
 const DetectLanguage = ({ children }) => {
   const { t, i18n } = useTranslation();

@@ -1,10 +1,10 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
 import { Provider } from 'react-redux';
-import { store } from '@store/store';
-import '@utils/i18n';
-import '@scss/global.scss';
-import App from '@screens/App';
+import { store } from './store';
+import './utils/i18n';
+import './scss/global.scss';
+import App from './screens/App';
 
 ReactDOM.render(
   <React.StrictMode>
