@@ -1,29 +1,17 @@
 import axios, { AxiosResponse, AxiosRequestConfig } from 'axios';
-
-const API_URL = process.env.REACT_APP_API_URL;
-
-export const tokenLocalStorageItem = 'FormaBearerToken';
+import storage from './storage';
 
 type Response<T> = Promise<AxiosResponse<T>>;
 
-const getAuthorizationToken = (): string | null => {
-  try {
-    return localStorage.getItem(tokenLocalStorageItem);
-  } catch (err) {
-    console.error(err);
-    return null;
-  }
-};
-
-const getRequestConfig = (authorization = true): AxiosRequestConfig => ({
-  baseURL: API_URL,
-  headers: {
-    Authorization: authorization ? getAuthorizationToken() : undefined,
-  },
-});
+const API_URL = process.env.REACT_APP_API_URL;
 
 const apiClient = (authorization: boolean) => {
-  const config = getRequestConfig(authorization);
+  const config: AxiosRequestConfig = {
+    baseURL: API_URL,
+    headers: {
+      Authorization: authorization ? storage.get(storage.BEARER_TOKEN) : undefined,
+    },
+  };
   return {
     get: <T>(url: string): Response<T> => axios.get<T>(url, config),
     delete: <T>(url: string): Response<T> => axios.delete<T>(url, config),
