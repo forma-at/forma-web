@@ -40,10 +40,12 @@ const del = (name: ItemName): boolean => {
   }
 };
 
-export default {
+const storage = {
   get,
   set,
   del,
   BEARER_TOKEN,
   PREFERRED_LANGUAGE,
 };
+
+export default storage;
