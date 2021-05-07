@@ -1,16 +1,16 @@
 import React from 'react';
-import { tokenLocalStorageItem } from '../utils/apiClient';
+import { useSelector } from '../store';
 import DetectLanguage from '../components/DetectLanguage';
 import Authentication from './Authentication';
 import Dashboard from './Dashboard';
 import styles from '../scss/App.module.scss';
 
 const App = () => {
-  const isLoggedIn = !!localStorage.getItem(tokenLocalStorageItem);
+  const { token } = useSelector((state) => state.user);
   return (
     <div className={styles.app}>
      <DetectLanguage>
-       {isLoggedIn ? <Dashboard /> : <Authentication />}
+       {token ? <Dashboard /> : <Authentication />}
      </DetectLanguage>
     </div>
   );

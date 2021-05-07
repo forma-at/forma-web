@@ -1,1 +1,1 @@
-export * as UserApi from './user';
+export * as userApi from './user';

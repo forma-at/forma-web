@@ -1,10 +1,9 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import LanguageDetector  from 'i18next-browser-languagedetector'
+import storage from '../utils/storage';
 import translationEN from '../assets/i18n/en.json';
 import translationFI from '../assets/i18n/fi.json';
-
-export const i18nLocalStorageItem = 'FormaPreferredLanguage';
 
 export const resources = {
   en: { common: translationEN },
@@ -25,7 +24,7 @@ i18n
     defaultNS: 'common',
     detection: {
       order: ['localStorage', 'navigator'],
-      lookupLocalStorage: i18nLocalStorageItem,
+      lookupLocalStorage: storage.PREFERRED_LANGUAGE,
       caches: ['localStorage'],
     },
   });
