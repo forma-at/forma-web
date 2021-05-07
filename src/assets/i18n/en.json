@@ -1,0 +1,15 @@
+{
+  "general": {
+    "forma": "Forma",
+    "loading": "Loading"
+  },
+  "auth": {
+    "signin": "Sign in",
+    "signup": "Sign up",
+    "forgotPassword": "Forgot you password?",
+    "resetPassword": "Reset password"
+  },
+  "dashboard": {
+    "welcome": "Welcome back!"
+  }
+}
