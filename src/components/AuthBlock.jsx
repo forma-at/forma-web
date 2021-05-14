@@ -7,13 +7,13 @@ import flogo from '../assets/images/logomini.png';
 const AuthBlock =() => {
     const { t } = useTranslation();
 return <div className='mainblock-blue'>
-    <div className='mainblock-white'>
-        <div className='forma-welcome'>
-            <p>Welcome to Forma website</p>
-            <img src={flogo} alt="Forma Logo"/>
-        </div>
-        </div>
-        </div>;
+            <div className='mainblock-white'>
+                <div className='forma-welcome'>
+                    <p>Welcome to Forma website</p>
+                    <img src={flogo} alt="Forma Logo"/>
+                </div>
+            </div>
+         </div>;
 };
 
 export default AuthBlock;
