@@ -25,4 +25,3 @@ node_modules/
 
 # Production build
 build
-package-lock.json

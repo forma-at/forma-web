@@ -1,10 +1,10 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import AuthBlock from '../../components/AuthBlock';
 
 const PasswordReset = () => {
+  const { t } = useTranslation();
   return (
-    <AuthBlock></AuthBlock>
+    <div>{t('auth.resetPassword')}</div>
   );
 };
 
