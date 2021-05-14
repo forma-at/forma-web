@@ -1,7 +1,8 @@
 {
   "general": {
     "forma": "Forma",
-    "loading": "Ladataan"
+    "loading": "Ladataan",
+    "greetings": "Tervetuloa Forman etusivulle"
   },
   "auth": {
     "signin": "Kirjaudu",

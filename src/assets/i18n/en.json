@@ -1,7 +1,8 @@
 {
   "general": {
     "forma": "Forma",
-    "loading": "Loading"
+    "loading": "Loading",
+    "greetings": "Welcome to Forma website"
   },
   "auth": {
     "signin": "Sign in",
