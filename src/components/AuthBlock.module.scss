@@ -1,35 +1,48 @@
+.page{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-image: url(../assets/images/authbckgrnd.jpg);
+}
 
 
-.mainblock-blue{
-    position:absolute;
+
+
+.mainblockBlue{
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: space-between;
     width: 1080px;
     height: 560px;
-    left: 180px;
-    top: 232px;
     background: #90F2E1;
     box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
     border-radius: 30px;
     
 }
 
-.mainblock-white{
-    position: absolute;
+.mainblockWhite{
     width: 688px;
     height: 560px;
-    left: 388px;
-
     background: #FFFFFF;
     box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
     border-radius: 30px;
 }
 
-.forma-welcome{
-    position: absolute;
+.formaWelcome{
+    height: 560px;
+    width: 392px;
+    display: flex;
+    flex-direction: column;
+    align-items:center;
+    justify-content: center;
+    
+  
+}
+
+.welcomeTxt{
     width: 257px;
     height: 90px;
-    left: -320px;
-    top: 320px;
-
     font-family: Alata;
     font-size: 30px;
     font-style: normal;
@@ -46,14 +59,14 @@
 
     color: #2D6A65;
 
+
 }
 
 img{
-    position: absolute;
+
     width: 150px;
     height: 150px;
     border-radius: 30px;
-    left: 55px;
-    top: -171px;
+  
 }
 
