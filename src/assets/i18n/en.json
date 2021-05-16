@@ -7,8 +7,12 @@
   "auth": {
     "signin": "Sign in",
     "signup": "Sign up",
-    "forgotPassword": "Forgot you password?",
-    "resetPassword": "Reset password"
+    "forgotPassword": "Forgot password",
+    "resetPassword": "Reset password",
+    "resetButton": "Reset",
+    "newPassword": "New Password",
+    "confPassword": "Confirm New Password",
+    "getLink": "Get the Link"
   },
   "dashboard": {
     "welcome": "Welcome back!"
