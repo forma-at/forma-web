@@ -11,7 +11,8 @@
     "resetPassword": "Vaihda salasanasi",
     "resetButton": "Vaihda",
     "newPassword": "Uusi salasanasi",
-    "confPassword": "Syötä uusiksi"
+    "confPassword": "Syötä uusiksi",
+    "getLink": "Lähetä"
   },
   "dashboard": {
     "welcome": "Tervetuloa takaisin!"
