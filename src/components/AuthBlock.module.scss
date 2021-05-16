@@ -1,4 +1,4 @@
-.page{
+.page {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -6,41 +6,38 @@
     background-image: url(../assets/images/authbckgrnd.jpg);
 }
 
-
-
-
-.mainblockBlue{
+.mainblockBlue {
     display: flex;
     flex-flow: row nowrap;
     justify-content: space-between;
     width: 1080px;
     height: 560px;
-    background: #90F2E1;
+    background: #90f2e1;
     box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
     border-radius: 30px;
-    
 }
 
-.mainblockWhite{
+.mainblockWhite {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 688px;
     height: 560px;
-    background: #FFFFFF;
+    background: #ffffff;
     box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
     border-radius: 30px;
 }
 
-.formaWelcome{
+.formaWelcome {
     height: 560px;
     width: 392px;
     display: flex;
     flex-direction: column;
-    align-items:center;
+    align-items: center;
     justify-content: center;
-    
-  
 }
 
-.welcomeTxt{
+.welcomeTxt {
     width: 257px;
     height: 90px;
     font-family: Alata;
@@ -57,16 +54,56 @@
     text-align: center;
     text-indent: 1px;
 
-    color: #2D6A65;
-
-
+    color: #2d6a65;
 }
 
-img{
-
+img {
     width: 150px;
     height: 150px;
     border-radius: 30px;
-  
+}
+.resetElementsBlock {
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.resetText {
+    font-family: Alata;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 30px;
+    color: #8a8a8a;
+}
+
+.Button {
+    width: 335px;
+    height: 100px;
+    background-color: #49a38c;
+    border-color: #49a38c;
+    &:hover {
+        background-color: #2d6a65;
+        border-color: #2d6a65;
+    }
+    &:active {
+        background-color: #2d6a65;
+        border-color: #2d6a65;
+    }
+    &:focus {
+        background-color: #49a38c;
+        border-color: #49a38c;
+    }
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    font-family: Alata;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 25px;
+    text-align: center;
+}
+
+.passwordInput {
+    width: 30%;
 }
 

@@ -2,13 +2,16 @@
   "general": {
     "forma": "Forma",
     "loading": "Ladataan",
-    "greetings": "Tervetuloa Forman etusivulle"
+    "greetings": "Tervetuloa Forman nettisivulle"
   },
   "auth": {
     "signin": "Kirjaudu",
     "signup": "Rekisteröidy",
     "forgotPassword": "Unohditko salanasi?",
-    "resetPassword": "Vaihda salasanasi"
+    "resetPassword": "Vaihda salasanasi",
+    "resetButton": "Vaihda",
+    "newPassword": "Uusi salasanasi",
+    "confPassword": "Syötä uusiksi"
   },
   "dashboard": {
     "welcome": "Tervetuloa takaisin!"
