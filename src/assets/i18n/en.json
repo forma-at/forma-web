@@ -5,14 +5,21 @@
     "greetings": "Welcome to Forma website"
   },
   "auth": {
-    "signin": "Sign in",
-    "signup": "Sign up",
+    "signin": "Sign In",
+    "signup": "Sign Up",
+    "login": "Login",
     "forgotPassword": "Forgot password",
     "resetPassword": "Reset password",
     "resetButton": "Reset",
     "newPassword": "New Password",
     "confPassword": "Confirm New Password",
-    "getLink": "Get the Link"
+    "getLink": "Get the Link",
+    "username": "Email",
+    "password": "Password",
+    "rememberMe": "Remember Me",
+    "usernameMsg": "Please input your email!",
+    "passwordMsg": "Please input your password!",
+    "signinSwitch": "Switch to Sign Up page"
   },
   "dashboard": {
     "welcome": "Welcome back!"
