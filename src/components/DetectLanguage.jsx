@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { supportedLanguages } from '../utils/i18n';
+import FormaLoading from './FormaLoading';
 
 const DetectLanguage = ({ children }) => {
   const { t, i18n } = useTranslation();
@@ -20,7 +21,7 @@ const DetectLanguage = ({ children }) => {
   }, [i18n]);
 
   if (loading) {
-    return <div>{t('general.loading')}</div>;
+    return <FormaLoading></FormaLoading>;
   } else {
     return children;
   }
