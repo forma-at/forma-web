@@ -4,7 +4,7 @@ import { Button } from 'antd';
 const AuthButton = ({children}) => {
   return(
     <Button className={classes.Button} type="primary" shape="round" size="large">
-        <p>{children}</p>
+        {children}
     </Button>
   );
 };

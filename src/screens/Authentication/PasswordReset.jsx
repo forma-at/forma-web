@@ -14,8 +14,8 @@ const PasswordReset = () => {
               <p className={classes.primaryText}>{t("auth.resetPassword")}</p>
               <p className={classes.alertSecondary}>{t("auth.resetINFO")}</p>
               <div className={classes.twoInputs}>
-                <Input.Password placeholder={t("auth.newPassword")} />
-                <Input.Password placeholder={t("auth.confPassword")} iconRender={(visible) => (visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />)} />
+                <Input.Password className={classes.passwordInput} placeholder={t("auth.newPassword")} />
+                <Input.Password className={classes.passwordInput} placeholder={t("auth.confPassword")} iconRender={(visible) => (visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />)} />
               </div>
               <AuthButton>{t("auth.resetButton")}</AuthButton>
             </div>
