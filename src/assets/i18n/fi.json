@@ -17,9 +17,11 @@
     "username": "Sähköposti",
     "password": "Salasana",
     "rememberMe": "Muista minut",
-    "usernameMsg": "Kirjoita sähköpostisi!",
-    "passwordMsg": "Kirjoita salasanasi!",
-    "signinSwitch": "Rekisteröidy"
+    "usernameMsg": "Kirjoita sähköpostisi",
+    "passwordMsg": "Kirjoita salasanasi",
+    "signinSwitch": "Rekisteröidy",
+    "goBack": "Takaisin",
+    "forgotINFO": "Lähetämme sinulle linkin sähköpostitse. Napsauttamalla linkkiä voit luoda uuden salasanan."
   },
   "dashboard": {
     "welcome": "Tervetuloa takaisin!"

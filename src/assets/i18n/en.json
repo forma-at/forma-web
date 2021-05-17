@@ -17,9 +17,11 @@
     "username": "Email",
     "password": "Password",
     "rememberMe": "Remember Me",
-    "usernameMsg": "Please input your email!",
-    "passwordMsg": "Please input your password!",
-    "signinSwitch": "Switch to Sign Up page"
+    "usernameMsg": "Enter your email address",
+    "passwordMsg": "Enter your password",
+    "signinSwitch": "Switch to Sign Up page",
+    "goBack": "Go Back",
+    "forgotINFO": "We will send you a link by the email. By clicking on the link you will be able to create a new password."
   },
   "dashboard": {
     "welcome": "Welcome back!"
