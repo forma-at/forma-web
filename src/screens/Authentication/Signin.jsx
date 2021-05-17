@@ -5,6 +5,8 @@ import AuthBlock from '../../components/AuthBlock';
 import { Form, Input, Checkbox } from 'antd';
 import { UserOutlined, LockOutlined } from '@ant-design/icons';
 import AuthButton from '../../components/AuthButton';
+import { EyeInvisibleOutlined, EyeTwoTone } from '@ant-design/icons';
+import { Link } from 'react-router-dom';
 
 
 
@@ -45,7 +47,7 @@ const Signin = () => {
               },
             ]}
           >
-            <Input prefix={<LockOutlined className="site-form-item-icon" />} type="password" placeholder={t("auth.password")} />{" "}
+            <Input.Password prefix={<LockOutlined className="site-form-item-icon" />} type="password" placeholder={t("auth.password")} iconRender={(visible) => (visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />)}  />{" "}
           </Form.Item>{" "}
           <Form.Item>
             <Form.Item name="remember" valuePropName="checked" noStyle>
@@ -55,13 +57,12 @@ const Signin = () => {
           <Form.Item>
             <AuthButton>{t("auth.login")}</AuthButton>
           </Form.Item>{" "}
-          <a className="login-form-forgot" href="">
-            {" "}
-            {t("auth.forgotPassword")}{" "}
-          </a>{" "}
+          <Link className={classes.secondaryTextAuth} to="/password/forgot">
+            {t("auth.forgotPassword")}
+          </Link>
         </Form>
-      </div>{" "}
-      <a className={classes.secondaryTextAuth}> {t("auth.signinSwitch")} </a>{" "}
+      </div>
+      <Link className={classes.secondaryTextAuth} to="/signup"> {t("auth.signupSwitch")} </Link>
     </AuthBlock>
   );
 };

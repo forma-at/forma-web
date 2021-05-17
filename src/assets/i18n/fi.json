@@ -19,7 +19,7 @@
     "rememberMe": "Muista minut",
     "usernameMsg": "Kirjoita sähköpostisi",
     "passwordMsg": "Kirjoita salasanasi",
-    "signinSwitch": "Rekisteröidy",
+    "signupSwitch": "Rekisteröidy",
     "goBack": "Takaisin",
     "forgotINFO": "Lähetämme sinulle linkin sähköpostitse. Napsauttamalla linkkiä voit luoda uuden salasanan.",
     "resetINFO": "Hienoa! Nyt voit luoda uuden salasanasi!"

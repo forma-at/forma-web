@@ -4,6 +4,7 @@ import classes from '../../components/AuthBlock.module.scss'
 import AuthBlock from '../../components/AuthBlock';
 import AuthButton from '../../components/AuthButton';
 import { Input } from 'antd';
+import { Link } from 'react-router-dom';
 
 const PasswordForgot = () => {
   const { t } = useTranslation();
@@ -17,7 +18,7 @@ const PasswordForgot = () => {
         </div>
         <div className={classes.authElementsBlock}>
           <AuthButton>{t("auth.getLink")}</AuthButton>
-          <a className={classes.secondaryTextAuth}> {t("auth.goBack")} </a>
+          <Link className={classes.secondaryTextAuth} to="/signin"> {t("auth.goBack")} </Link>
         </div>
       </div>
     </AuthBlock>
