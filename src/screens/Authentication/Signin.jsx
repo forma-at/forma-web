@@ -2,8 +2,9 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import classes from '../../components/AuthBlock.module.scss'
 import AuthBlock from '../../components/AuthBlock';
-import { Form, Input, Button, Checkbox } from 'antd';
+import { Form, Input, Checkbox } from 'antd';
 import { UserOutlined, LockOutlined } from '@ant-design/icons';
+import AuthButton from '../../components/AuthButton';
 
 
 
@@ -14,7 +15,7 @@ const Signin = () => {
     <AuthBlock>
       <div className={classes.signinTypeBlock}>
         <div className={classes.primaryWithSecondary}>
-          <p className={classes.resetText}> {t("auth.signin")} </p>{" "}
+          <p className={classes.primaryText}> {t("auth.signin")} </p>{" "}
         </div>
 
         <Form
@@ -52,10 +53,7 @@ const Signin = () => {
             </Form.Item>{" "}
           </Form.Item>
           <Form.Item>
-            <Button className={classes.Button} type="primary" shape="round" size="large">
-              {" "}
-              {t("auth.login")}{" "}
-            </Button>
+            <AuthButton>{t("auth.login")}</AuthButton>
           </Form.Item>{" "}
           <a className="login-form-forgot" href="">
             {" "}
