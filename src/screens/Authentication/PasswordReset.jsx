@@ -10,12 +10,13 @@ const PasswordReset = () => {
   const { t } = useTranslation();
   return (
     <AuthBlock>
-       <div className={classes.resetElementsBlock}>
+       <div className={classes.authElementsBlock}>
               <p className={classes.primaryText}>{t("auth.resetPassword")}</p>
-              <Space direction="vertical">
+              <p className={classes.alertSecondary}>{t("auth.resetINFO")}</p>
+              <div className={classes.twoInputs}>
                 <Input.Password placeholder={t("auth.newPassword")} />
                 <Input.Password placeholder={t("auth.confPassword")} iconRender={(visible) => (visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />)} />
-              </Space>
+              </div>
               <AuthButton>{t("auth.resetButton")}</AuthButton>
             </div>
     </AuthBlock>

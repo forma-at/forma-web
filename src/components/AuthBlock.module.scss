@@ -63,12 +63,12 @@ img {
     height: 150px;
     border-radius: 30px;
 }
-.resetElementsBlock {
-    height: 300px;
+.authElementsBlock {
+    height: 60%;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-around;
+    justify-content: space-between;
 }
 
 .primaryText {
@@ -145,19 +145,13 @@ a{
 
 }
 
-.signinTypeBlock{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-}
+
 
 .alertSecondary {
-    padding: 25px;
-    min-height: 30;
-    min-width: 110;
     max-height: 91px;
     max-width: 335px;
+    min-width: 110px;
+    min-height: 30px;
     font-family: Lato;
     font-style: normal;
     font-weight: normal;
@@ -166,6 +160,18 @@ a{
     /* or 30px */
     text-align: center;
     text-indent: 1px;
-
+    margin: 20px;
     color: #2D6A65;
+}
+
+.emailInput{
+    max-width: 335px;
+    min-width: none;
+}
+
+.twoInputs {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 20%;
 }

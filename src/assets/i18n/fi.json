@@ -21,7 +21,8 @@
     "passwordMsg": "Kirjoita salasanasi",
     "signinSwitch": "Rekisteröidy",
     "goBack": "Takaisin",
-    "forgotINFO": "Lähetämme sinulle linkin sähköpostitse. Napsauttamalla linkkiä voit luoda uuden salasanan."
+    "forgotINFO": "Lähetämme sinulle linkin sähköpostitse. Napsauttamalla linkkiä voit luoda uuden salasanan.",
+    "resetINFO": "Hienoa! Nyt voit luoda uuden salasanasi!"
   },
   "dashboard": {
     "welcome": "Tervetuloa takaisin!"

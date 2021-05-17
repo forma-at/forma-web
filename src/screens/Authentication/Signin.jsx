@@ -13,7 +13,7 @@ const Signin = () => {
   const { t } = useTranslation();
   return (
     <AuthBlock>
-      <div className={classes.signinTypeBlock}>
+      <div className={classes.authElementsBlock}>
         <div className={classes.primaryWithSecondary}>
           <p className={classes.primaryText}> {t("auth.signin")} </p>{" "}
         </div>
