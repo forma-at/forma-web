@@ -11,12 +11,12 @@ const DropDown = () => {
   const menu = (
     <Menu>
       <Menu.Item key="0">
-        <a onClick={i18n.changeLanguage('en')}>
+        <a onClick={() => i18n.changeLanguage('en')}>
           {t("general.en")}
         </a>
       </Menu.Item>
       <Menu.Item key="1">
-        <a onClick={i18n.changeLanguage('fi')}>
+        <a onClick={() => i18n.changeLanguage('fi')}>
           {t("general.fi")}
         </a>
       </Menu.Item>
