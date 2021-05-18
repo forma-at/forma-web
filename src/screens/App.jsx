@@ -11,9 +11,9 @@ const App = () => {
   const { token } = useSelector((state) => state.user);
   return (
     <div className={styles.app}>
-     <DetectLanguage>
-       {token ? <Dashboard /> : <Authentication />}
-     </DetectLanguage>
+      <DetectLanguage>
+        {token ? <Dashboard /> : <Authentication />}
+      </DetectLanguage>
     </div>
   );
 };
