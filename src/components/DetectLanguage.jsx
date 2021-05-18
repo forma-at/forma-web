@@ -7,7 +7,7 @@ const DetectLanguage = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const pathname = window.location.pathname;
+    const { pathname } = window.location;
     const language = pathname.split('/')[1];
     if (supportedLanguages.includes(language)) {
       i18n.changeLanguage(language).then(() => {
