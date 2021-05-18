@@ -4,9 +4,9 @@ const BEARER_TOKEN: ItemName = 'FormaBearerToken';
 const PREFERRED_LANGUAGE: ItemName = 'FormaPreferredLanguage';
 
 // Disabled localStorage warning
-const warningMessage = 'You seem to have localStorage disabled, or your browser does not support it. ' +
-  'This will not break the application, but some Quality of Service features might be affected. ' +
-  'We recommend using a modern browser while working with this application.';
+const warningMessage = 'You seem to have localStorage disabled, or your browser does not support it. '
+  + 'This will not break the application, but some Quality of Service features might be affected. '
+  + 'We recommend using a modern browser while working with this application.';
 
 // Get an item from localStorage
 const get = (name: ItemName): string | null => {
