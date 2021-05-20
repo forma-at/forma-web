@@ -1,6 +1,6 @@
-import { useTranslation } from 'react-i18next';
-import { supportedLanguages } from '../utils/i18n';
+import React from 'react';
 import { Menu, Dropdown } from 'antd';
+import { useTranslation } from 'react-i18next';
 import { DownOutlined } from '@ant-design/icons';
 import classes from './AuthBlock.module.scss';
 
@@ -11,26 +11,25 @@ const DropDown = () => {
   const menu = (
     <Menu>
       <Menu.Item key="0">
-        <a onClick={() => i18n.changeLanguage('en')}>
-          {t("general.en")}
-        </a>
+        <div onClick={() => i18n.changeLanguage('en')}>
+          {t('general.en')}
+        </div>
       </Menu.Item>
       <Menu.Item key="1">
-        <a onClick={() => i18n.changeLanguage('fi')}>
-          {t("general.fi")}
-        </a>
+        <div onClick={() => i18n.changeLanguage('fi')}>
+          {t('general.fi')}
+        </div>
       </Menu.Item>
     </Menu>
   );
 
-  return(
+  return (
     <Dropdown className={classes.langDrop} overlay={menu} trigger={['click']}>
-      <a className="ant-dropdown-link" onClick={e => e.preventDefault()}>
-        {t("general.lang")} <DownOutlined />
-      </a>
+      <div className="ant-dropdown-link" onClick={(e) => e.preventDefault()}>
+        {t('general.lang')} <DownOutlined />
+      </div>
     </Dropdown>
   );
-
 
 };
 

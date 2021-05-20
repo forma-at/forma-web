@@ -4,7 +4,7 @@ import { supportedLanguages } from '../utils/i18n';
 import FormaLoading from './FormaLoading';
 
 const DetectLanguage = ({ children }) => {
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -21,7 +21,7 @@ const DetectLanguage = ({ children }) => {
   }, [i18n]);
 
   if (loading) {
-    return <FormaLoading></FormaLoading>;
+    return <FormaLoading />;
   } else {
     return children;
   }
