@@ -64,7 +64,6 @@ img {
     border-radius: 30px;
 }
 .authElementsBlock {
-    height: 60%;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -119,7 +118,7 @@ img {
     color: #BABABA;
 }
 
-a{
+.langDrop{
     color:#49A38C;
     &:hover {
         color: #2d6a65;
@@ -132,13 +131,32 @@ a{
     }
 }
 
+.secondaryTextAuthButton{
+    color:#8A8A8A;
+    &:hover {
+        color: #2d6a65;
+    }
+    &:active {
+        color: #2d6a65;
+    }
+    &:focus {
+        color: #49a38c;
+    }
+    font-family: Lato;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 20px;
+    margin:10px;
+    text-align: center;
+    text-indent: 1px;
+}
+
 .secondaryTextAuth {
     font-family: Lato;
     font-style: normal;
     font-weight: normal;
     font-size: 20px;
-    margin: 20px;
-
+    margin:10px;
     text-align: center;
     text-indent: 1px;
 
@@ -221,4 +239,19 @@ a{
 
 .spinnerlogo{
     border-radius: 100px;
+}
+
+.teacherOrSchoolCheck {
+    display: flex;
+    justify-content:center;
+    flex-direction:row;
+    align-items:center;
+}
+
+.switchForma {
+    background-color: #49A38C;
+}
+
+.marginedButton {
+    margin-top: 50px;
 }
