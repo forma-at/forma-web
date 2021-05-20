@@ -8,8 +8,12 @@
     "greetings": "Tervetuloa Forman nettisivulle"
   },
   "auth": {
+    "whoami": "Rekisteröidy",
     "signin": "Kirjaudu",
     "signup": "Rekisteröidy",
+    "continue": "Jatka",
+    "fname": "Etunimi",
+    "lname": "Sukunimi",
     "login": "Kirjaudu",
     "forgotPassword": "Unohditko salanasi?",
     "resetPassword": "Vaihda salasanasi",
@@ -25,7 +29,9 @@
     "signupSwitch": "Rekisteröidy",
     "goBack": "Takaisin",
     "forgotINFO": "Lähetämme sinulle linkin sähköpostitse. Napsauttamalla linkkiä voit luoda uuden salasanan.",
-    "resetINFO": "Hienoa! Nyt voit luoda uuden salasanasi!"
+    "resetINFO": "Hienoa! Nyt voit luoda uuden salasanasi!",
+    "teacher": "Opettaja",
+    "school": "Koulu"
   },
   "dashboard": {
     "welcome": "Tervetuloa takaisin!"

@@ -8,14 +8,18 @@
     "greetings": "Welcome to Forma website"
   },
   "auth": {
+    "whoami": "Sign Up As",
     "signin": "Sign In",
     "signup": "Sign Up",
+    "continue": "Proceed",
+    "fname": "First Name",
+    "lname": "Last Name",
     "login": "Login",
     "forgotPassword": "Forgot password",
     "resetPassword": "Reset password",
     "resetButton": "Reset",
     "newPassword": "New Password",
-    "confPassword": "Confirm New Password",
+    "confPassword": "Confirm Password",
     "getLink": "Get the Link",
     "username": "Email",
     "password": "Password",
@@ -25,7 +29,9 @@
     "signupSwitch": "Switch to Sign Up page",
     "goBack": "Go Back",
     "forgotINFO": "We will send you a link by the email. By clicking on the link you will be able to create a new password.",
-    "resetINFO": "Great! Now you can create your new password!"
+    "resetINFO": "Great! Now you can create your new password!",
+    "teacher": "Teacher",
+    "school": "School"
   },
   "dashboard": {
     "welcome": "Welcome back!"
