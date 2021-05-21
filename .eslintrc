@@ -5,7 +5,8 @@
   },
   "extends": [
     "plugin:react/recommended",
-    "airbnb"
+    "airbnb",
+    "plugin:import/react"
   ],
   "parser": "@typescript-eslint/parser",
   "parserOptions": {
@@ -15,7 +16,7 @@
     "ecmaVersion": 12,
     "sourceType": "module"
   },
-  "plugins": ["react", "@typescript-eslint", "react-hooks"],
+  "plugins": ["react", "@typescript-eslint", "react-hooks", "jsx-a11y", "import"],
   "rules": {
     "indent": ["error", 2],
     "quotes": ["error", "single"],
@@ -36,7 +37,7 @@
     "no-use-before-define": "off",
     "arrow-body-style": "off",
     "no-param-reassign": "off",
-    "import/extensions": ["error", "ignorePackages", { "ts": "never", "tsx": "never", "js": "never", "jsx": "never" }],
+    "import/extensions": ["error", "ignorePackages", { "js": "never", "jsx": "never", "ts": "never", "tsx": "never" }],
     "import/no-extraneous-dependencies": "off",
     "import/prefer-default-export": "off",
     "import/no-useless-path-segments": "off",
@@ -46,8 +47,13 @@
     "react/no-unescaped-entities": "off",
     "react/jsx-one-expression-per-line": "off",
     "react/jsx-wrap-multilines": "off",
+    "react/react-in-jsx-scope": "off",
     "react/destructuring-assignment": "off",
     "react/jsx-curly-brace-presence": "off",
+    "react/prop-types": "off",
+    "react/jsx-filename-extension": [ 1, { "extensions": [".js", ".jsx", ".ts", ".tsx"] } ],
+    "jsx-a11y/click-events-have-key-events": "off",
+    "jsx-a11y/no-static-element-interactions": "off",
     "@typescript-eslint/explicit-function-return-type": "off",
     "@typescript-eslint/explicit-module-boundary-types": "off",
     "@typescript-eslint/no-unused-vars": ["warn", { "args": "none" }],

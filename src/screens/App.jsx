@@ -1,4 +1,5 @@
 import React from 'react';
+import 'antd/dist/antd.css';
 import { useSelector } from '../store';
 import DetectLanguage from '../components/DetectLanguage';
 import Authentication from './Authentication';
