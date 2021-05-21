@@ -1,13 +1,37 @@
 {
   "general": {
     "forma": "Forma",
-    "loading": "Ladataan"
+    "loading": "Ladataan",
+    "lang": "Kieli",
+    "fi": "Suomi",
+    "en": "English",
+    "greetings": "Tervetuloa Forman nettisivulle"
   },
   "auth": {
+    "whoami": "Rekisteröidy",
     "signin": "Kirjaudu",
     "signup": "Rekisteröidy",
+    "continue": "Jatka",
+    "fname": "Etunimi",
+    "lname": "Sukunimi",
+    "login": "Kirjaudu",
     "forgotPassword": "Unohditko salanasi?",
-    "resetPassword": "Vaihda salasanasi"
+    "resetPassword": "Vaihda salasanasi",
+    "resetButton": "Vaihda",
+    "newPassword": "Uusi salasanasi",
+    "confPassword": "Syötä uusiksi",
+    "getLink": "Lähetä",
+    "username": "Sähköposti",
+    "password": "Salasana",
+    "rememberMe": "Muista minut",
+    "usernameMsg": "Kirjoita sähköpostisi",
+    "passwordMsg": "Kirjoita salasanasi",
+    "signupSwitch": "Rekisteröidy",
+    "goBack": "Takaisin",
+    "forgotINFO": "Lähetämme sinulle linkin sähköpostitse. Napsauttamalla linkkiä voit luoda uuden salasanan.",
+    "resetINFO": "Hienoa! Nyt voit luoda uuden salasanasi!",
+    "teacher": "Opettaja",
+    "school": "Koulu"
   },
   "dashboard": {
     "welcome": "Tervetuloa takaisin!"

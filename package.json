@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@reduxjs/toolkit": "^1.5.1",
+    "antd": "^4.15.5",
     "axios": "^0.21.1",
     "classnames": "^2.3.0",
     "date-fns": "^2.19.0",
