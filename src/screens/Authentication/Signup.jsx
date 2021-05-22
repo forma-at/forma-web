@@ -90,8 +90,8 @@ const Signup = () => {
             </Form>
           )}
         </Formik>
-        <Link to="/signin" className={classes.secondaryTextAuthButton}>{t('auth.goBack')}</Link>
       </div>
+      <Link to="/signin" className={classes.secondaryTextAuthButton}>{t('auth.goBack')}</Link>
     </AuthBlock>
   );
 };
