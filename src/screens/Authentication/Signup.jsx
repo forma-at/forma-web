@@ -1,101 +1,96 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Form, Input, Switch } from 'antd';
-import { UserOutlined, LockOutlined, EyeInvisibleOutlined, EyeTwoTone } from '@ant-design/icons';
+import { UserOutlined, LockOutlined } from '@ant-design/icons';
 import { Link } from 'react-router-dom';
-import AuthButton from '../../components/AuthButton';
+import { Formik } from 'formik';
+import * as yup from 'yup';
+import { Form, Input, Button, Radio } from '../../components';
 import AuthBlock from '../../components/AuthBlock';
 import classes from '../../components/AuthBlock.module.scss';
 
 const Signup = () => {
   const { t } = useTranslation();
-  function onChange(checked) {
-  }
+
+  const initialValues = {
+    email: '',
+    firstName: '',
+    lastName: '',
+    password: '',
+    confirm: '',
+    type: 'teacher',
+  };
+
+  const validationSchema = yup.object({
+    email: yup.string().required(t('auth.required.email')),
+    firstName: yup.string().required(t('auth.required.firstName')),
+    lastName: yup.string().required(t('auth.required.lastName')),
+    password: yup.string().required(t('auth.required.password')),
+    confirm: yup.string().test('passwords-match', t('auth.error.passwordMismatch'), (value, context) => (
+      value === context.parent.password
+    )),
+    type: yup.string().required(t('auth.required.type')),
+  });
+
+  const onSubmit = ({ email, firstName, lastName, password, confirm, type }) => {
+    console.log(email, firstName, lastName, password, confirm, type);
+  };
+
   return (
     <AuthBlock>
       <div className={classes.authElementsBlock}>
-        <div className={classes.primaryWithSecondary}>
-          <p className={classes.primaryText}> {t('auth.signup')} </p>{' '}
+        <div>
+          <p className={classes.primaryText}>{t('auth.signup')}</p>
         </div>
-        <Form
-          name="normal_login"
-          className="login-form"
-          initialValues={{
-            remember: true,
-          }}
-        >
-          <Form.Item
-            name={t('auth.username')}
-            rules={[
-              {
-                required: true,
-              },
-            ]}
-          >
-            <Input prefix={<UserOutlined className="site-form-item-icon" />} placeholder={t('auth.username')} />{' '}
-          </Form.Item>{' '}
-          <Form.Item
-            name={t('auth.fname')}
-            rules={[
-              {
-                required: true,
-              },
-            ]}
-          >
-            <Input prefix={<UserOutlined className="site-form-item-icon" />} placeholder={t('auth.fname')} />{' '}
-          </Form.Item>{' '}
-          <Form.Item
-            name={t('auth.lname')}
-            rules={[
-              {
-                required: true,
-              },
-            ]}
-          >
-            <Input prefix={<UserOutlined className="site-form-item-icon" />} placeholder={t('auth.lname')} />{' '}
-          </Form.Item>{' '}
-          <Form.Item
-            name={t('auth.password')}
-            rules={[
-              {
-                required: true,
-              },
-            ]}
-          >
-            <Input.Password
-              prefix={<LockOutlined className="site-form-item-icon" />}
-              type="password"
-              placeholder={t('auth.password')}
-              iconRender={(visible) => (visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />)}
-            />{' '}
-          </Form.Item>{' '}
-          <Form.Item
-            name={t('auth.confPassword')}
-            rules={[
-              {
-                required: true,
-              },
-            ]}
-          >
-            <Input.Password
-              prefix={<LockOutlined className="site-form-item-icon" />}
-              type="password"
-              placeholder={t('auth.confPassword')}
-              iconRender={(visible) => (visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />)}
-            />
-          </Form.Item>
-          <Form.Item>
-            <div className={classes.teacherOrSchoolCheck}>
-              <div className={classes.secondaryTextAuth}>{t('auth.teacher')}</div>
-              <Switch className={classes.switchForma} defaultChecked onChange={onChange} />
-              <div className={classes.secondaryTextAuth}>{t('auth.school')}</div>
-            </div>
-          </Form.Item>
-          <Form.Item>
-            <AuthButton>{t('auth.continue')}</AuthButton>
-          </Form.Item>
-        </Form>
-        <Link className={classes.secondaryTextAuthButton} to="/signin"> {t('auth.goBack')} </Link>
+        <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
+          {({ isSubmitting }) => (
+            <Form name="signup">
+              <Input
+                name="email"
+                placeholder={t('auth.email')}
+                autoComplete="email"
+                prefix={<UserOutlined className="site-form-item-icon" />}
+              />
+              <Input
+                name="firstName"
+                placeholder={t('auth.fname')}
+                autoComplete="given-name"
+                prefix={<UserOutlined className="site-form-item-icon" />}
+              />
+              <Input
+                name="lastName"
+                placeholder={t('auth.lname')}
+                autoComplete="family-name"
+                prefix={<UserOutlined className="site-form-item-icon" />}
+              />
+              <Input
+                name="password"
+                type="password"
+                placeholder={t('auth.password')}
+                autoComplete="new-password"
+                prefix={<LockOutlined className="site-form-item-icon" />}
+              />
+              <Input
+                name="confirm"
+                type="password"
+                placeholder={t('auth.confPassword')}
+                autoComplete="new-password"
+                prefix={<LockOutlined className="site-form-item-icon" />}
+              />
+              <Radio
+                name="type"
+                options={[
+                  { label: t('auth.teacher'), value: 'teacher' },
+                  { label: t('auth.school'), value: 'school' },
+                ]}
+              />
+              <Button
+                title={t('auth.continue')}
+                disabled={isSubmitting}
+              />
+            </Form>
+          )}
+        </Formik>
+        <Link to="/signin" className={classes.secondaryTextAuthButton}>{t('auth.goBack')}</Link>
       </div>
     </AuthBlock>
   );
