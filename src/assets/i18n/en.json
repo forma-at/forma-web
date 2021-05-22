@@ -31,7 +31,12 @@
     "forgotINFO": "We will send you a link by the email. By clicking on the link you will be able to create a new password.",
     "resetINFO": "Great! Now you can create your new password!",
     "teacher": "Teacher",
-    "school": "School"
+    "school": "School",
+    "required.email": "The email is required",
+    "required.firstName": "The first name is required",
+    "required.lastName": "The last name is required",
+    "required.password": "The password is required",
+    "error.passwordMismatch": "The passwords must match"
   },
   "dashboard": {
     "welcome": "Welcome back!"
