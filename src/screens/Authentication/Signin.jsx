@@ -1,15 +1,20 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { UserOutlined, LockOutlined } from '@ant-design/icons';
 import { Link } from 'react-router-dom';
+import { Alert } from 'antd';
 import { Formik } from 'formik';
 import * as yup from 'yup';
+import { userApi } from '../../api';
+import { useDispatch, userActions } from '../../store';
 import { Form, Input, Checkbox, Button } from '../../components';
 import AuthBlock from '../../components/AuthBlock';
 import classes from '../../components/AuthBlock.module.scss';
 
 const Signin = () => {
   const { t } = useTranslation();
+  const dispatch = useDispatch();
+  const [error, setError] = useState(null);
 
   const initialValues = { email: '', password: '', rememberMe: true };
 
@@ -20,7 +25,17 @@ const Signin = () => {
   });
 
   const onSubmit = async ({ email, password, rememberMe }) => {
-    console.log(email, password, rememberMe);
+    try {
+      const response = await userApi.authenticate(email, password);
+      const { userId, token } = response.data;
+      dispatch(userActions.login({ userId, token, rememberMe }));
+    } catch (err) {
+      if (err.response.status === 400) {
+        setError(t('auth.error.invalidSignin'));
+      } else {
+        setError(t('general.error.unexpected'));
+      }
+    }
   };
 
   return (
@@ -32,6 +47,9 @@ const Signin = () => {
         <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
           {({ isSubmitting }) => (
             <Form name="signin">
+              {error && (
+                <Alert message={error} type="error" showIcon style={{ marginBottom: 20 }} />
+              )}
               <Input
                 name="email"
                 placeholder={t('auth.field.email')}
