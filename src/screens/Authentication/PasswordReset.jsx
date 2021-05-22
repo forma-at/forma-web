@@ -1,5 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { Formik } from 'formik';
 import * as yup from 'yup';
 import { LockOutlined } from '@ant-design/icons';
@@ -27,32 +28,33 @@ const PasswordReset = () => {
     <AuthBlock>
       <div className={classes.authElementsBlock}>
         <p className={classes.primaryText}>{t('auth.resetPassword')}</p>
-        <p className={classes.alertSecondary}>{t('auth.resetINFO')}</p>
+        <p className={classes.alertSecondary}>{t('auth.resetPasswordInfo')}</p>
         <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
           {({ isSubmitting }) => (
-            <Form>
+            <Form name="resetPassword">
               <Input
                 name="password"
                 type="password"
-                placeholder={t('auth.newPassword')}
+                placeholder={t('auth.field.newPassword')}
                 autoComplete="new-password"
                 prefix={<LockOutlined className="site-form-item-icon" />}
               />
               <Input
                 name="confirm"
                 type="password"
-                placeholder={t('auth.confPassword')}
+                placeholder={t('auth.field.confirmPassword')}
                 autoComplete="new-password"
                 prefix={<LockOutlined className="site-form-item-icon" />}
               />
               <Button
-                title={t('auth.resetButton')}
+                title={t('auth.resetPassword')}
                 disabled={isSubmitting}
               />
             </Form>
           )}
         </Formik>
       </div>
+      <Link to="/signin" className={classes.secondaryTextAuthButton}>{t('general.back')}</Link>
     </AuthBlock>
   );
 };

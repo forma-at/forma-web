@@ -34,24 +34,24 @@ const Signin = () => {
             <Form name="signin">
               <Input
                 name="email"
-                placeholder={t('auth.email')}
+                placeholder={t('auth.field.email')}
                 autoComplete="email"
                 prefix={<UserOutlined className="site-form-item-icon" />}
               />
               <Input
                 name="password"
                 type="password"
-                placeholder={t('auth.password')}
+                placeholder={t('auth.field.password')}
                 autoComplete="current-password"
                 prefix={<LockOutlined className="site-form-item-icon" />}
               />
               <Checkbox
                 name="rememberMe"
-                title={t('auth.rememberMe')}
+                title={t('auth.field.rememberMe')}
                 className={classes.secondaryTextAuth}
               />
               <Button
-                title={t('auth.login')}
+                title={t('auth.signin')}
                 disabled={isSubmitting}
               />
               <Link to="/password/forgot" className={classes.secondaryTextAuthButton}>
@@ -61,7 +61,7 @@ const Signin = () => {
           )}
         </Formik>
       </div>
-      <Link to="/signup" className={classes.secondaryTextAuthButton}>{t('auth.signupSwitch')}</Link>
+      <Link to="/signup" className={classes.secondaryTextAuthButton}>{t('auth.createAccount')}</Link>
     </AuthBlock>
   );
 };

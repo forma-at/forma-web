@@ -32,19 +32,19 @@ const PasswordForgot = () => {
             <Form name="forgotPassword">
               <Input
                 name="email"
-                placeholder={t('auth.email')}
+                placeholder={t('auth.field.email')}
                 prefix={<UserOutlined className="site-form-item-icon" />}
               />
-              <p className={classes.alertSecondary}>{t('auth.forgotINFO')}</p>
+              <p className={classes.alertSecondary}>{t('auth.forgotPasswordInfo')}</p>
               <Button
-                title={t('auth.getLink')}
+                title={t('auth.forgotPassword')}
                 disabled={isSubmitting}
               />
             </Form>
           )}
         </Formik>
       </div>
-      <Link to="/signin" className={classes.secondaryTextAuthButton}>{t('auth.goBack')}</Link>
+      <Link to="/signin" className={classes.secondaryTextAuthButton}>{t('general.back')}</Link>
     </AuthBlock>
   );
 };

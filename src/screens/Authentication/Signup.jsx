@@ -46,52 +46,52 @@ const Signup = () => {
             <Form name="signup">
               <Input
                 name="email"
-                placeholder={t('auth.email')}
+                placeholder={t('auth.field.email')}
                 autoComplete="email"
                 prefix={<UserOutlined className="site-form-item-icon" />}
               />
               <Input
                 name="firstName"
-                placeholder={t('auth.fname')}
+                placeholder={t('auth.field.firstName')}
                 autoComplete="given-name"
                 prefix={<UserOutlined className="site-form-item-icon" />}
               />
               <Input
                 name="lastName"
-                placeholder={t('auth.lname')}
+                placeholder={t('auth.field.lastName')}
                 autoComplete="family-name"
                 prefix={<UserOutlined className="site-form-item-icon" />}
               />
               <Input
                 name="password"
                 type="password"
-                placeholder={t('auth.password')}
+                placeholder={t('auth.field.password')}
                 autoComplete="new-password"
                 prefix={<LockOutlined className="site-form-item-icon" />}
               />
               <Input
                 name="confirm"
                 type="password"
-                placeholder={t('auth.confPassword')}
+                placeholder={t('auth.field.confirmPassword')}
                 autoComplete="new-password"
                 prefix={<LockOutlined className="site-form-item-icon" />}
               />
               <Radio
                 name="type"
                 options={[
-                  { label: t('auth.teacher'), value: 'teacher' },
-                  { label: t('auth.school'), value: 'school' },
+                  { label: t('auth.field.teacher'), value: 'teacher' },
+                  { label: t('auth.field.school'), value: 'school' },
                 ]}
               />
               <Button
-                title={t('auth.continue')}
+                title={t('auth.signup')}
                 disabled={isSubmitting}
               />
             </Form>
           )}
         </Formik>
       </div>
-      <Link to="/signin" className={classes.secondaryTextAuthButton}>{t('auth.goBack')}</Link>
+      <Link to="/signin" className={classes.secondaryTextAuthButton}>{t('general.back')}</Link>
     </AuthBlock>
   );
 };
