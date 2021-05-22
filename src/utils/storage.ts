@@ -13,6 +13,7 @@ const get = (name: ItemName): string | null => {
   try {
     return window.localStorage.getItem(name);
   } catch (err) {
+    // eslint-disable-next-line no-console
     console.warn(warningMessage);
     return null;
   }
@@ -24,6 +25,7 @@ const set = (name: ItemName, data: string): boolean => {
     window.localStorage.setItem(name, JSON.stringify(data));
     return true;
   } catch (err) {
+    // eslint-disable-next-line no-console
     console.warn(warningMessage);
     return false;
   }
@@ -35,6 +37,7 @@ const del = (name: ItemName): boolean => {
     window.localStorage.removeItem(name);
     return true;
   } catch (err) {
+    // eslint-disable-next-line no-console
     console.warn(warningMessage);
     return false;
   }
