@@ -30,7 +30,7 @@ const Signin = () => {
           <p className={classes.primaryText}>{t('auth.signin')}</p>
         </div>
         <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
-          {({ values, errors, isSubmitting }) => (
+          {({ isSubmitting }) => (
             <Form name="signin">
               <Input
                 name="email"
@@ -52,7 +52,7 @@ const Signin = () => {
               />
               <Button
                 title={t('auth.login')}
-                disabled={!values.email || !values.password || isSubmitting || errors.email || errors.password}
+                disabled={isSubmitting}
               />
               <Link to="/password/forgot" className={classes.secondaryTextAuthButton}>
                 {t('auth.forgotPassword')}
