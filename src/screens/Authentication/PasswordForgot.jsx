@@ -2,10 +2,9 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { UserOutlined } from '@ant-design/icons';
-import { Alert } from 'antd';
 import * as yup from 'yup';
 import { userApi } from '../../api';
-import { Form, Input, Button } from '../../components';
+import { Form, Input, Button, Alert } from '../../components';
 import classes from '../../components/AuthBlock.module.scss';
 import AuthBlock from '../../components/AuthBlock';
 
@@ -36,12 +35,8 @@ const PasswordForgot = () => {
       <div className={classes.authElementsBlock}>
         <h1 className={classes.primaryText}>{t('auth.forgotPassword')}</h1>
         <Form name="forgotPwd" initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
-          {error && (
-            <Alert message={error} type="error" showIcon style={{ marginBottom: 20 }} />
-          )}
-          {success && (
-            <Alert message={success} type="success" showIcon style={{ marginBottom: 20 }} />
-          )}
+          <Alert shown={!!error} message={error} type="error" showIcon />
+          <Alert shown={!!success} message={success} type="success" showIcon />
           <Input
             name="email"
             placeholder={t('auth.field.email')}

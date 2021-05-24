@@ -2,11 +2,10 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { UserOutlined, LockOutlined } from '@ant-design/icons';
 import { Link } from 'react-router-dom';
-import { Alert } from 'antd';
 import * as yup from 'yup';
 import { userApi } from '../../api';
 import { useDispatch, userActions } from '../../store';
-import { Form, Input, Button, Radio } from '../../components';
+import { Form, Input, Button, Radio, Alert } from '../../components';
 import AuthBlock from '../../components/AuthBlock';
 import classes from '../../components/AuthBlock.module.scss';
 
@@ -57,9 +56,7 @@ const Signup = () => {
       <div className={classes.authElementsBlock}>
         <h1 className={classes.primaryText}>{t('auth.signup')}</h1>
         <Form name="signup" initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
-          {error && (
-            <Alert message={error} type="error" showIcon style={{ marginBottom: 20 }} />
-          )}
+          <Alert shown={!!error} message={error} type="error" showIcon />
           <Input
             name="email"
             placeholder={t('auth.field.email')}
