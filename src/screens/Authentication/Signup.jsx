@@ -22,7 +22,7 @@ const Signup = () => {
     lastName: '',
     password: '',
     confirm: '',
-    type: 'teacher',
+    type: 'TEACHER',
   };
 
   const validationSchema = yup.object({
@@ -100,8 +100,8 @@ const Signup = () => {
               <Radio
                 name="type"
                 options={[
-                  { label: t('auth.field.teacher'), value: 'teacher' },
-                  { label: t('auth.field.school'), value: 'school' },
+                  { label: t('auth.field.teacher'), value: 'TEACHER' },
+                  { label: t('auth.field.school'), value: 'SCHOOL' },
                 ]}
               />
               <Button
