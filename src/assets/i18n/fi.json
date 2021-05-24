@@ -6,7 +6,8 @@
     "fi": "Suomi",
     "en": "English",
     "greetings": "Tervetuloa Forman nettisivulle",
-    "back": "Takaisin"
+    "back": "Takaisin",
+    "error.unexpected": "TODO"
   },
   "auth": {
     "signin": "Kirjaudu",
@@ -30,7 +31,15 @@
     "required.lastName": "TODO",
     "required.password": "TODO",
     "required.type": "TODO",
-    "error.passwordMismatch": "TODO"
+    "error.passwordMismatch": "TODO",
+    "error.signinFailed": "TODO",
+    "error.invalidEmail": "TODO",
+    "error.emailInUse": "TODO",
+    "error.passwordWeak": "TODO",
+    "error.signupFailed": "TODO",
+    "error.resetCodeInvalid": "TODO",
+    "success.resetLinkSent": "TODO",
+    "success.resetPassword": "TODO!"
   },
   "dashboard": {
     "welcome": "Tervetuloa takaisin!"

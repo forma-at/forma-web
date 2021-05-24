@@ -6,7 +6,8 @@
     "fi": "Suomi",
     "en": "English",
     "greetings": "Welcome to Forma website",
-    "back": "Go back"
+    "back": "Go back",
+    "error.unexpected": "An unexpected error has occured."
   },
   "auth": {
     "signin": "Sign in",
@@ -25,12 +26,20 @@
     "field.rememberMe": "Remember me",
     "field.teacher": "Teacher",
     "field.school": "School",
-    "required.email": "The email is required!",
-    "required.firstName": "The first name is required!",
-    "required.lastName": "The last name is required!",
-    "required.password": "The password is required!",
-    "required.type": "The account type is required!",
-    "error.passwordMismatch": "The passwords must match!"
+    "required.email": "The email is required.",
+    "required.firstName": "The first name is required.",
+    "required.lastName": "The last name is required.",
+    "required.password": "The password is required.",
+    "required.type": "The account type is required.",
+    "error.passwordMismatch": "The passwords must match.",
+    "error.signinFailed": "The email or password is invalid.",
+    "error.invalidEmail": "The email is invalid.",
+    "error.emailInUse": "This email is already in use.",
+    "error.passwordWeak": "The password is too weak.",
+    "error.signupFailed": "Failed to create your account.",
+    "error.resetCodeInvalid": "The reset code is invalid or expired.",
+    "success.resetLinkSent": "We have sent you an email with the reset link!",
+    "success.resetPassword": "We have reset your password!"
   },
   "dashboard": {
     "welcome": "Welcome back!"
