@@ -21,29 +21,37 @@ export const authenticate = (email: string, password: string) => {
 };
 
 export const forgotPassword = (email: string) => {
-  return apiClient(false).post<OkResponse>('/user/forgotPassword', {
+  return apiClient(false).post<OkResponse>('/user/password/forgot', {
     email,
   });
 };
 
-export const createAccount = (email: string, firstName: string, lastName: string, password: string) => {
-  return apiClient(false).put<AuthenticationResponse>('/user', {
-    email, firstName, lastName, password,
+export const resetPassword = (userId: string, code: string, password: string) => {
+  return apiClient(false).post<OkResponse>('/user/password/reset', {
+    userId, code, password,
   });
 };
 
-export const getUserData = (userId: string) => {
+export const createUser = (
+  type: string, email: string, firstName: string, lastName: string, password: string, language: string,
+) => {
+  return apiClient(false).put<AuthenticationResponse>('/user', {
+    type, email, firstName, lastName, password, language,
+  });
+};
+
+export const getUser = (userId: string) => {
   return apiClient(true).get<UserResponse>(`/user/${userId}`);
 };
 
-export const verifyAccount = (userId: string, code: string) => {
-  return apiClient(false).post<OkResponse>(`/user/${userId}/verify`, {
-    code,
+export const deleteUser = (userId: string, currentPassword: string) => {
+  return apiClient(true).delete<OkResponse>(`/user/${userId}`, {
+    currentPassword,
   });
 };
 
-export const resetPassword = (userId: string, code: string, password: string) => {
-  return apiClient(false).post<OkResponse>(`/user/${userId}/password/reset`, {
-    code, password,
+export const verifyUser = (userId: string, code: string) => {
+  return apiClient(true).post<OkResponse>(`/user/${userId}/verify`, {
+    code,
   });
 };

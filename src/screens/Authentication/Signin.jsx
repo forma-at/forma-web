@@ -30,8 +30,8 @@ const Signin = () => {
       const { userId, token } = response.data;
       dispatch(userActions.login({ userId, token, rememberMe }));
     } catch (err) {
-      if (err.response.status === 400) {
-        setError(t('auth.error.invalidSignin'));
+      if (err?.response?.status === 400) {
+        setError(t('auth.error.signinFailed'));
       } else {
         setError(t('general.error.unexpected'));
       }

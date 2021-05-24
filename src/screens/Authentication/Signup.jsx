@@ -1,15 +1,20 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { UserOutlined, LockOutlined } from '@ant-design/icons';
 import { Link } from 'react-router-dom';
+import { Alert } from 'antd';
 import { Formik } from 'formik';
 import * as yup from 'yup';
+import { userApi } from '../../api';
+import { useDispatch, userActions } from '../../store';
 import { Form, Input, Button, Radio } from '../../components';
 import AuthBlock from '../../components/AuthBlock';
 import classes from '../../components/AuthBlock.module.scss';
 
 const Signup = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const dispatch = useDispatch();
+  const [error, setError] = useState(null);
 
   const initialValues = {
     email: '',
@@ -21,7 +26,7 @@ const Signup = () => {
   };
 
   const validationSchema = yup.object({
-    email: yup.string().required(t('auth.required.email')),
+    email: yup.string().email(t('auth.error.invalidEmail')).required(t('auth.required.email')),
     firstName: yup.string().required(t('auth.required.firstName')),
     lastName: yup.string().required(t('auth.required.lastName')),
     password: yup.string().required(t('auth.required.password')),
@@ -31,8 +36,21 @@ const Signup = () => {
     type: yup.string().required(t('auth.required.type')),
   });
 
-  const onSubmit = ({ email, firstName, lastName, password, confirm, type }) => {
-    console.log(email, firstName, lastName, password, confirm, type);
+  const onSubmit = async ({ email, firstName, lastName, password, type }, actions) => {
+    try {
+      const response = await userApi.createUser(type, email, firstName, lastName, password, i18n.language);
+      const { userId, token } = response.data;
+      dispatch(userActions.login({ userId, token, rememberMe: true }));
+    } catch (err) {
+      if (err?.response?.status === 400) {
+        const { details } = err.response.data;
+        if ('email' in details) actions.setFieldError('email', t('auth.error.emailInUse'));
+        if ('password' in details) actions.setFieldError('password', t('auth.error.passwordWeak'));
+        setError(t('auth.error.signupFailed'));
+      } else {
+        setError(t('general.error.unexpected'));
+      }
+    }
   };
 
   return (
@@ -44,6 +62,9 @@ const Signup = () => {
         <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
           {({ isSubmitting }) => (
             <Form name="signup">
+              {error && (
+                <Alert message={error} type="error" showIcon style={{ marginBottom: 20 }} />
+              )}
               <Input
                 name="email"
                 placeholder={t('auth.field.email')}
