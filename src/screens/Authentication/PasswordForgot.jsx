@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { UserOutlined } from '@ant-design/icons';
 import { Alert } from 'antd';
-import { Formik } from 'formik';
 import * as yup from 'yup';
 import { userApi } from '../../api';
 import { Form, Input, Button } from '../../components';
@@ -35,32 +34,23 @@ const PasswordForgot = () => {
   return (
     <AuthBlock>
       <div className={classes.authElementsBlock}>
-        <div>
-          <p className={classes.primaryText}>{t('auth.forgotPassword')}</p>
-        </div>
-        <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
-          {({ isSubmitting }) => (
-            <Form name="forgotPassword">
-              {error && (
-                <Alert message={error} type="error" showIcon style={{ marginBottom: 20 }} />
-              )}
-              {success && (
-                <Alert message={success} type="success" showIcon style={{ marginBottom: 20 }} />
-              )}
-              <Input
-                name="email"
-                placeholder={t('auth.field.email')}
-                autoComplete="email"
-                prefix={<UserOutlined className="site-form-item-icon" />}
-              />
-              <p className={classes.alertSecondary}>{t('auth.forgotPasswordInfo')}</p>
-              <Button
-                title={t('auth.forgotPassword')}
-                disabled={isSubmitting}
-              />
-            </Form>
+        <h1 className={classes.primaryText}>{t('auth.forgotPassword')}</h1>
+        <Form name="forgotPwd" initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
+          {error && (
+            <Alert message={error} type="error" showIcon style={{ marginBottom: 20 }} />
           )}
-        </Formik>
+          {success && (
+            <Alert message={success} type="success" showIcon style={{ marginBottom: 20 }} />
+          )}
+          <Input
+            name="email"
+            placeholder={t('auth.field.email')}
+            autoComplete="email"
+            prefix={<UserOutlined className="site-form-item-icon" />}
+          />
+          <p className={classes.alertSecondary}>{t('auth.forgotPasswordInfo')}</p>
+          <Button title={t('auth.forgotPassword')} />
+        </Form>
       </div>
       <Link to="/signin" className={classes.secondaryTextAuthButton}>{t('general.back')}</Link>
     </AuthBlock>

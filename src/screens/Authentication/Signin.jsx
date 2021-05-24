@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { UserOutlined, LockOutlined } from '@ant-design/icons';
 import { Link } from 'react-router-dom';
 import { Alert } from 'antd';
-import { Formik } from 'formik';
 import * as yup from 'yup';
 import { userApi } from '../../api';
 import { useDispatch, userActions } from '../../store';
@@ -41,43 +40,34 @@ const Signin = () => {
   return (
     <AuthBlock>
       <div className={classes.authElementsBlock}>
-        <div>
-          <p className={classes.primaryText}>{t('auth.signin')}</p>
-        </div>
-        <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
-          {({ isSubmitting }) => (
-            <Form name="signin">
-              {error && (
-                <Alert message={error} type="error" showIcon style={{ marginBottom: 20 }} />
-              )}
-              <Input
-                name="email"
-                placeholder={t('auth.field.email')}
-                autoComplete="email"
-                prefix={<UserOutlined className="site-form-item-icon" />}
-              />
-              <Input
-                name="password"
-                type="password"
-                placeholder={t('auth.field.password')}
-                autoComplete="current-password"
-                prefix={<LockOutlined className="site-form-item-icon" />}
-              />
-              <Checkbox
-                name="rememberMe"
-                title={t('auth.field.rememberMe')}
-                className={classes.secondaryTextAuth}
-              />
-              <Button
-                title={t('auth.signin')}
-                disabled={isSubmitting}
-              />
-              <Link to="/password/forgot" className={classes.secondaryTextAuthButton}>
-                {t('auth.forgotPassword')}
-              </Link>
-            </Form>
+        <h1 className={classes.primaryText}>{t('auth.signin')}</h1>
+        <Form name="signin" initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
+          {error && (
+            <Alert message={error} type="error" showIcon style={{ marginBottom: 20 }} />
           )}
-        </Formik>
+          <Input
+            name="email"
+            placeholder={t('auth.field.email')}
+            autoComplete="email"
+            prefix={<UserOutlined className="site-form-item-icon" />}
+          />
+          <Input
+            name="password"
+            type="password"
+            placeholder={t('auth.field.password')}
+            autoComplete="current-password"
+            prefix={<LockOutlined className="site-form-item-icon" />}
+          />
+          <Checkbox
+            name="rememberMe"
+            title={t('auth.field.rememberMe')}
+            className={classes.secondaryTextAuth}
+          />
+          <Button title={t('auth.signin')} />
+          <Link to="/password/forgot" className={classes.secondaryTextAuthButton}>
+            {t('auth.forgotPassword')}
+          </Link>
+        </Form>
       </div>
       <Link to="/signup" className={classes.secondaryTextAuthButton}>{t('auth.createAccount')}</Link>
     </AuthBlock>

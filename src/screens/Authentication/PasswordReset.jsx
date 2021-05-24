@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router-dom';
 import { LockOutlined } from '@ant-design/icons';
 import { Alert } from 'antd';
-import { Formik } from 'formik';
 import * as yup from 'yup';
 import queryString from 'query-string';
 import { userApi } from '../../api';
@@ -48,38 +47,31 @@ const PasswordReset = () => {
   return (
     <AuthBlock>
       <div className={classes.authElementsBlock}>
-        <p className={classes.primaryText}>{t('auth.resetPassword')}</p>
+        <h1 className={classes.primaryText}>{t('auth.resetPassword')}</h1>
         <p className={classes.alertSecondary}>{t('auth.resetPasswordInfo')}</p>
-        <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
-          {({ isSubmitting }) => (
-            <Form name="resetPassword">
-              {error && (
-                <Alert message={error} type="error" showIcon style={{ marginBottom: 20 }} />
-              )}
-              {success && (
-                <Alert message={success} type="success" showIcon style={{ marginBottom: 20 }} />
-              )}
-              <Input
-                name="password"
-                type="password"
-                placeholder={t('auth.field.newPassword')}
-                autoComplete="new-password"
-                prefix={<LockOutlined className="site-form-item-icon" />}
-              />
-              <Input
-                name="confirm"
-                type="password"
-                placeholder={t('auth.field.confirmPassword')}
-                autoComplete="new-password"
-                prefix={<LockOutlined className="site-form-item-icon" />}
-              />
-              <Button
-                title={t('auth.resetPassword')}
-                disabled={isSubmitting}
-              />
-            </Form>
+        <Form name="resetPwd" initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
+          {error && (
+            <Alert message={error} type="error" showIcon style={{ marginBottom: 20 }} />
           )}
-        </Formik>
+          {success && (
+            <Alert message={success} type="success" showIcon style={{ marginBottom: 20 }} />
+          )}
+          <Input
+            name="password"
+            type="password"
+            placeholder={t('auth.field.newPassword')}
+            autoComplete="new-password"
+            prefix={<LockOutlined className="site-form-item-icon" />}
+          />
+          <Input
+            name="confirm"
+            type="password"
+            placeholder={t('auth.field.confirmPassword')}
+            autoComplete="new-password"
+            prefix={<LockOutlined className="site-form-item-icon" />}
+          />
+          <Button title={t('auth.resetPassword')} />
+        </Form>
       </div>
       <Link to="/signin" className={classes.secondaryTextAuthButton}>{t('general.back')}</Link>
     </AuthBlock>

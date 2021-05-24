@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { UserOutlined, LockOutlined } from '@ant-design/icons';
 import { Link } from 'react-router-dom';
 import { Alert } from 'antd';
-import { Formik } from 'formik';
 import * as yup from 'yup';
 import { userApi } from '../../api';
 import { useDispatch, userActions } from '../../store';
@@ -56,61 +55,52 @@ const Signup = () => {
   return (
     <AuthBlock>
       <div className={classes.authElementsBlock}>
-        <div>
-          <p className={classes.primaryText}>{t('auth.signup')}</p>
-        </div>
-        <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
-          {({ isSubmitting }) => (
-            <Form name="signup">
-              {error && (
-                <Alert message={error} type="error" showIcon style={{ marginBottom: 20 }} />
-              )}
-              <Input
-                name="email"
-                placeholder={t('auth.field.email')}
-                autoComplete="email"
-                prefix={<UserOutlined className="site-form-item-icon" />}
-              />
-              <Input
-                name="firstName"
-                placeholder={t('auth.field.firstName')}
-                autoComplete="given-name"
-                prefix={<UserOutlined className="site-form-item-icon" />}
-              />
-              <Input
-                name="lastName"
-                placeholder={t('auth.field.lastName')}
-                autoComplete="family-name"
-                prefix={<UserOutlined className="site-form-item-icon" />}
-              />
-              <Input
-                name="password"
-                type="password"
-                placeholder={t('auth.field.password')}
-                autoComplete="new-password"
-                prefix={<LockOutlined className="site-form-item-icon" />}
-              />
-              <Input
-                name="confirm"
-                type="password"
-                placeholder={t('auth.field.confirmPassword')}
-                autoComplete="new-password"
-                prefix={<LockOutlined className="site-form-item-icon" />}
-              />
-              <Radio
-                name="type"
-                options={[
-                  { label: t('auth.field.teacher'), value: 'TEACHER' },
-                  { label: t('auth.field.school'), value: 'SCHOOL' },
-                ]}
-              />
-              <Button
-                title={t('auth.signup')}
-                disabled={isSubmitting}
-              />
-            </Form>
+        <h1 className={classes.primaryText}>{t('auth.signup')}</h1>
+        <Form name="signup" initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
+          {error && (
+            <Alert message={error} type="error" showIcon style={{ marginBottom: 20 }} />
           )}
-        </Formik>
+          <Input
+            name="email"
+            placeholder={t('auth.field.email')}
+            autoComplete="email"
+            prefix={<UserOutlined className="site-form-item-icon" />}
+          />
+          <Input
+            name="firstName"
+            placeholder={t('auth.field.firstName')}
+            autoComplete="given-name"
+            prefix={<UserOutlined className="site-form-item-icon" />}
+          />
+          <Input
+            name="lastName"
+            placeholder={t('auth.field.lastName')}
+            autoComplete="family-name"
+            prefix={<UserOutlined className="site-form-item-icon" />}
+          />
+          <Input
+            name="password"
+            type="password"
+            placeholder={t('auth.field.password')}
+            autoComplete="new-password"
+            prefix={<LockOutlined className="site-form-item-icon" />}
+          />
+          <Input
+            name="confirm"
+            type="password"
+            placeholder={t('auth.field.confirmPassword')}
+            autoComplete="new-password"
+            prefix={<LockOutlined className="site-form-item-icon" />}
+          />
+          <Radio
+            name="type"
+            options={[
+              { label: t('auth.field.teacher'), value: 'TEACHER' },
+              { label: t('auth.field.school'), value: 'SCHOOL' },
+            ]}
+          />
+          <Button title={t('auth.signup')} />
+        </Form>
       </div>
       <Link to="/signin" className={classes.secondaryTextAuthButton}>{t('general.back')}</Link>
     </AuthBlock>

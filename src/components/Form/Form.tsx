@@ -1,17 +1,24 @@
 import React from 'react';
 import { Form as AntForm, FormProps as AntFormProps } from 'antd';
-import { useFormikContext } from 'formik';
+import { Formik, FormikConfig, FormikValues } from 'formik';
 
 interface FormProps extends AntFormProps {
+  name: string;
+  initialValues: FormikValues;
+  validationSchema: any | (() => any);
+  onSubmit: FormikConfig<FormikValues>['onSubmit'];
   children: React.ReactNode;
 }
 
-const Form = ({ children, ...props }: FormProps) => {
-  const { submitForm } = useFormikContext();
+const Form = ({ name, initialValues, validationSchema, onSubmit, children, ...props }: FormProps) => {
   return (
-    <AntForm {...props} onFinish={submitForm}>
-      {children}
-    </AntForm>
+    <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
+      {({ submitForm }) => (
+        <AntForm name={name} {...props} onFinish={submitForm}>
+          {children}
+        </AntForm>
+      )}
+    </Formik>
   );
 };
 
