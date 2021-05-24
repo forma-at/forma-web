@@ -1,15 +1,21 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { LockOutlined } from '@ant-design/icons';
+import { Alert } from 'antd';
 import { Formik } from 'formik';
 import * as yup from 'yup';
-import { LockOutlined } from '@ant-design/icons';
+import queryString from 'query-string';
+import { userApi } from '../../api';
 import { Form, Input, Button } from '../../components';
 import AuthBlock from '../../components/AuthBlock';
 import classes from '../../components/AuthBlock.module.scss';
 
 const PasswordReset = () => {
   const { t } = useTranslation();
+  const location = useLocation();
+  const [error, setError] = useState(null);
+  const [success, setSuccess] = useState(null);
 
   const initialValues = { password: '', confirm: '' };
 
@@ -20,8 +26,23 @@ const PasswordReset = () => {
     )),
   });
 
-  const onSubmit = ({ password, confirm }) => {
-    console.log(password, confirm);
+  const onSubmit = async ({ password }) => {
+    try {
+      const { userId, code } = queryString.parse(location.search);
+      if (!userId || !code) return setError(t('auth.error.resetCodeInvalid'));
+      await userApi.resetPassword(userId, code, password);
+      if (error) setError(null);
+      setSuccess(t('auth.success.resetPassword'));
+    } catch (err) {
+      if (success) setSuccess(null);
+      if (err?.response?.status === 404) {
+        setError(t('auth.error.resetCodeInvalid'));
+      } else if (err?.response?.status === 400) {
+        setError(t('auth.error.passwordWeak'));
+      } else {
+        setError(t('general.error.unexpected'));
+      }
+    }
   };
 
   return (
@@ -32,6 +53,12 @@ const PasswordReset = () => {
         <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
           {({ isSubmitting }) => (
             <Form name="resetPassword">
+              {error && (
+                <Alert message={error} type="error" showIcon style={{ marginBottom: 20 }} />
+              )}
+              {success && (
+                <Alert message={success} type="success" showIcon style={{ marginBottom: 20 }} />
+              )}
               <Input
                 name="password"
                 type="password"
