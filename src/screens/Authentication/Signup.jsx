@@ -1,102 +1,105 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Form, Input, Switch } from 'antd';
-import { UserOutlined, LockOutlined, EyeInvisibleOutlined, EyeTwoTone } from '@ant-design/icons';
+import { UserOutlined, LockOutlined } from '@ant-design/icons';
 import { Link } from 'react-router-dom';
-import AuthButton from '../../components/AuthButton';
+import * as yup from 'yup';
+import { userApi } from '../../api';
+import { useDispatch, userActions } from '../../store';
+import { Form, Input, Button, Radio, Alert } from '../../components';
 import AuthBlock from '../../components/AuthBlock';
 import classes from '../../components/AuthBlock.module.scss';
 
 const Signup = () => {
-  const { t } = useTranslation();
-  function onChange(checked) {
-  }
+  const { t, i18n } = useTranslation();
+  const dispatch = useDispatch();
+  const [error, setError] = useState(null);
+
+  const initialValues = {
+    email: '',
+    firstName: '',
+    lastName: '',
+    password: '',
+    confirm: '',
+    type: 'TEACHER',
+  };
+
+  const validationSchema = yup.object({
+    email: yup.string().email(t('auth.error.invalidEmail')).required(t('auth.required.email')),
+    firstName: yup.string().required(t('auth.required.firstName')),
+    lastName: yup.string().required(t('auth.required.lastName')),
+    password: yup.string().required(t('auth.required.password')),
+    confirm: yup.string().test('passwords-match', t('auth.error.passwordMismatch'), (value, context) => (
+      value === context.parent.password
+    )),
+    type: yup.string().required(t('auth.required.type')),
+  });
+
+  const onSubmit = async ({ email, firstName, lastName, password, type }, actions) => {
+    try {
+      const response = await userApi.createUser(type, email, firstName, lastName, password, i18n.language);
+      const { userId, token } = response.data;
+      dispatch(userActions.login({ userId, token, rememberMe: true }));
+    } catch (err) {
+      if (err?.response?.status === 400) {
+        const { details } = err.response.data;
+        if ('email' in details) actions.setFieldError('email', t('auth.error.emailInUse'));
+        if ('password' in details) actions.setFieldError('password', t('auth.error.passwordWeak'));
+        setError(t('auth.error.signupFailed'));
+      } else {
+        setError(t('general.error.unexpected'));
+      }
+    }
+  };
+
   return (
     <AuthBlock>
       <div className={classes.authElementsBlock}>
-        <div className={classes.primaryWithSecondary}>
-          <p className={classes.primaryText}> {t('auth.signup')} </p>{' '}
-        </div>
-        <Form
-          name="normal_login"
-          className="login-form"
-          initialValues={{
-            remember: true,
-          }}
-        >
-          <Form.Item
-            name={t('auth.username')}
-            rules={[
-              {
-                required: true,
-              },
+        <h1 className={classes.primaryText}>{t('auth.signup')}</h1>
+        <Form name="signup" initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
+          <Alert shown={!!error} message={error} type="error" showIcon />
+          <Input
+            name="email"
+            placeholder={t('auth.field.email')}
+            autoComplete="email"
+            prefix={<UserOutlined className="site-form-item-icon" />}
+          />
+          <Input
+            name="firstName"
+            placeholder={t('auth.field.firstName')}
+            autoComplete="given-name"
+            prefix={<UserOutlined className="site-form-item-icon" />}
+          />
+          <Input
+            name="lastName"
+            placeholder={t('auth.field.lastName')}
+            autoComplete="family-name"
+            prefix={<UserOutlined className="site-form-item-icon" />}
+          />
+          <Input
+            name="password"
+            type="password"
+            placeholder={t('auth.field.password')}
+            autoComplete="new-password"
+            prefix={<LockOutlined className="site-form-item-icon" />}
+          />
+          <Input
+            name="confirm"
+            type="password"
+            placeholder={t('auth.field.confirmPassword')}
+            autoComplete="new-password"
+            prefix={<LockOutlined className="site-form-item-icon" />}
+          />
+          <Radio
+            name="type"
+            options={[
+              { label: t('auth.field.teacher'), value: 'TEACHER' },
+              { label: t('auth.field.school'), value: 'SCHOOL' },
             ]}
-          >
-            <Input prefix={<UserOutlined className="site-form-item-icon" />} placeholder={t('auth.username')} />{' '}
-          </Form.Item>{' '}
-          <Form.Item
-            name={t('auth.fname')}
-            rules={[
-              {
-                required: true,
-              },
-            ]}
-          >
-            <Input prefix={<UserOutlined className="site-form-item-icon" />} placeholder={t('auth.fname')} />{' '}
-          </Form.Item>{' '}
-          <Form.Item
-            name={t('auth.lname')}
-            rules={[
-              {
-                required: true,
-              },
-            ]}
-          >
-            <Input prefix={<UserOutlined className="site-form-item-icon" />} placeholder={t('auth.lname')} />{' '}
-          </Form.Item>{' '}
-          <Form.Item
-            name={t('auth.password')}
-            rules={[
-              {
-                required: true,
-              },
-            ]}
-          >
-            <Input.Password
-              prefix={<LockOutlined className="site-form-item-icon" />}
-              type="password"
-              placeholder={t('auth.password')}
-              iconRender={(visible) => (visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />)}
-            />{' '}
-          </Form.Item>{' '}
-          <Form.Item
-            name={t('auth.confPassword')}
-            rules={[
-              {
-                required: true,
-              },
-            ]}
-          >
-            <Input.Password
-              prefix={<LockOutlined className="site-form-item-icon" />}
-              type="password"
-              placeholder={t('auth.confPassword')}
-              iconRender={(visible) => (visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />)}
-            />
-          </Form.Item>
-          <Form.Item>
-            <div className={classes.teacherOrSchoolCheck}>
-              <div className={classes.secondaryTextAuth}>{t('auth.teacher')}</div>
-              <Switch className={classes.switchForma} defaultChecked onChange={onChange} />
-              <div className={classes.secondaryTextAuth}>{t('auth.school')}</div>
-            </div>
-          </Form.Item>
-          <Form.Item>
-            <AuthButton>{t('auth.continue')}</AuthButton>
-          </Form.Item>
+          />
+          <Button title={t('auth.signup')} />
         </Form>
-        <Link className={classes.secondaryTextAuthButton} to="/signin"> {t('auth.goBack')} </Link>
       </div>
+      <Link to="/signin" className={classes.secondaryTextAuthButton}>{t('general.back')}</Link>
     </AuthBlock>
   );
 };

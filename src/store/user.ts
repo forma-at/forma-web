@@ -21,8 +21,8 @@ const userSlice = createSlice({
   name: 'user',
   initialState,
   reducers: {
-    login: (state, action: PayloadAction<{ userId: string; token: string; }>) => {
-      storage.set(storage.BEARER_TOKEN, action.payload.token);
+    login: (state, action: PayloadAction<{ userId: string; token: string; rememberMe: boolean; }>) => {
+      if (action.payload.rememberMe) storage.set(storage.BEARER_TOKEN, action.payload.token);
       state.userId = action.payload.userId;
       state.token = action.payload.token;
     },

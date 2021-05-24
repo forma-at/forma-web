@@ -1,9 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Select, Input, Switch } from 'antd';
-import { UserOutlined, LockOutlined, EyeInvisibleOutlined, EyeTwoTone } from '@ant-design/icons';
-import { Link } from 'react-router-dom';
-import AuthButton from './AuthButton';
+import { Select, Input } from 'antd';
 import classes from './AuthBlock.module.scss';
 
 const SignUpPrime = () => {
@@ -12,7 +9,7 @@ const SignUpPrime = () => {
 
   return (
     <div className={classes.authElementsBlock}>
-      <div className={classes.primaryWithSecondary}>
+      <div>
         <p className={classes.primaryText}> {t('auth.school')} + " " + {t('auth.signup')} </p>{' '}
       </div>
       <Input.Group compact>

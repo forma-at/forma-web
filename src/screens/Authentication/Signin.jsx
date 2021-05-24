@@ -1,69 +1,72 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Form, Input, Checkbox } from 'antd';
-import { UserOutlined, LockOutlined, EyeInvisibleOutlined, EyeTwoTone } from '@ant-design/icons';
+import { UserOutlined, LockOutlined } from '@ant-design/icons';
 import { Link } from 'react-router-dom';
-import AuthButton from '../../components/AuthButton';
+import * as yup from 'yup';
+import { userApi } from '../../api';
+import { useDispatch, userActions } from '../../store';
+import { Form, Input, Checkbox, Button, Alert } from '../../components';
 import AuthBlock from '../../components/AuthBlock';
 import classes from '../../components/AuthBlock.module.scss';
 
 const Signin = () => {
   const { t } = useTranslation();
+  const dispatch = useDispatch();
+  const [error, setError] = useState(null);
+
+  const initialValues = { email: '', password: '', rememberMe: true };
+
+  const validationSchema = yup.object({
+    email: yup.string().required(t('auth.required.email')),
+    password: yup.string().required(t('auth.required.password')),
+    rememberMe: yup.boolean(),
+  });
+
+  const onSubmit = async ({ email, password, rememberMe }) => {
+    try {
+      const response = await userApi.authenticate(email, password);
+      const { userId, token } = response.data;
+      dispatch(userActions.login({ userId, token, rememberMe }));
+    } catch (err) {
+      if (err?.response?.status === 400) {
+        setError(t('auth.error.signinFailed'));
+      } else {
+        setError(t('general.error.unexpected'));
+      }
+    }
+  };
+
   return (
     <AuthBlock>
       <div className={classes.authElementsBlock}>
-        <div className={classes.primaryWithSecondary}>
-          <p className={classes.primaryText}> {t('auth.signin')} </p>
-        </div>
-
-        <Form
-          name="normal_login"
-          className="login-form"
-          initialValues={{
-            remember: true,
-          }}
-        >
-          <Form.Item
-            name={t('auth.username')}
-            rules={[
-              {
-                required: true,
-                message: 'Please input your Username!',
-              },
-            ]}
-          >
-            <Input prefix={<UserOutlined className="site-form-item-icon" />} placeholder={t('auth.username')} />{' '}
-          </Form.Item>
-          <Form.Item
-            name={t('auth.password')}
-            rules={[
-              {
-                required: true,
-                message: 'Please input your Password!',
-              },
-            ]}
-          >
-            <Input.Password
-              prefix={<LockOutlined className="site-form-item-icon" />}
-              type="password"
-              placeholder={t('auth.password')}
-              iconRender={(visible) => (visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />)}
-            />
-          </Form.Item>
-          <Form.Item>
-            <Form.Item name="remember" valuePropName="checked" noStyle>
-              <Checkbox className={classes.secondaryTextAuth}> {t('auth.rememberMe')} </Checkbox>
-            </Form.Item>
-          </Form.Item>
-          <Form.Item>
-            <AuthButton>{t('auth.login')}</AuthButton>
-          </Form.Item>
-          <Link className={classes.secondaryTextAuthButton} to="/password/forgot">
+        <h1 className={classes.primaryText}>{t('auth.signin')}</h1>
+        <Form name="signin" initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
+          <Alert shown={!!error} message={error} type="error" showIcon />
+          <Input
+            name="email"
+            placeholder={t('auth.field.email')}
+            autoComplete="email"
+            prefix={<UserOutlined className="site-form-item-icon" />}
+          />
+          <Input
+            name="password"
+            type="password"
+            placeholder={t('auth.field.password')}
+            autoComplete="current-password"
+            prefix={<LockOutlined className="site-form-item-icon" />}
+          />
+          <Checkbox
+            name="rememberMe"
+            title={t('auth.field.rememberMe')}
+            className={classes.secondaryTextAuth}
+          />
+          <Button title={t('auth.signin')} />
+          <Link to="/password/forgot" className={classes.secondaryTextAuthButton}>
             {t('auth.forgotPassword')}
           </Link>
         </Form>
       </div>
-      <Link className={classes.secondaryTextAuthButton} to="/signup"> {t('auth.signupSwitch')} </Link>
+      <Link to="/signup" className={classes.secondaryTextAuthButton}>{t('auth.createAccount')}</Link>
     </AuthBlock>
   );
 };
