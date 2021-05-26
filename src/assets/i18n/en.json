@@ -7,11 +7,13 @@
     "en": "English",
     "greetings": "Welcome to Forma website",
     "back": "Go back",
-    "error.unexpected": "An unexpected error has occured."
+    "error.unexpected": "An unexpected error has occured.",
+    "phonenumber": "Phone Number",
+    "cancel": "Cancel"
   },
   "auth": {
-    "signin": "Sign in",
-    "signup": "Sign up",
+    "signin": "Sign In",
+    "signup": "Sign Up",
     "forgotPassword": "Forgot password",
     "resetPassword": "Reset password",
     "createAccount": "Create a new account",
@@ -19,6 +21,7 @@
     "resetPasswordInfo": "Great! Now you can create your new password.",
     "field.email": "Email",
     "field.firstName": "First name",
+    "field.description": "The description of the school, such as the substitution policy",
     "field.lastName": "Last name",
     "field.password": "Password",
     "field.newPassword": "New password",

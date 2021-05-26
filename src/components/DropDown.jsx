@@ -2,9 +2,10 @@ import React from 'react';
 import { Menu, Dropdown } from 'antd';
 import { useTranslation } from 'react-i18next';
 import { DownOutlined } from '@ant-design/icons';
+import classnames from 'classnames';
 import classes from './AuthBlock.module.scss';
 
-const DropDown = () => {
+const DropDown = ({ className }) => {
 
   const { t, i18n } = useTranslation();
 
@@ -24,7 +25,7 @@ const DropDown = () => {
   );
 
   return (
-    <Dropdown className={classes.langDrop} overlay={menu} trigger={['click']}>
+    <Dropdown className={classnames(classes.langDrop, className)} overlay={menu} trigger={['click']}>
       <div className="ant-dropdown-link" onClick={(e) => e.preventDefault()}>
         {t('general.lang')} <DownOutlined />
       </div>

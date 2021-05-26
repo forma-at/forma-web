@@ -7,7 +7,9 @@
     "en": "English",
     "greetings": "Tervetuloa Forman nettisivulle",
     "back": "Takaisin",
-    "error.unexpected": "TODO"
+    "error.unexpected": "TODO",
+    "phonenumber": "Puhelin Numero",
+    "cancel": "Kumoa"
   },
   "auth": {
     "signin": "Kirjaudu",
@@ -19,6 +21,7 @@
     "resetPasswordInfo": "Hienoa! Nyt voit luoda uuden salasanasi!",
     "field.email": "Sähköposti",
     "field.firstName": "Etunimi",
+    "field.description": "Koulun kuvaus, kuten korvauskäytäntö",
     "field.lastName": "Sukunimi",
     "field.password": "Salasana",
     "field.newPassword": "Uusi salasanasi",

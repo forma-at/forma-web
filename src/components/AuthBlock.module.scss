@@ -131,6 +131,10 @@ img {
     }
 }
 
+.langDropMargin {
+    margin-bottom: 100px;
+}
+
 .secondaryTextAuthButton{
     color:#8A8A8A;
     &:hover {
@@ -200,9 +204,7 @@ img {
     width: 100%;
 }
 
-.langDrop {
-    margin-bottom: 125px;
-}
+
 
 .loadingForma {
     display: flex;

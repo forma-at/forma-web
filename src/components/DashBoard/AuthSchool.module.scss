@@ -1,0 +1,54 @@
+.page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-image: url(../../assets/images/authbckgrnd.jpg);
+}
+
+.whiteBlock {
+  display: flex;
+  width: 688px;
+  background: #ffffff;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  border-radius: 30px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+}
+
+
+img {
+  width: 150px;
+  height: 150px;
+  border-radius: 30px;
+  margin: 20px;
+}
+
+.secondaryText {
+  font-family: Lato;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 20px;
+  margin:10px;
+  text-align: center;
+  text-indent: 1px;
+
+  color: #2d6a65;
+
+}
+
+.langDrop{
+  color:#49A38C;
+  &:hover {
+      color: #2d6a65;
+  }
+  &:active {
+      color: #2d6a65;
+  }
+  &:focus {
+      color: #49a38c;
+  }
+  margin-bottom: 125px;
+}
+
