@@ -1,7 +1,62 @@
+$white: #FFFFFF;
+$light: #55B79F;
+$darkest: #459B87;
+$dark: #49A38C;
+$highlight: #90F2E1;
+$darkerThanDarkest: #2D6A65;
+
 .page {
   display: flex;
   justify-content: center;
   align-items: center;
   height: 100vh;
   background-image: url(../../assets/images/authbckgrnd.jpg);
+}
+
+.Sider {
+  background: $white;
+}
+
+.MainContent {
+  background-image: url(../../assets/images/dashbckgrnd.jpg);
+
+}
+
+.Content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.Header {
+  background: none;
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+}
+
+img {
+  width: 50px;
+  height: 49.55px;
+}
+
+.DataBox {
+  width: 885px;
+  background-color:$white ;
+}
+
+.headerText {
+  width: 68px;
+  height: 50px;
+  font-family: Alata;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 23px;
+  line-height: 150%;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  text-indent: 1px;
+  color: $darkerThanDarkest;
 }
