@@ -96,7 +96,7 @@ const Signup = () => {
               { label: t('auth.field.school'), value: 'SCHOOL' },
             ]}
           />
-          <Button title={t('auth.signup')} />
+          <Button type="primary" title={t('auth.signup')} />
         </Form>
       </div>
       <Link to="/signin" className={classes.secondaryTextAuthButton}>{t('general.back')}</Link>

@@ -60,7 +60,7 @@ const Signin = () => {
             title={t('auth.field.rememberMe')}
             className={classes.secondaryTextAuth}
           />
-          <Button title={t('auth.signin')} />
+          <Button type="primary" title={t('auth.signin')} />
           <Link to="/password/forgot" className={classes.secondaryTextAuthButton}>
             {t('auth.forgotPassword')}
           </Link>

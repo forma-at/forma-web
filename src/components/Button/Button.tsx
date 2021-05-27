@@ -19,7 +19,11 @@ const Button = ({ title, ...props }: ButtonProps) => {
         htmlType="submit"
         disabled={isSubmitting}
         {...props}
-        className={classNames(classes.Button, props.className)}
+        className={classNames(
+          classes.Button,
+          props.type === 'primary' && classes.ButtonPrimary,
+          props.type === 'ghost' && classes.ButtonSecondary,
+        )}
       >
         {title}
       </AntButton>

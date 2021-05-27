@@ -16,8 +16,8 @@ const SignUpPrime = () => {
       </div>
       <Form>
         <Input.Group compact style={{ margin: '20px' }}>
-          <Input style={{ width: '40%' }} placeholder="ZIP" />
           <Input style={{ width: '60%' }} placeholder="ADDRESS" />
+          <Input style={{ width: '40%' }} placeholder="ZIP" />
         </Input.Group>
         <Select placeholder="CITY" style={{ margin: '20px', width: '100%' }}>
           <Option value="HELSINKI">Helsinki</Option>
@@ -27,8 +27,8 @@ const SignUpPrime = () => {
         <Input style={{ margin: '20px', width: '100%' }} placeholder={t('general.phonenumber')} />
         <TextArea rows={4} style={{ margin: '20px' }} placeholder={t('auth.field.description')} />
         <div>
-          <Button title={t('auth.signup')} />
-          <Button title={t('general.cancel')} />
+          <Button type="primary" title={t('auth.signup')} />
+          <Button type="ghost" title={t('general.cancel')} />
         </div>
       </Form>
 

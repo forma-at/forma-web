@@ -44,7 +44,7 @@ const PasswordForgot = () => {
             prefix={<UserOutlined className="site-form-item-icon" />}
           />
           <p className={classes.alertSecondary}>{t('auth.forgotPasswordInfo')}</p>
-          <Button title={t('auth.forgotPassword')} />
+          <Button type="primary" title={t('auth.forgotPassword')} />
         </Form>
       </div>
       <Link to="/signin" className={classes.secondaryTextAuthButton}>{t('general.back')}</Link>
