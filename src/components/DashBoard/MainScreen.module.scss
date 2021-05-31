@@ -5,6 +5,7 @@ $dark: #49A38C;
 $highlight: #90F2E1;
 $darkerThanDarkest: #2D6A65;
 $grey:#8A8A8A;
+$lightgrey: #BABABA;
 
 .page {
   display: flex;
@@ -27,7 +28,7 @@ $grey:#8A8A8A;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-direction: column;
+  flex-direction: row;
 }
 
 .Header {
@@ -35,6 +36,7 @@ $grey:#8A8A8A;
   display: flex;
   align-items: center;
   flex-direction: row;
+  justify-content: space-between;
 }
 
 img {
@@ -66,15 +68,15 @@ img {
 .leftMenu {
   height: 100vh;
   display: flex;
-  justify-content: center;
-  align-items: center;
+  justify-content:flex-start;
   flex-direction: column;
 }
 
 /* Fuck this moth##fuc/&in item!!!!!!!! Scumble piece of shit doesn't change colors when clicked.... */
 .menuItem {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
+  flex-direction: row;
   align-items: center;
   background-color: white;
   font-family: Lato;
@@ -107,4 +109,48 @@ img {
       background-color: $highlight;
       color: white;
 }
+}
+
+.menuGroup {
+  padding-top: 60px;
+}
+
+.schoolIcon {
+  font-size: 80px;
+  color: $grey;
+  padding-top: 100px;
+}
+
+.leftMenuTextPrime {
+  font-family: Lato;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 25px;
+  line-height: 130%;
+  /* or 32px */
+  
+  display: flex;
+  align-items: center;
+  text-align: center;
+  text-indent: 1px;
+  color: $grey;  
+  padding-top: 30px;
+}
+
+.leftMenuTextSecondary {
+  font-family: Lato;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 20px;
+  line-height: 150%;
+  /* or 30px */
+  
+  text-align: center;
+  text-indent: 1px;
+  color: $lightgrey;
+  padding-top: 30px;
+}
+
+.dropdownBox {
+  padding-left: 50px;
 }

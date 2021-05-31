@@ -1,6 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Layout, Menu, Breadcrumb } from 'antd';
+import { TeamOutlined, TableOutlined, SettingOutlined, LogoutOutlined, UserOutlined } from '@ant-design/icons';
 import classes from './MainScreen.module.scss';
 import flogo from '../../assets/images/logomini.png';
 import DropDown from '../DropDown';
@@ -14,17 +15,30 @@ const MainScreen = ({ children }) => {
     <Layout style={{ minHeight: '100vh' }}>
       <Sider className={classes.Sider}>
         <div className={classes.leftMenu}>
-          <Menu defaultSelectedKeys={['1']} mode="inline">
+          <UserOutlined className={classes.schoolIcon} />
+          <div className={classes.leftMenuTextArea}>
+            <div className={classes.leftMenuTextPrime}>
+              FirstName Lastname
+            </div>
+            <div className={classes.leftMenuTextSecondary}>
+              School's Name
+            </div>
+          </div>
+          <Menu defaultSelectedKeys={['1']} mode="inline" className={classes.menuGroup}>
             <Menu.Item className={classes.menuItem} key="1">
+              <TableOutlined />
               {t('dashboard.school.schedule')}
             </Menu.Item>
             <Menu.Item className={classes.menuItem} key="2">
+              <TeamOutlined />
               {t('dashboard.school.teachers')}
             </Menu.Item>
             <Menu.Item className={classes.menuItem} key="9">
+              <SettingOutlined />
               {t('dashboard.settings')}
             </Menu.Item>
             <Menu.Item className={classes.menuItem} key="4">
+              <LogoutOutlined />
               {t('dashboard.logout')}
             </Menu.Item>
           </Menu>
@@ -32,8 +46,11 @@ const MainScreen = ({ children }) => {
       </Sider>
       <Layout className={classes.MainContent}>
         <Header className={classes.Header}>
-          <img className={classes.flogo} src={flogo} alt="Forma Logo" />
-          <div className={classes.headerText}>{t('general.forma')}</div>
+          <div className={classes.Header}>
+            <img className={classes.flogo} src={flogo} alt="Forma Logo" />
+            <div className={classes.headerText}>{t('general.forma')}</div>
+          </div>
+          <div className={classes.dropdownBox}><DropDown /></div>
         </Header>
         <Content style={{ margin: '0 16px' }}>
           <div className={classes.Content}>
