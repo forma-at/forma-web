@@ -4,6 +4,7 @@ $darkest: #459B87;
 $dark: #49A38C;
 $highlight: #90F2E1;
 $darkerThanDarkest: #2D6A65;
+$grey:#8A8A8A;
 
 .page {
   display: flex;
@@ -42,8 +43,9 @@ img {
 }
 
 .DataBox {
-  width: 885px;
-  background-color:$white ;
+  background-color:$white;
+  width: 80%;
+  border-radius: 30%;
 }
 
 .headerText {
@@ -59,4 +61,49 @@ img {
   text-align: center;
   text-indent: 1px;
   color: $darkerThanDarkest;
+}
+
+.leftMenu {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.menuItem {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: white;
+  font-family: Lato;
+  font-style: normal;
+  font-weight: bold;
+  font-size: 20px;
+  color: $grey;
+  &:hover {
+    background-color: $highlight;
+    color: $grey;
+  }
+  &:active {
+      background-color: $highlight;
+      color: white;
+  }
+  &:focus {
+      background-color: #49a38c;
+      border-color: #49a38c;
+}
+&::before {
+  background-color: #49a38c;
+  border-color: #49a38c;
+}
+&::after {
+      background: $highlight;
+      color: white;
+      border: none;
+}
+&::selection {
+      background-color: $highlight;
+      color: white;
+}
 }

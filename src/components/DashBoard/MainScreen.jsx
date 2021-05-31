@@ -4,6 +4,7 @@ import { Layout, Menu, Breadcrumb } from 'antd';
 import classes from './MainScreen.module.scss';
 import flogo from '../../assets/images/logomini.png';
 import DropDown from '../DropDown';
+import ScheduleData from './ScheduleData';
 
 const MainScreen = ({ children }) => {
   const { t } = useTranslation();
@@ -12,18 +13,22 @@ const MainScreen = ({ children }) => {
   return (
     <Layout style={{ minHeight: '100vh' }}>
       <Sider className={classes.Sider}>
-        <div className="logo" />
-        <Menu theme="light" defaultSelectedKeys={['1']} mode="inline">
-          <Menu.Item key="1">
-            Option 1
-          </Menu.Item>
-          <Menu.Item key="2">
-            Option 2
-          </Menu.Item>
-          <Menu.Item key="9">
-            Files
-          </Menu.Item>
-        </Menu>
+        <div className={classes.leftMenu}>
+          <Menu defaultSelectedKeys={['1']} mode="inline">
+            <Menu.Item className={classes.menuItem} key="1">
+              {t('dashboard.school.schedule')}
+            </Menu.Item>
+            <Menu.Item className={classes.menuItem} key="2">
+              {t('dashboard.school.teachers')}
+            </Menu.Item>
+            <Menu.Item className={classes.menuItem} key="9">
+              {t('dashboard.settings')}
+            </Menu.Item>
+            <Menu.Item className={classes.menuItem} key="4">
+              {t('dashboard.logout')}
+            </Menu.Item>
+          </Menu>
+        </div>
       </Sider>
       <Layout className={classes.MainContent}>
         <Header className={classes.Header}>
@@ -33,7 +38,7 @@ const MainScreen = ({ children }) => {
         <Content style={{ margin: '0 16px' }}>
           <div className={classes.Content}>
             <div className={classes.DataBox}>
-              The Data goes here
+              <ScheduleData />
             </div>
           </div>
 

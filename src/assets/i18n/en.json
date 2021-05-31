@@ -45,6 +45,11 @@
     "success.resetPassword": "We have reset your password!"
   },
   "dashboard": {
-    "welcome": "Welcome back!"
+    "welcome": "Welcome back!",
+    "settings": "Settings",
+    "logout": "Log Out",
+    "school.schedule": "Schedule",
+    "school.teachers": "Teachers"
+    
   }
 }

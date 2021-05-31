@@ -45,6 +45,10 @@
     "success.resetPassword": "TODO!"
   },
   "dashboard": {
-    "welcome": "Tervetuloa takaisin!"
+    "welcome": "Tervetuloa takaisin!",
+    "settings": "Asetukset",
+    "logout": "Kirjaudu Ulos",
+    "school.schedule": "Lukujärjestys",
+    "school.teachers": "Opettajat"
   }
 }
