@@ -18,7 +18,7 @@
   
 }
 
-.subjectAndClass {
+.rowElement {
   display: flex;
   flex-direction: row;
   justify-content: flex-start;
@@ -51,12 +51,29 @@
   padding-bottom: 15px;
 }
 
+.SelectTime {
+  padding: 15px;
+  margin:15px
+}
+
 .Divider {
   min-width: 60%;
   display: flex;
   align-items: center;
   max-width: 80%;
   padding-left: 15px;
-  margin:0%;
+  margin: 0%;
 
+}
+
+.calendarSmall {
+  width: 300px;
+  border: 1px solid #f0f0f0;
+  border-radius: 5px;
+  margin:15px;
+
+}
+
+.textField {
+  margin: 15px;
 }
