@@ -1,0 +1,62 @@
+.mainBlock {
+  min-width: 376px;
+  max-width: 100%;
+}
+
+.textPrimary {
+  font-family: Alata;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 23px;
+  /* or 34px */
+
+  display: flex;
+  justify-content: start;
+  text-indent: 1px;
+  padding-left: 20px;
+  padding: 15px;
+  
+}
+
+.subjectAndClass {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+}
+
+.columnElement {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.textSecondary {
+  font-family: Alata;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 15px;
+  line-height: 150%;
+  /* identical to box height, or 22px */
+  
+  display: flex;
+  align-items: center;
+  text-indent: 1px;
+  padding: 15px;
+}
+
+.Select {
+  width: 178px;
+  height: 39px;
+  padding-left: 15px;
+  padding-bottom: 15px;
+}
+
+.Divider {
+  min-width: 60%;
+  display: flex;
+  align-items: center;
+  max-width: 80%;
+  padding-left: 15px;
+  margin:0%;
+
+}
