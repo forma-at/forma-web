@@ -72,43 +72,41 @@ img {
   flex-direction: column;
 }
 
-/* Fuck this moth##fuc/&in item!!!!!!!! Scumble piece of shit doesn't change colors when clicked.... */
 .menuItem {
   display: flex;
   justify-content: flex-start;
   flex-direction: row;
   align-items: center;
-  background-color: white;
+  background-color: $white !important;
   font-family: Lato;
   font-style: normal;
   font-weight: bold;
   font-size: 20px;
-  color: $grey;
+  color: $grey !important;
   &:hover {
-    background-color: $highlight;
-    color: $grey;
+    background-color: $highlight !important;
+    color: $grey !important;
   }
   &:active {
-      background-color: $highlight;
-      color: white;
+      background-color: $highlight !important;
+      color: white !important;
   }
   &:focus {
       background-color: #49a38c;
       border-color: #49a38c;
 }
-&::before {
-  background-color: #49a38c;
-  border-color: #49a38c;
-}
-&::after {
-      background: $highlight;
-      color: white;
-      border: none;
-}
 &::selection {
-      background-color: $highlight;
+      background-color: $highlight !important;
       color: white;
 }
+}
+
+.menuItem::after {
+  border-right: 3px solid $dark !important;
+    transform: scaleY(0.0001);
+    opacity: 0;
+    transition: transform 0.15s cubic-bezier(0.215, 0.61, 0.355, 1), opacity 0.15s cubic-bezier(0.215, 0.61, 0.355, 1);
+    content: '';
 }
 
 .menuGroup {
