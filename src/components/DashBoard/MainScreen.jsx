@@ -6,6 +6,7 @@ import classes from './MainScreen.module.scss';
 import flogo from '../../assets/images/logomini.png';
 import DropDown from '../DropDown';
 import NewClass from './NewClass/NewClass';
+import ScheduleData from './ScheduleData';
 
 const MainScreen = ({ children }) => {
   const { t } = useTranslation();
@@ -55,7 +56,7 @@ const MainScreen = ({ children }) => {
         <Content style={{ margin: '0 16px' }}>
           <div className={classes.Content}>
             <div className={classes.DataBox}>
-              <NewClass />
+              <ScheduleData />
             </div>
           </div>
 

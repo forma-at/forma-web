@@ -1,3 +1,12 @@
+$white: #FFFFFF;
+$light: #55B79F;
+$darkest: #459B87;
+$dark: #49A38C;
+$highlight: #90F2E1;
+$darkerThanDarkest: #2D6A65;
+$grey:#8A8A8A;
+$lightgrey: #BABABA;
+
 .mainBlock {
   min-width: 376px;
   max-width: 100%;
@@ -15,6 +24,7 @@
   text-indent: 1px;
   padding-left: 20px;
   padding: 15px;
+  color: $grey;
   
 }
 
@@ -22,6 +32,7 @@
   display: flex;
   flex-direction: row;
   justify-content: flex-start;
+  padding: 10px;
 }
 
 .columnElement {
@@ -41,19 +52,24 @@
   display: flex;
   align-items: center;
   text-indent: 1px;
-  padding: 15px;
+  padding-left: 15px;
+  padding-bottom: 15px;
+  color:$grey;
 }
 
 .Select {
-  width: 178px;
-  height: 39px;
-  padding-left: 15px;
   padding-bottom: 15px;
+  padding-left: 15px;
+  color: $lightgrey;
+  font-family: Alata;
+  font-style: normal;
+  font-weight: normal;
+
 }
 
 .SelectTime {
-  padding: 15px;
-  margin:15px
+  height: 50px;
+  margin: 15px;
 }
 
 .Divider {
@@ -76,4 +92,9 @@
 
 .textField {
   margin: 15px;
+  width: auto;
+  color: $lightgrey;
+  font-family: Alata;
+  font-style: normal;
+  font-weight: normal;
 }

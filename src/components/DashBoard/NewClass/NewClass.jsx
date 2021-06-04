@@ -2,6 +2,8 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { Divider, Select, Calendar, TimePicker, Input } from 'antd';
+import { lang } from 'moment';
+import Form from '../../../components/Form/Form';
 import Button from '../../../components/Button/Button';
 import classes from './NewClass.module.scss';
 
@@ -65,8 +67,8 @@ const NewClass = () => {
           <div className={classes.textSecondary}>
             Add Class Description
           </div>
-          <TextArea rows={4} className={classes.textField} placeholder={t('auth.field.description')} />
-          <Button type="primary" title="Create a New Class" />
+          <TextArea className={classes.textField} placeholder={t('auth.field.description')} />
+          <Form><Button type="primary" title="Create a New Class" /></Form>
         </div>
       </div>
     </div>
