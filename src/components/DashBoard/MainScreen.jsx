@@ -1,15 +1,17 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Layout, Menu, Breadcrumb } from 'antd';
+import { Layout, Menu, Breadcrumb, Button } from 'antd';
 import { TeamOutlined, TableOutlined, SettingOutlined, LogoutOutlined, UserOutlined } from '@ant-design/icons';
 import classes from './MainScreen.module.scss';
 import flogo from '../../assets/images/logomini.png';
 import DropDown from '../DropDown';
 import NewClass from './NewClass/NewClass';
 import ScheduleData from './ScheduleData';
+import BasicModal from '../Modals/BasicModal';
 
 const MainScreen = ({ children }) => {
   const { t } = useTranslation();
+  const [show, setShow] = useState(false);
   const { Header, Content, Footer, Sider } = Layout;
 
   return (
@@ -55,8 +57,9 @@ const MainScreen = ({ children }) => {
         </Header>
         <Content style={{ margin: '0 16px' }}>
           <div className={classes.Content}>
+            <BasicModal onClose={() => setShow(false)} show={show}><NewClass /></BasicModal>
             <div className={classes.DataBox}>
-              <ScheduleData />
+              <Button type="ghost" onClick={() => setShow(true)}>Add a new class</Button>
             </div>
           </div>
 
