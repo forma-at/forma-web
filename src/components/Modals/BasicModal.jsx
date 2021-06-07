@@ -12,7 +12,13 @@ const BasicModal = ({ children, show, onClose, props }) => {
     <div className={classes.modal}>
       <div className={classes.modalContent}>
         <div className={classes.modalHeader}>
-          <Button type="primary" shape="round" icon={<CloseOutlined />} size={'large'} onClick={onClose} />
+          <Button
+            type="primary"
+            shape="round"
+            icon={<CloseOutlined />}
+            onClick={onClose}
+            className={classes.closeButton}
+          />
         </div>
         { children }
       </div>

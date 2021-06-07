@@ -11,7 +11,6 @@ $lightgrey: #BABABA;
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
   background-image: url(../../assets/images/authbckgrnd.jpg);
 }
 
@@ -45,8 +44,10 @@ img {
 }
 
 .DataBox {
+  margin: 30px;
   background-color:$white;
   border-radius: 30px;
+
 }
 
 .headerText {
@@ -131,7 +132,6 @@ img {
   text-align: center;
   text-indent: 1px;
   color: $grey;  
-  padding-top: 30px;
 }
 
 .leftMenuTextSecondary {
@@ -150,4 +150,24 @@ img {
 
 .dropdownBox {
   padding-left: 50px;
+}
+
+.newClassHeader {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  margin: 30px;
+  justify-content: space-between;
+}
+
+.newClassButton {
+  color: #FFFFFF;
+  font-family: Alata, serif;
+  border-color: $dark;
+   background-color: $dark;
+   &:hover, &:active, &:focus {
+      background-color: $darkerThanDarkest;
+      border-color: $darkerThanDarkest;
+      color: #FFFFFF;
+   }
 }

@@ -16,13 +16,30 @@ $grey:#8A8A8A;
   display: flex;
   align-items: center;
   justify-content: center;
+  z-index: 999;
 
 }
 
 .modalContent {
   background-color:$white;
+  position: absolute;
   border-radius: 30px;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.modalHeader {
+  display: flex;
+  align-self: start;
+}
+
+.closeButton {
+  margin: 10px;
+  border-color: $dark;
+  background-color: $dark;
+  &:hover, &:active {
+     background-color: $darkerThanDarkest;
+     border-color: $darkerThanDarkest;
+  }
 }

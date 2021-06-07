@@ -1,7 +1,12 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Layout, Menu, Breadcrumb, Button } from 'antd';
-import { TeamOutlined, TableOutlined, SettingOutlined, LogoutOutlined, UserOutlined } from '@ant-design/icons';
+import { TeamOutlined,
+  TableOutlined,
+  SettingOutlined,
+  LogoutOutlined,
+  UserOutlined,
+  PlusOutlined } from '@ant-design/icons';
 import classes from './MainScreen.module.scss';
 import flogo from '../../assets/images/logomini.png';
 import DropDown from '../DropDown';
@@ -59,7 +64,17 @@ const MainScreen = ({ children }) => {
           <div className={classes.Content}>
             <BasicModal onClose={() => setShow(false)} show={show}><NewClass /></BasicModal>
             <div className={classes.DataBox}>
-              <Button type="ghost" onClick={() => setShow(true)}>Add a new class</Button>
+              <div className={classes.newClassHeader}>
+                <div className={classes.leftMenuTextPrime}>{t('dashboard.school.schedule')}</div>
+                <Button
+                  type="ghost"
+                  onClick={() => setShow(true)}
+                  icon={<PlusOutlined />}
+                  className={classes.newClassButton}
+                >Create a new Class
+                </Button>
+              </div>
+              <ScheduleData />
             </div>
           </div>
 
