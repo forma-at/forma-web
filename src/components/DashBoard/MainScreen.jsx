@@ -15,7 +15,7 @@ const MainScreen = ({ children }) => {
   const { Header, Content, Footer, Sider } = Layout;
 
   return (
-    <Layout>
+    <Layout className={classes.wholeLayout}>
       <Sider className={classes.Sider}>
         <div className={classes.leftMenu}>
           <UserOutlined className={classes.schoolIcon} />
@@ -55,12 +55,12 @@ const MainScreen = ({ children }) => {
           </div>
           <div className={classes.dropdownBox}><DropDown /></div>
         </Header>
-        <Content style={{ margin: '0 16px' }}>
+        <Content>
           <div className={classes.Content}>
             { children }
           </div>
+          <Footer style={{ textAlign: 'center' }}>Forma-AT ©2021</Footer>
         </Content>
-        <Footer style={{ textAlign: 'center' }}>Forma-AT ©2021</Footer>
       </Layout>
     </Layout>
   );

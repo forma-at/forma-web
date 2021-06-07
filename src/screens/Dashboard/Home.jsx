@@ -8,7 +8,9 @@ import ScheduleData from '../../components/DashBoard/ScheduleData';
 const Home = () => {
   const { t } = useTranslation();
   return (
-    <MainScreen />
+    <MainScreen>
+      <ScheduleData />
+    </MainScreen>
   );
 };
 
