@@ -1,11 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Calendar, Badge } from 'antd';
-import { Link } from 'react-router-dom';
+import { Calendar, Badge, Button } from 'antd';
+import { PlusOutlined } from '@ant-design/icons';
 import classes from './ScheduleData.module.scss';
-import flogo from '../../assets/images/logomini.png';
-import DropDown from '../DropDown';
-import SignUpPrime from '../SignUpPrime';
+import BasicModal from '../Modals/BasicModal';
+import NewClass from '../DashBoard/NewClass/NewClass';
 
 function getListData(value) {
   let listData;
@@ -68,9 +67,26 @@ function monthCellRender(value) {
 }
 
 const ScheduleData = () => {
+  const [show, setShow] = useState(false);
+  const { t } = useTranslation();
 
   return (
-    <Calendar dateCellRender={dateCellRender} monthCellRender={monthCellRender} className={classes.Calendar} />
+    <div>
+      <BasicModal onClose={() => setShow(false)} show={show}><NewClass /></BasicModal>
+      <div className={classes.DataBox}>
+        <div className={classes.newClassHeader}>
+          <div className={classes.leftMenuTextPrime}>{t('dashboard.school.schedule')}</div>
+          <Button
+            type="ghost"
+            onClick={() => setShow(true)}
+            icon={<PlusOutlined />}
+            className={classes.newClassButton}
+          >Create a new Class
+          </Button>
+        </div>
+        <Calendar dateCellRender={dateCellRender} monthCellRender={monthCellRender} className={classes.Calendar} />
+      </div>
+    </div>
   );
 };
 

@@ -1,26 +1,21 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Layout, Menu, Breadcrumb, Button } from 'antd';
+import { Layout, Menu } from 'antd';
 import { TeamOutlined,
   TableOutlined,
   SettingOutlined,
   LogoutOutlined,
-  UserOutlined,
-  PlusOutlined } from '@ant-design/icons';
+  UserOutlined } from '@ant-design/icons';
 import classes from './MainScreen.module.scss';
 import flogo from '../../assets/images/logomini.png';
 import DropDown from '../DropDown';
-import NewClass from './NewClass/NewClass';
-import ScheduleData from './ScheduleData';
-import BasicModal from '../Modals/BasicModal';
 
 const MainScreen = ({ children }) => {
   const { t } = useTranslation();
-  const [show, setShow] = useState(false);
   const { Header, Content, Footer, Sider } = Layout;
 
   return (
-    <Layout style={{ minHeight: '100vh' }}>
+    <Layout>
       <Sider className={classes.Sider}>
         <div className={classes.leftMenu}>
           <UserOutlined className={classes.schoolIcon} />
@@ -55,29 +50,15 @@ const MainScreen = ({ children }) => {
       <Layout className={classes.MainContent}>
         <Header className={classes.Header}>
           <div className={classes.Header}>
-            <img className={classes.flogo} src={flogo} alt="Forma Logo" />
+            <img className={classes.f_mini_logo} src={flogo} alt="Forma Logo" />
             <div className={classes.headerText}>{t('general.forma')}</div>
           </div>
           <div className={classes.dropdownBox}><DropDown /></div>
         </Header>
         <Content style={{ margin: '0 16px' }}>
           <div className={classes.Content}>
-            <BasicModal onClose={() => setShow(false)} show={show}><NewClass /></BasicModal>
-            <div className={classes.DataBox}>
-              <div className={classes.newClassHeader}>
-                <div className={classes.leftMenuTextPrime}>{t('dashboard.school.schedule')}</div>
-                <Button
-                  type="ghost"
-                  onClick={() => setShow(true)}
-                  icon={<PlusOutlined />}
-                  className={classes.newClassButton}
-                >Create a new Class
-                </Button>
-              </div>
-              <ScheduleData />
-            </div>
+            { children }
           </div>
-
         </Content>
         <Footer style={{ textAlign: 'center' }}>Forma-AT ©2021</Footer>
       </Layout>

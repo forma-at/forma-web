@@ -14,3 +14,44 @@ $grey:#8A8A8A;
   padding: 30px;
   border-radius: 30px 
 }
+
+.DataBox {
+  margin: 30px;
+  background-color:$white;
+  border-radius: 30px;
+}
+
+.newClassHeader {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  padding: 30px;
+  justify-content: space-between;
+}
+
+.leftMenuTextPrime {
+  font-family: Lato;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 25px;
+  line-height: 130%;
+  /* or 32px */
+  
+  display: flex;
+  align-items: center;
+  text-align: center;
+  text-indent: 1px;
+  color: $grey;  
+}
+
+.newClassButton {
+  color: #FFFFFF;
+  font-family: Alata, serif;
+  border-color: $dark;
+   background-color: $dark;
+   &:hover, &:active, &:focus {
+      background-color: $darkerThanDarkest;
+      border-color: $darkerThanDarkest;
+      color: #FFFFFF;
+   }
+}
