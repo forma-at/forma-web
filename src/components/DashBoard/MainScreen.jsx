@@ -59,7 +59,6 @@ const MainScreen = ({ children }) => {
           <div className={classes.Content}>
             { children }
           </div>
-          <Footer style={{ textAlign: 'center' }}>Forma-AT ©2021</Footer>
         </Content>
       </Layout>
     </Layout>

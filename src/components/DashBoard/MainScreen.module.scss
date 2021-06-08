@@ -27,13 +27,16 @@ $lightgrey: #BABABA;
 .MainContent {
   background-image: url(../../assets/images/dashbckgrnd.jpg);
   overflow-y: auto;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
 }
 
 .Content {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-direction: row;
+  flex-direction: column;
 }
 
 .Header {

@@ -1,25 +1,15 @@
 import React from 'react';
 import { Input, Button } from 'antd';
+import { CloseOutlined } from '@ant-design/icons';
+import styles from './TeacherPage.module.scss';
 
-const TeacherApproved = () => {
-  const { Search } = Input;
-  const onSearch = (value) => console.log(value);
+const TeacherApproved = ({ name, email, props }) => {
   return (
-    <div>
-      <Search
-        placeholder="Teacher"
-        allowClear
-        enterButton="Search"
-        size="large"
-        onSearch={onSearch}
-      />
-      <div>
-        <div />
-        <div />
-        <div>
-          <Button type="primary" shape="round" size="default">Approve</Button>
-          <Button type="primary" shape="round" size="default">Reject</Button>
-        </div>
+    <div className={styles.teacherContainer}>
+      <div className={styles.primaryText}>{ name }</div>
+      <div className={styles.primaryText}>{ email }</div>
+      <div className={styles.deleteButtonConatiner}>
+        <Button className={styles.deleteButton} type="primary" shape="circle" size="large" icon={<CloseOutlined />} />
       </div>
     </div>
   );
