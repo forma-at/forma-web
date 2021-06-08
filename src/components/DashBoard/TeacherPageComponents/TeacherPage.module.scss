@@ -20,7 +20,8 @@ $orangePressed: rgb(209, 94, 55);
 }
 
 .scrollableList {
-  height: 216px;
+  max-height: 216px;
+  min-height: 150px;
   overflow-y: scroll;
 
 }
@@ -37,8 +38,7 @@ $orangePressed: rgb(209, 94, 55);
 
 .deleteButtonConatiner {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   min-width: 205px;
 }
 
@@ -47,7 +47,16 @@ $orangePressed: rgb(209, 94, 55);
   min-width: 90vh;
   display: flex;
   align-items: center;
-  justify-content: start;
+  justify-content: space-between;
+  flex-direction: row;
+}
+
+.descriptiveTextContentShow {
+  padding-bottom: 8px;
+  min-width: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   flex-direction: row;
 }
 
@@ -113,8 +122,7 @@ $orangePressed: rgb(209, 94, 55);
   color: $white;
   margin-top: 15px;
   margin-bottom: 15px;
-  margin-right: 50px;
-  margin-left: 50px;
+  margin-left: 150px;
 
   border-color: $grey;
    background-color: $grey;
