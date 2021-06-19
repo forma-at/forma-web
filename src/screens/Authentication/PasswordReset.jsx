@@ -4,7 +4,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { LockOutlined } from '@ant-design/icons';
 import * as yup from 'yup';
 import queryString from 'query-string';
-import { userApi } from '../../api';
+import api from '../../api';
 import { Form, Input, Button, Alert } from '../../components';
 import AuthBlock from '../../components/AuthBlock';
 import classes from '../../components/AuthBlock.module.scss';
@@ -28,7 +28,7 @@ const PasswordReset = () => {
     try {
       const { userId, code } = queryString.parse(location.search);
       if (!userId || !code) return setError(t('auth.error.resetCodeInvalid'));
-      await userApi.resetPassword(userId, code, password);
+      await api.resetPassword(userId, code, password);
       if (error) setError(null);
       setSuccess(t('auth.success.resetPassword'));
     } catch (err) {

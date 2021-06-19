@@ -1,4 +1,7 @@
-export type UserType = 'TEACHER' | 'SCHOOL';
+export enum UserType {
+  school = 'school',
+  teacher = 'teacher',
+}
 
 export interface User {
   id: string;
@@ -9,7 +12,6 @@ export interface User {
   phone?: string;
   password: string;
   emailConfirmed: boolean;
-  schoolId?: string;
   language: string;
   createdAt: number;
   updatedAt: number;

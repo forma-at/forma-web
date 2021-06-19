@@ -5,17 +5,17 @@ interface OkResponse {
   ok: true;
 }
 
-interface AuthenticationResponse extends OkResponse {
+interface OkResponseWithToken extends OkResponse {
   token: string;
   userId: string;
 }
 
-interface UserResponse extends OkResponse {
+interface OkResponseWithUser extends OkResponse {
   user: User;
 }
 
 export const authenticate = (email: string, password: string) => {
-  return apiClient(false).post<AuthenticationResponse>('/user/auth', {
+  return apiClient(false).post<OkResponseWithToken>('/user/auth', {
     email, password,
   });
 };
@@ -32,16 +32,16 @@ export const resetPassword = (userId: string, code: string, password: string) =>
   });
 };
 
+export const getUser = (userId: string) => {
+  return apiClient(true).get<OkResponseWithUser>(`/user/${userId}`);
+};
+
 export const createUser = (
   type: string, email: string, firstName: string, lastName: string, password: string, language: string,
 ) => {
-  return apiClient(false).put<AuthenticationResponse>('/user', {
+  return apiClient(false).put<OkResponseWithToken>('/user', {
     type, email, firstName, lastName, password, language,
   });
-};
-
-export const getUser = (userId: string) => {
-  return apiClient(true).get<UserResponse>(`/user/${userId}`);
 };
 
 export const deleteUser = (userId: string, currentPassword: string) => {
@@ -51,7 +51,22 @@ export const deleteUser = (userId: string, currentPassword: string) => {
 };
 
 export const verifyUser = (userId: string, code: string) => {
-  return apiClient(true).post<OkResponse>(`/user/${userId}/verify`, {
+  return apiClient(true).post<OkResponseWithUser>(`/user/${userId}/verify`, {
     code,
+  });
+};
+
+export const updateUserProfile = (userId: string, currentPassword: string, update: {
+  email?: string, phone?: string, firstName?: string, lastName?: string, password?: string
+}) => {
+  return apiClient(true).post<OkResponseWithUser>(`/user/${userId}/profile`, {
+    currentPassword,
+    ...update,
+  });
+};
+
+export const updateUserLanguage = (userId: string, language: string) => {
+  return apiClient(true).post<OkResponseWithUser>(`/user/${userId}/language`, {
+    language,
   });
 };
