@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { UserOutlined } from '@ant-design/icons';
 import * as yup from 'yup';
-import { userApi } from '../../api';
+import api from '../../api';
 import { Form, Input, Button, Alert } from '../../components';
 import classes from '../../components/AuthBlock.module.scss';
 import AuthBlock from '../../components/AuthBlock';
@@ -21,7 +21,7 @@ const PasswordForgot = () => {
 
   const onSubmit = async ({ email }) => {
     try {
-      await userApi.forgotPassword(email);
+      await api.forgotPassword(email);
       if (error) setError(null);
       setSuccess(t('auth.success.resetLinkSent'));
     } catch (err) {

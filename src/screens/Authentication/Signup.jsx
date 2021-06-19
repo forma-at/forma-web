@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { UserOutlined, LockOutlined } from '@ant-design/icons';
 import { Link } from 'react-router-dom';
 import * as yup from 'yup';
-import { userApi } from '../../api';
+import api from '../../api';
 import { useDispatch, userActions } from '../../store';
 import { Form, Input, Button, Radio, Alert } from '../../components';
 import AuthBlock from '../../components/AuthBlock';
@@ -36,7 +36,7 @@ const Signup = () => {
 
   const onSubmit = async ({ email, firstName, lastName, password, type }, actions) => {
     try {
-      const response = await userApi.createUser(type, email, firstName, lastName, password, i18n.language);
+      const response = await api.createUser(type, email, firstName, lastName, password, i18n.language);
       const { userId, token } = response.data;
       dispatch(userActions.login({ userId, token, rememberMe: true }));
     } catch (err) {
