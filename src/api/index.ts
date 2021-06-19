@@ -1,4 +1,11 @@
-export * as membershipApi from './membership';
-export * as schoolApi from './school';
-export * as teacherApi from './teacher';
-export * as userApi from './user';
+import * as membershipApi from './membership';
+import * as schoolApi from './school';
+import * as teacherApi from './teacher';
+import * as userApi from './user';
+
+export default {
+  ...membershipApi,
+  ...schoolApi,
+  ...teacherApi,
+  ...userApi,
+};
