@@ -13,7 +13,7 @@ interface UserState {
 
 const initialState: UserState = {
   user: null,
-  userId: null,
+  userId: storage.get(storage.USER_ID),
   token: storage.get(storage.BEARER_TOKEN),
 };
 
@@ -22,11 +22,15 @@ const userSlice = createSlice({
   initialState,
   reducers: {
     login: (state, action: PayloadAction<{ userId: string; token: string; rememberMe: boolean; }>) => {
-      if (action.payload.rememberMe) storage.set(storage.BEARER_TOKEN, action.payload.token);
+      if (action.payload.rememberMe) {
+        storage.set(storage.USER_ID, action.payload.userId);
+        storage.set(storage.BEARER_TOKEN, action.payload.token);
+      }
       state.userId = action.payload.userId;
       state.token = action.payload.token;
     },
     logout: (state) => {
+      storage.del(storage.USER_ID);
       storage.del(storage.BEARER_TOKEN);
       state.userId = null;
       state.token = null;

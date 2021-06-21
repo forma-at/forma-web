@@ -1,5 +1,6 @@
 // Allowed localStorage item names and constants
-type ItemName = 'FormaBearerToken' | 'FormaPreferredLanguage';
+type ItemName = 'FormaUserId' | 'FormaBearerToken' | 'FormaPreferredLanguage';
+const USER_ID: ItemName = 'FormaUserId';
 const BEARER_TOKEN: ItemName = 'FormaBearerToken';
 const PREFERRED_LANGUAGE: ItemName = 'FormaPreferredLanguage';
 
@@ -22,7 +23,7 @@ const get = (name: ItemName): string | null => {
 // Set an item in localStorage
 const set = (name: ItemName, data: string): boolean => {
   try {
-    window.localStorage.setItem(name, JSON.stringify(data));
+    window.localStorage.setItem(name, data);
     return true;
   } catch (err) {
     // eslint-disable-next-line no-console
@@ -47,6 +48,7 @@ const storage = {
   get,
   set,
   del,
+  USER_ID,
   BEARER_TOKEN,
   PREFERRED_LANGUAGE,
 };
