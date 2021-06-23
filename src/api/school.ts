@@ -15,8 +15,10 @@ interface OkResponseWithMembership extends OkResponse {
 }
 
 interface OkResponseWithSchoolList extends OkResponse {
-  id: string;
-  name: string;
+  schools: {
+    id: string;
+    name: string;
+  }[];
 }
 
 export const createSchool = (name: string, address: Address, description?: string) => {

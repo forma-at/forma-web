@@ -9,7 +9,7 @@ const apiClient = (authentication: boolean) => {
   const config: AxiosRequestConfig = {
     baseURL: API_URL,
     headers: {
-      Authorization: authentication ? storage.get(storage.BEARER_TOKEN) : undefined,
+      Authorization: authentication ? `JWT ${storage.get(storage.BEARER_TOKEN)}` : undefined,
       'Content-Type': 'application/json',
     },
   };
