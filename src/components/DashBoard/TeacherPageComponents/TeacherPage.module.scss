@@ -11,6 +11,13 @@ $greenPressed: #6fa148;
 $orange: #FCB778;
 $orangePressed: rgb(209, 94, 55);
 
+.settingsContainer {
+  width: 90%;
+  background-color: $white;
+  border-radius: 10px;
+  margin: 50px;
+}
+
 .forApproveBlock {
   padding: 30px;
   display: flex;
@@ -19,10 +26,38 @@ $orangePressed: rgb(209, 94, 55);
   flex-direction: column;
 }
 
+.inputZone {
+  display: flex;
+  flex-direction: row;
+}
+
+.blockColumn {
+  width: 335px;
+  display: flex;
+  flex-direction: column;
+}
+
+.inputForm {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  padding: 15px;
+}
+
 .scrollableList {
   max-height: 216px;
   min-height: 150px;
   overflow-y: scroll;
+
+}
+
+.Divider {
+  min-width: 60%;
+  display: flex;
+  align-items: center;
+  max-width: 80%;
+  padding: 5px;
+  margin: 15px;
 
 }
 
@@ -60,6 +95,19 @@ $orangePressed: rgb(209, 94, 55);
   flex-direction: row;
 }
 
+.pageTitle {
+  font-family: Alata;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 23px;
+  display: flex;
+  justify-content: start;
+  text-indent: 1px;
+  padding-left: 20px;
+  padding: 15px;
+  color: $grey;
+}
+
 .primaryText {
   font-family: Alata;
   font-style: normal;
@@ -67,6 +115,45 @@ $orangePressed: rgb(209, 94, 55);
   font-size: 15px;
   color: $black;
   padding: 15px;
+}
+
+.fieldText {
+  font-family: Alata;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 15px;
+  display: flex;
+  justify-content: start;
+  color: $grey;
+  padding-bottom: 5px;
+}
+
+.infoText {
+  font-family: Alata;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 15px;
+  display: flex;
+  justify-content: start;
+  color: $black;
+  padding-bottom: 5px;
+  width: 100px;
+  align-items: center;
+
+}
+
+.clickText {
+  font-family: Alata;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 15px;
+  text-decoration-line: underline;
+  display: flex;
+  justify-content: start;
+  color: $light;
+  &:hover, &:active, &:focus {
+    color: $dark;
+ }
 }
 
 .descriptiveText {

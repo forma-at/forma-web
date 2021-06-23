@@ -7,34 +7,14 @@ import ScheduleData from '../../components/DashBoard/ScheduleData';
 import TeacherForApprove from '../../components/DashBoard/TeacherPageComponents/TeacherForApprove';
 import TeacherContainer from '../../components/DashBoard/TeacherPageComponents/TeacherContainer';
 import TeacherApproved from '../../components/DashBoard/TeacherPageComponents/TeacherApproved';
+import TeacherSettings from '../../components/DashBoard/TeacherPageComponents/TeacherSettings';
 
 const Home = () => {
   const { t } = useTranslation();
   const show = true;
   return (
     <MainScreen>
-      <TeacherContainer approved={show}>
-        <TeacherApproved name="Vasily Davydov" email="vasily.davydov@aaltoes.com" />
-        <TeacherApproved name="Andras Adam" email="andrasa@gmail.com" />
-        <TeacherApproved name="Vasily Davydov" email="vasily.davydov@aaltoes.com" />
-        <TeacherApproved name="Andras Adam" email="andrasa@gmail.com" />
-        <TeacherApproved name="Vasily Davydov" email="vasily.davydov@aaltoes.com" />
-        <TeacherApproved name="Andras Adam" email="andrasa@gmail.com" />
-        <TeacherApproved name="Vasily Davydov" email="vasily.davydov@aaltoes.com" />
-        <TeacherApproved name="Andras Adam" email="andrasa@gmail.com" />
-      </TeacherContainer>
-      <TeacherContainer>
-        <TeacherForApprove name="Vasily Davydov" email="vasily.davydov@aaltoes.com" />
-        <TeacherForApprove name="Andras Adam" email="andrasa@gmail.com" />
-        <TeacherForApprove name="Vasily Davydov" email="vasily.davydov@aaltoes.com" />
-        <TeacherForApprove name="Andras Adam" email="andrasa@gmail.com" />
-        <TeacherForApprove name="Vasily Davydov" email="vasily.davydov@aaltoes.com" />
-        <TeacherForApprove name="Andras Adam" email="andrasa@gmail.com" />
-        <TeacherForApprove name="Vasily Davydov" email="vasily.davydov@aaltoes.com" />
-        <TeacherForApprove name="Andras Adam" email="andrasa@gmail.com" />
-        <TeacherForApprove name="Vasily Davydov" email="vasily.davydov@aaltoes.com" />
-        <TeacherForApprove name="Andras Adam" email="andrasa@gmail.com" />
-      </TeacherContainer>
+      <TeacherSettings />
     </MainScreen>
   );
 };
