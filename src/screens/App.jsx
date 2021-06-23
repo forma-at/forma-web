@@ -7,6 +7,7 @@ import Authentication from './Authentication';
 import School from './Dashboard/School';
 import Teacher from './Dashboard/Teacher';
 import styles from '../scss/App.module.scss';
+import FormaLoading from '../components/FormaLoading';
 
 const App = () => {
   const dispatch = useDispatch();
@@ -26,7 +27,7 @@ const App = () => {
       });
   }, [userId]);
 
-  if (loading) return '';
+  if (loading) return <FormaLoading />;
   return (
     <div className={styles.app}>
       <DetectLanguage>
