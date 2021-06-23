@@ -8,6 +8,7 @@ $grey:#8A8A8A;
 
 .modal {
   background-color: rgba(45, 106, 101, 0.47);
+  backdrop-filter: blur(6px);
   position: fixed;
   left: 0;
   top: 0;

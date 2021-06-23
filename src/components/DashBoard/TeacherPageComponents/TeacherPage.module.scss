@@ -26,6 +26,13 @@ $orangePressed: rgb(209, 94, 55);
   flex-direction: column;
 }
 
+.modalBlock {
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  margin: 50px;
+}
+
 .inputZone {
   display: flex;
   flex-direction: row;
@@ -42,6 +49,10 @@ $orangePressed: rgb(209, 94, 55);
   flex-direction: column;
   justify-content: start;
   padding: 15px;
+}
+
+.marginedElement {
+  margin: 25px;
 }
 
 .scrollableList {
@@ -153,6 +164,7 @@ $orangePressed: rgb(209, 94, 55);
   color: $light;
   &:hover, &:active, &:focus {
     color: $dark;
+    cursor: pointer;
  }
 }
 
