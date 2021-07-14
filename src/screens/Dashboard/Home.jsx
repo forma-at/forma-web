@@ -14,7 +14,7 @@ const Home = () => {
   const show = true;
   return (
     <MainScreen>
-      <TeacherSettings />
+      <ScheduleData />
     </MainScreen>
   );
 };

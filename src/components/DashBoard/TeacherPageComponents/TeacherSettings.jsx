@@ -1,16 +1,19 @@
 import React, { useState } from 'react';
 import { Input, Divider } from 'antd';
+import { LockOutlined } from '@ant-design/icons';
+import { useTranslation } from 'react-i18next';
 import { Button, Form } from '../../../components';
 import BasicModal from '../../Modals/BasicModal';
 import styles from './TeacherPage.module.scss';
 
 const TeacherSettings = ({ name, currentEmail, props }) => {
+  const { t } = useTranslation();
   const [showUpdateProfile, setShowProfile] = useState(false);
   const [showUpdatePassword, setShowPassword] = useState(false);
   const [showDeleteAccount, setShowAccount] = useState(false);
   return (
     <div>
-      <BasicModal onClose={() => setShowProfile(false)} show={showUpdateProfile} button={true}>
+      <BasicModal onClose={() => setShowProfile(false)} show={showUpdateProfile}>
         <div className={styles.modalBlock}>
           <div className={styles.pageTitle}>Email</div>
           <Form>
@@ -27,7 +30,32 @@ const TeacherSettings = ({ name, currentEmail, props }) => {
         </div>
       </BasicModal>
       <BasicModal onClose={() => setShowPassword(false)} show={showUpdatePassword}>
-        <div>Password</div>
+        <div className={styles.modalBlock}>
+          <div className={styles.pageTitle}>New Password</div>
+          <Form>
+            <div className={styles.marginedElement}>
+              <Input
+                name="password"
+                type="password"
+                placeholder={t('auth.field.password')}
+                autoComplete="new-password"
+                prefix={<LockOutlined className="site-form-item-icon" />}
+              />
+            </div>
+            <div className={styles.marginedElement}>
+              <Input
+                name="confirm"
+                type="password"
+                placeholder={t('auth.field.confirmPassword')}
+                autoComplete="new-password"
+                prefix={<LockOutlined className="site-form-item-icon" />}
+              />
+            </div>
+            <div className={styles.marginedElement}>
+              <Button type="primary" title="Update" />
+            </div>
+          </Form>
+        </div>
       </BasicModal>
       <BasicModal onClose={() => setShowAccount(false)} show={showDeleteAccount}>
         <div>Account</div>

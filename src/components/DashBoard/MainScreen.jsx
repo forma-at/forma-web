@@ -5,7 +5,8 @@ import { TeamOutlined,
   TableOutlined,
   SettingOutlined,
   LogoutOutlined,
-  UserOutlined } from '@ant-design/icons';
+  BankOutlined } from '@ant-design/icons';
+import { Link } from 'react-router-dom';
 import classes from './MainScreen.module.scss';
 import flogo from '../../assets/images/logomini.png';
 import DropDown from '../DropDown';
@@ -18,7 +19,7 @@ const MainScreen = ({ children }) => {
     <Layout className={classes.wholeLayout}>
       <Sider className={classes.Sider}>
         <div className={classes.leftMenu}>
-          <UserOutlined className={classes.schoolIcon} />
+          <BankOutlined className={classes.schoolIcon} />
           <div className={classes.leftMenuTextArea}>
             <div className={classes.leftMenuTextPrime}>
               FirstName Lastname
@@ -28,22 +29,22 @@ const MainScreen = ({ children }) => {
             </div>
           </div>
           <Menu defaultSelectedKeys={['1']} mode="inline" className={classes.menuGroup}>
-            <Menu.Item className={classes.menuItem} key="1">
-              <TableOutlined />
+            <Link to="/home" className={classes.menuItem}>
+              <TableOutlined className={classes.smallIcon} />
               {t('dashboard.school.schedule')}
-            </Menu.Item>
-            <Menu.Item className={classes.menuItem} key="2">
-              <TeamOutlined />
+            </Link>
+            <Link to="/home/teachers" className={classes.menuItem} key="2">
+              <TeamOutlined className={classes.smallIcon} />
               {t('dashboard.school.teachers')}
-            </Menu.Item>
-            <Menu.Item className={classes.menuItem} key="9">
-              <SettingOutlined />
+            </Link>
+            <Link to="/home/settings" className={classes.menuItem} key="9">
+              <SettingOutlined className={classes.smallIcon} />
               {t('dashboard.settings')}
-            </Menu.Item>
-            <Menu.Item className={classes.menuItem} key="4">
-              <LogoutOutlined />
+            </Link>
+            <div className={classes.menuItem} key="4">
+              <LogoutOutlined className={classes.smallIcon} />
               {t('dashboard.logout')}
-            </Menu.Item>
+            </div>
           </Menu>
         </div>
       </Sider>

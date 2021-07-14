@@ -82,11 +82,18 @@ $lightgrey: #BABABA;
   flex-direction: column;
 }
 
+.smallIcon {
+  padding-right: 5px;
+}
+
 .menuItem {
   display: flex;
-  justify-content: flex-start;
+  justify-content: start;
   flex-direction: row;
   align-items: center;
+  padding-left: 24px;
+  height: 40px;
+  line-height: 40px;
   background-color: $white !important;
   font-family: Lato;
   font-style: normal;
@@ -96,6 +103,7 @@ $lightgrey: #BABABA;
   &:hover {
     background-color: $highlight !important;
     color: $grey !important;
+    cursor: pointer;
   }
   &:active {
       background-color: $highlight !important;
