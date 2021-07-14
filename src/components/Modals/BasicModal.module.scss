@@ -8,7 +8,7 @@ $grey:#8A8A8A;
 
 .modal {
   background-color: rgba(45, 106, 101, 0.47);
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(10px);
   position: fixed;
   left: 0;
   top: 0;
@@ -28,6 +28,7 @@ $grey:#8A8A8A;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-direction: column;
 }
 
 .modalHeader {

@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import { Input, Divider } from 'antd';
 import { LockOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
-import { Button, Form } from '../../../components';
+import { Button, Form } from '../..';
 import BasicModal from '../../Modals/BasicModal';
-import styles from './TeacherPage.module.scss';
+import styles from './SchoolPage.module.scss';
 
 const TeacherSettings = ({ name, currentEmail, props }) => {
   const { t } = useTranslation();
@@ -35,7 +35,16 @@ const TeacherSettings = ({ name, currentEmail, props }) => {
           <Form>
             <div className={styles.marginedElement}>
               <Input
-                name="password"
+                name="old password"
+                type="password"
+                placeholder={t('auth.field.currPassword')}
+                autoComplete="new-password"
+                prefix={<LockOutlined className="site-form-item-icon" />}
+              />
+            </div>
+            <div className={styles.marginedElement}>
+              <Input
+                name="new password"
                 type="password"
                 placeholder={t('auth.field.password')}
                 autoComplete="new-password"

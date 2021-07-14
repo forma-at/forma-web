@@ -24,6 +24,7 @@
     "field.description": "The description of the school, such as the substitution policy",
     "field.lastName": "Last name",
     "field.password": "Password",
+    "field.currPassword": "Current Password",
     "field.newPassword": "New password",
     "field.confirmPassword": "Confirm password",
     "field.rememberMe": "Remember me",
@@ -49,7 +50,11 @@
     "settings": "Settings",
     "logout": "Log Out",
     "school.schedule": "Schedule",
-    "school.teachers": "Teachers"
+    "school.teachers": "Teachers",
+    "teacher.schedule": "Schedule",
+    "teacher.classes": "My Classes",
+    "teacher.skills": "My Skills",
+    "teacher.schools": "My Schools"
     
   }
 }

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Input, Button } from 'antd';
-import styles from './TeacherPage.module.scss';
+import styles from './SchoolPage.module.scss';
 
 const TeacherForApprove = ({ name, email, props }) => {
   //const onSearch = (value) => console.log(value);

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Input, Button } from 'antd';
 import { CloseOutlined } from '@ant-design/icons';
-import styles from './TeacherPage.module.scss';
+import styles from './SchoolPage.module.scss';
 
 const TeacherApproved = ({ name, email, props }) => {
   return (

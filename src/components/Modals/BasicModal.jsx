@@ -24,7 +24,7 @@ const BasicModal = ({ children, show, onClose, button, props }) => {
         <div className={classes.modalHeader}>
           <Button
             type="primary"
-            shape="round"
+            shape="circle"
             icon={<CloseOutlined />}
             onClick={onClose}
             className={classes.closeButton}

@@ -24,6 +24,7 @@
     "field.description": "Koulun kuvaus, kuten korvauskäytäntö",
     "field.lastName": "Sukunimi",
     "field.password": "Salasana",
+    "field.currPassword": "Nykyinen Salasanasi",
     "field.newPassword": "Uusi salasanasi",
     "field.confirmPassword": "Syötä uusiksi",
     "field.rememberMe": "Muista minut",
@@ -49,6 +50,10 @@
     "settings": "Asetukset",
     "logout": "Kirjaudu Ulos",
     "school.schedule": "Lukujärjestys",
-    "school.teachers": "Opettajat"
+    "school.teachers": "Opettajat",
+    "teacher.schedule": "Lukujärjestys",
+    "teacher.classes": "Minun Tunnit",
+    "teacher.skills": "Minun Taidot",
+    "teacher.schools": "Koulut"
   }
 }

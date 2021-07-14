@@ -1,6 +1,6 @@
 import React from 'react';
 import { Input } from 'antd';
-import styles from './TeacherPage.module.scss';
+import styles from './SchoolPage.module.scss';
 
 const TeacherContainer = ({ children, approved }) => {
   //const onSearch = (value) => console.log(value);
@@ -31,7 +31,7 @@ const TeacherContainer = ({ children, approved }) => {
         <div className={styles.descriptiveText}>
           Currently Working Teachers
         </div>
-        <div className={styles.descriptiveText} id={styles.removeText}>
+        <div className={styles.descriptiveText}>
           Remove
         </div>
       </div>
