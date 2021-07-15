@@ -10,13 +10,30 @@ import TeacherContainer from '../../components/DashBoard/SchoolPageComponents/Te
 import TeacherApproved from '../../components/DashBoard/SchoolPageComponents/TeacherApproved';
 import TeacherSettings from '../../components/DashBoard/SchoolPageComponents/TeacherSettings';
 import SchoolSearchContainer from '../../components/DashBoard/TeacherPageComponents/SchoolSearchContainer';
+import SchoolDetails from '../../components/DashBoard/TeacherPageComponents/SchoolDetails';
 
 const Home = () => {
   const { t } = useTranslation();
   const show = true;
   return (
     <MainScreenTeacher>
-      <SchoolSearchContainer>jaiohiod</SchoolSearchContainer>
+      <SchoolSearchContainer>
+        <SchoolDetails name="SVK" address="Kaarelankuja 2" status="Approved" />
+        <SchoolDetails name="SVK" address="Kaarelankuja 2" status="Approved" />
+        <SchoolDetails name="SVK" address="Kaarelankuja 2" status="Approved" />
+        <SchoolDetails name="SVK" address="Kaarelankuja 2" status="Approved" />
+        <SchoolDetails name="Suomen Ylaaste" address="Liikuntakatu 7, 00000 Helsinki" status="Pending" />
+        <SchoolDetails name="Kannelmaen Ylaasten Koulu" address="KannelKuja 2, 00000 Helsinki" status="Pending" />
+        <SchoolDetails name="Metropolia University of Applied Sciences" address="Kaarelankuja 2" status="Declined" />
+        <SchoolDetails name="SVK" address="Kaarelankuja 2" status="Approved" />
+        <SchoolDetails name="SVK" address="Kaarelankuja 2" status="Approved" />
+        <SchoolDetails name="SVK" address="Kaarelankuja 2" status="Approved" />
+        <SchoolDetails name="SVK" address="Kaarelankuja 2" status="Approved" />
+        <SchoolDetails name="SVK" address="Kaarelankuja 2" status="Approved" />
+        <SchoolDetails name="SVK" address="Kaarelankuja 2" status="Approved" />
+        <SchoolDetails name="SVK" address="Kaarelankuja 2" status="Approved" />
+        <SchoolDetails name="SVK" address="Kaarelankuja 2" status="Approved" />
+      </SchoolSearchContainer>
     </MainScreenTeacher>
   );
 };

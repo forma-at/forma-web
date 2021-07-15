@@ -10,9 +10,6 @@ const TeacherContainer = ({ children }) => {
         <div className={styles.descriptiveText}>
           Search Schools to join
         </div>
-        <div className={styles.descriptiveText}>
-          Remove
-        </div>
       </div>
       <Input
         className={styles.searchBar}
