@@ -14,11 +14,14 @@ $orangePressed: rgb(209, 94, 55);
 
 
 .forApproveBlock {
-  width: 120vh;
+  min-width: 50vh;
+  max-width: 120vh;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-direction: column;
+  margin: 40px;
+  
 }
 
 .modalBlock {
@@ -63,7 +66,7 @@ $orangePressed: rgb(209, 94, 55);
   max-height: 700px;
   min-height: 150px;
   overflow-y: scroll;
-  padding-left: 15px;
+  
 
 }
 
@@ -84,6 +87,8 @@ $orangePressed: rgb(209, 94, 55);
   grid-template-columns: auto auto auto auto;
   grid-gap: auto 120px;
   margin: 3px;
+  margin-left: 15px;
+  
 }
 
 .deleteButtonConatiner {
@@ -208,6 +213,8 @@ $orangePressed: rgb(209, 94, 55);
   border-color: $white !important;
   width: 120vh;
   margin-bottom: 10px;
+  transition: all 0.0s !important;
+  
 }
 
 .approveButton {
