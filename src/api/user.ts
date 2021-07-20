@@ -1,5 +1,7 @@
 import apiClient from '../utils/apiClient';
 import { User } from '../types/User';
+import { School } from '../types/School';
+import { Teacher } from '../types/Teacher';
 
 interface OkResponse {
   ok: true;
@@ -12,6 +14,12 @@ interface OkResponseWithToken extends OkResponse {
 
 interface OkResponseWithUser extends OkResponse {
   user: User;
+}
+
+interface OkResponseWithUserAndSelfData extends OkResponse {
+  user: User;
+  school?: School;
+  teacher?: Teacher;
 }
 
 export const authenticate = (email: string, password: string) => {
@@ -30,6 +38,10 @@ export const resetPassword = (userId: string, code: string, password: string) =>
   return apiClient(false).post<OkResponse>('/user/password/reset', {
     userId, code, password,
   });
+};
+
+export const getSelfData = () => {
+  return apiClient(true).get<OkResponseWithUserAndSelfData>('/user/self');
 };
 
 export const getUser = (userId: string) => {

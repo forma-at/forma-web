@@ -11,11 +11,11 @@ import FormaLoading from '../components/FormaLoading';
 
 const App = () => {
   const dispatch = useDispatch();
-  const { userId, user } = useSelector((state) => state.user);
+  const { token, user } = useSelector((state) => state.user);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    api.getUser(userId)
+    api.getSelfData()
       .then((res) => {
         dispatch(userActions.update({ user: res.data.user }));
       })
@@ -25,7 +25,7 @@ const App = () => {
       .finally(() => {
         setLoading(false);
       });
-  }, [userId]);
+  }, [token]);
 
   if (loading) return <FormaLoading />;
   return (
