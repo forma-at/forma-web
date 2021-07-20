@@ -7,7 +7,6 @@ import ScheduleData from '../../components/DashBoard/ScheduleData';
 import TeacherForApprove from '../../components/DashBoard/SchoolPageComponents/TeacherForApprove';
 import TeacherContainer from '../../components/DashBoard/SchoolPageComponents/TeacherContainer';
 import TeacherApproved from '../../components/DashBoard/SchoolPageComponents/TeacherApproved';
-import TeacherSettings from '../../components/DashBoard/SchoolPageComponents/TeacherSettings';
 
 const TeacherApprove = () => {
   const { t } = useTranslation();

@@ -4,7 +4,7 @@ import { LockOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import { Button, Form } from '../..';
 import BasicModal from '../../Modals/BasicModal';
-import styles from './SchoolPage.module.scss';
+import styles from './TeacherPage.module.scss';
 
 const TeacherSettings = ({ name, currentEmail, props }) => {
   const { t } = useTranslation();
@@ -81,16 +81,6 @@ const TeacherSettings = ({ name, currentEmail, props }) => {
             <Form className={styles.inputForm}>
               <div className={styles.fieldText}>Last Name</div>
               <Input style={{ width: '60%' }} placeholder="Last Name" />
-            </Form>
-          </div>
-          <div className={styles.blockColumn}>
-            <Form className={styles.inputForm}>
-              <div className={styles.fieldText}>School's Name</div>
-              <Input style={{ width: '60%' }} placeholder="School's Name" />
-            </Form>
-            <Form className={styles.inputForm}>
-              <div className={styles.fieldText}>School's Address</div>
-              <Input style={{ width: '60%' }} placeholder="School's Address" />
             </Form>
           </div>
         </div>
