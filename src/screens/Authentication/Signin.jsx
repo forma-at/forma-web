@@ -25,8 +25,8 @@ const Signin = () => {
   const onSubmit = async ({ email, password, rememberMe }) => {
     try {
       const response = await api.authenticate(email, password);
-      const { userId, token } = response.data;
-      dispatch(userActions.login({ userId, token, rememberMe }));
+      const { token } = response.data;
+      dispatch(userActions.login({ token, rememberMe }));
     } catch (err) {
       if (err?.response?.status === 400) {
         setError(t('auth.error.signinFailed'));

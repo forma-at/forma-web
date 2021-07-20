@@ -1,6 +1,5 @@
 // Allowed localStorage item names and constants
-type ItemName = 'FormaUserId' | 'FormaBearerToken' | 'FormaPreferredLanguage';
-const USER_ID: ItemName = 'FormaUserId';
+type ItemName = 'FormaBearerToken' | 'FormaPreferredLanguage';
 const BEARER_TOKEN: ItemName = 'FormaBearerToken';
 const PREFERRED_LANGUAGE: ItemName = 'FormaPreferredLanguage';
 
@@ -48,7 +47,6 @@ const storage = {
   get,
   set,
   del,
-  USER_ID,
   BEARER_TOKEN,
   PREFERRED_LANGUAGE,
 };
