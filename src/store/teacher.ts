@@ -19,7 +19,23 @@ const initialState: TeacherState = {
 const teacherSlice = createSlice({
   name: 'teacher',
   initialState,
-  reducers: {},
+  reducers: {
+    init: (state, action: PayloadAction<{ teacher?: Teacher }>) => {
+      state.isTeacherAccount = true;
+      if (action.payload.teacher) {
+        state.isTeacherSetUp = true;
+        state.teacher = action.payload.teacher;
+      }
+    },
+    update: (state, action: PayloadAction<{ teacher: Teacher }>) => {
+      state.teacher = action.payload.teacher;
+    },
+    reset: (state) => {
+      state.isTeacherAccount = false;
+      state.isTeacherSetUp = false;
+      state.teacher = null;
+    },
+  },
 });
 
 export const teacherActions = teacherSlice.actions;
