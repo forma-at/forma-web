@@ -5,14 +5,14 @@ interface SchoolState {
   // Is the logged in user a school
   isSchoolAccount: boolean;
   // Is the school setup process finished
-  isSchoolSetUp: boolean;
+  isSetupFinished: boolean;
   // Data of the school account
   school: School | null;
 }
 
 const initialState: SchoolState = {
   isSchoolAccount: false,
-  isSchoolSetUp: false,
+  isSetupFinished: false,
   school: null,
 };
 
@@ -23,7 +23,7 @@ const schoolSlice = createSlice({
     init: (state, action: PayloadAction<{ school?: School }>) => {
       state.isSchoolAccount = true;
       if (action.payload.school) {
-        state.isSchoolSetUp = true;
+        state.isSetupFinished = true;
         state.school = action.payload.school;
       }
     },
@@ -32,7 +32,7 @@ const schoolSlice = createSlice({
     },
     reset: (state) => {
       state.isSchoolAccount = false;
-      state.isSchoolSetUp = false;
+      state.isSetupFinished = false;
       state.school = null;
     },
   },

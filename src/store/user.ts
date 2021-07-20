@@ -13,8 +13,8 @@ interface UserState {
 
 const initialState: UserState = {
   isLoggedIn: false,
-  user: null,
   token: storage.get(storage.BEARER_TOKEN),
+  user: null,
 };
 
 const userSlice = createSlice({

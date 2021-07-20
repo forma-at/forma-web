@@ -38,14 +38,9 @@ const App = () => {
   return (
     <div className={styles.app}>
       <DetectLanguage>
-        {isLoggedIn ? (
-          <>
-            {isSchoolAccount && <School />}
-            {isTeacherAccount && <Teacher />}
-          </>
-        ) : (
-          <Authentication />
-        )}
+        {!isLoggedIn && <Authentication />}
+        {isLoggedIn && isSchoolAccount && <School />}
+        {isLoggedIn && isTeacherAccount && <Teacher />}
       </DetectLanguage>
     </div>
   );
