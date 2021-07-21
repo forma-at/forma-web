@@ -8,13 +8,14 @@ import TeacherForApprove from '../../components/DashBoard/SchoolPageComponents/T
 import TeacherContainer from '../../components/DashBoard/SchoolPageComponents/TeacherContainer';
 import TeacherApproved from '../../components/DashBoard/SchoolPageComponents/TeacherApproved';
 import TeacherSettings from '../../components/DashBoard/TeacherPageComponents/TeacherSettings';
+import Skills from '../../components/DashBoard/TeacherPageComponents/Skills';
 
 const SettingsSchool = () => {
   const { t } = useTranslation();
   const show = true;
   return (
     <MainScreen>
-      <TeacherSettings />
+      <Skills />
     </MainScreen>
   );
 };

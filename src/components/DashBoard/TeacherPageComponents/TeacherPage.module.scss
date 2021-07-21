@@ -271,3 +271,35 @@ $orangePressed: rgb(209, 94, 55);
       border-color: $black;
    }
 }
+
+.skillsBlock {
+  width: 110vh;
+  height: 50vh;
+  background-color: $white;
+  border-radius: 10px;
+  margin: 15px;
+  display: flex;
+  flex-direction: row;
+}
+
+.subjectList {
+  width: 25vh;
+  height: 49vh;
+  background-color: $pending;
+  display: flex;
+  flex-direction: column;
+}
+
+.SubjectBlock {
+  background-color: $green;
+  width: 178px;
+  height: 39px;
+  font-family: Alata;
+  font-style: normal;
+  font-weight: normal;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 15px;
+  border-radius: 15px;
+}
