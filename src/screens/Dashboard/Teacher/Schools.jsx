@@ -1,16 +1,13 @@
 import React from 'react';
-import { useDispatch, useSelector, userActions } from '../../../store';
+import { useTranslation } from 'react-i18next';
+import classes from '../../../scss/Teacher.module.scss';
 
 const Schools = () => {
-  const dispatch = useDispatch();
-  const { user } = useSelector((state) => state.user);
-
-  const logout = () => dispatch(userActions.logout());
+  const { t } = useTranslation();
 
   return (
-    <div>
-      <p>{user.email} ({user.type}) - schools</p>
-      <button type="button" onClick={logout}>Log out</button>
+    <div className={classes.schools}>
+      <h1>{t('dashboard.pages.schools')}</h1>
     </div>
   );
 };

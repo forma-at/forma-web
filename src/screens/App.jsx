@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useSelector, useDispatch, userActions } from '../store';
+import { useSelector, useDispatch, userActions, schoolActions, teacherActions } from '../store';
 import { UserType } from '../types/User';
 import api from '../api';
 import DetectLanguage from '../components/DetectLanguage';
@@ -11,16 +11,23 @@ import FormaLoading from '../components/FormaLoading';
 
 const App = () => {
   const dispatch = useDispatch();
-  const { token, user } = useSelector((state) => state.user);
+  const { token, isLoggedIn } = useSelector((state) => state.user);
+  const { isSchoolAccount } = useSelector((state) => state.school);
+  const { isTeacherAccount } = useSelector((state) => state.teacher);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     api.getSelfData()
       .then((res) => {
-        dispatch(userActions.update({ user: res.data.user }));
+        const { user, school, teacher } = res.data;
+        dispatch(userActions.update({ user }));
+        if (user.type === UserType.school) dispatch(schoolActions.init({ school }));
+        if (user.type === UserType.teacher) dispatch(teacherActions.init({ teacher }));
       })
       .catch(() => {
-        dispatch(userActions.logout());
+        dispatch(userActions.reset());
+        dispatch(schoolActions.reset());
+        dispatch(teacherActions.reset());
       })
       .finally(() => {
         setLoading(false);
@@ -31,13 +38,9 @@ const App = () => {
   return (
     <div className={styles.app}>
       <DetectLanguage>
-        {user ? user.type === UserType.school ? (
-          <School />
-        ) : (
-          <Teacher />
-        ) : (
-          <Authentication />
-        )}
+        {!isLoggedIn && <Authentication />}
+        {isLoggedIn && isSchoolAccount && <School />}
+        {isLoggedIn && isTeacherAccount && <Teacher />}
       </DetectLanguage>
     </div>
   );
