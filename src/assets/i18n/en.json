@@ -42,6 +42,15 @@
     "success.resetPassword": "We have reset your password!"
   },
   "dashboard": {
-    "welcome": "Welcome back!"
+    "welcome": "Welcome back!",
+    "logout": "Log out",
+    "account.school": "School account",
+    "account.teacher": "Teacher account",
+    "pages.schedule": "Schedules",
+    "pages.schools": "Schools",
+    "pages.teachers": "Teachers",
+    "pages.skills": "Skills",
+    "pages.settings": "Settings",
+    "pages.setup": "Setup"
   }
 }

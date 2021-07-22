@@ -1,30 +1,54 @@
 import React from 'react';
-import { BrowserRouter, Switch, Route, Redirect } from 'react-router-dom';
-import { useSelector } from '../../../store';
+import { useTranslation } from 'react-i18next';
+import { BrowserRouter, Redirect, Route, Switch, Link } from 'react-router-dom';
+import classes from '../../../scss/App.module.scss';
+import { useDispatch, useSelector, schoolActions, userActions } from '../../../store';
 import Schedule from './Schedule';
 import Teachers from './Teachers';
 import Settings from './Settings';
 import Setup from './Setup';
 
 const School = () => {
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
+  const { user } = useSelector((state) => state.user);
   const { isSetupFinished } = useSelector((state) => state.school);
 
+  const logout = () => {
+    dispatch(userActions.logout());
+    dispatch(schoolActions.reset());
+  };
+
   return (
-    <BrowserRouter>
-      {isSetupFinished ? (
-        <Switch>
-          <Route exact path="/schedule" component={Schedule} />
-          <Route exact path="/teachers" component={Teachers} />
-          <Route exact path="/settings" component={Settings} />
-          <Route path="/" render={() => <Redirect to="/schedule" />} />
-        </Switch>
-      ) : (
-        <Switch>
-          <Route exact path="/setup" component={Setup} />
-          <Route path="/" render={() => <Redirect to="/setup" />} />
-        </Switch>
-      )}
-    </BrowserRouter>
+    <div className={classes.container}>
+      <BrowserRouter>
+        <aside className={classes.sidebar}>
+          <p className={classes.name}>{user.firstName} {user.lastName}</p>
+          <p className={classes.title}>{t('dashboard.account.school')}</p>
+          <nav className={classes.navigation}>
+            <Link to="/schedule">{t('dashboard.pages.schedule')}</Link>
+            <Link to="/teachers">{t('dashboard.pages.teachers')}</Link>
+            <Link to="/settings">{t('dashboard.pages.settings')}</Link>
+            <button type="button" onClick={logout}>{t('dashboard.logout')}</button>
+          </nav>
+        </aside>
+        <main className={classes.content}>
+          {isSetupFinished ? (
+            <Switch>
+              <Route exact path="/schedule" component={Schedule} />
+              <Route exact path="/teachers" component={Teachers} />
+              <Route exact path="/settings" component={Settings} />
+              <Route path="*" render={() => <Redirect to="/schedule" />} />
+            </Switch>
+          ) : (
+            <Switch>
+              <Route exact path="/setup" component={Setup} />
+              <Route path="/" render={() => <Redirect to="/setup" />} />
+            </Switch>
+          )}
+        </main>
+      </BrowserRouter>
+    </div>
   );
 };
 

@@ -42,6 +42,15 @@
     "success.resetPassword": "TODO!"
   },
   "dashboard": {
-    "welcome": "Tervetuloa takaisin!"
+    "welcome": "Tervetuloa takaisin!",
+    "logout": "TODO",
+    "account.school": "TODO",
+    "account.teacher": "TODO",
+    "pages.schedule": "TODO",
+    "pages.schools": "TODO",
+    "pages.teachers": "TODO",
+    "pages.skills": "TODO",
+    "pages.settings": "TODO",
+    "pages.setup": "TODO"
   }
 }
