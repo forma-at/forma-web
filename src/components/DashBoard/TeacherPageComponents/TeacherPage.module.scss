@@ -280,14 +280,17 @@ $orangePressed: rgb(209, 94, 55);
   margin: 15px;
   display: flex;
   flex-direction: row;
+  align-items: center;
 }
 
 .subjectList {
-  width: 25vh;
+  width: 27vh;
   height: 49vh;
-  background-color: $pending;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 5px;
 }
 
 .SubjectBlock {
@@ -302,4 +305,13 @@ $orangePressed: rgb(209, 94, 55);
   justify-content: center;
   margin: 15px;
   border-radius: 15px;
+}
+
+.searchBlock {
+  width: 27vh;
+  height: 49vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin: 5px;
 }
