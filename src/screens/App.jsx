@@ -25,7 +25,7 @@ const App = () => {
         if (user.type === UserType.teacher) dispatch(teacherActions.init({ teacher }));
       })
       .catch(() => {
-        dispatch(userActions.logout());
+        dispatch(userActions.reset());
         dispatch(schoolActions.reset());
         dispatch(teacherActions.reset());
       })

@@ -28,15 +28,15 @@ const userSlice = createSlice({
       state.isLoggedIn = true;
       state.token = action.payload.token;
     },
-    logout: (state) => {
+    update: (state, action: PayloadAction<{ user: User; }>) => {
+      state.user = action.payload.user;
+      if (!state.isLoggedIn) state.isLoggedIn = true;
+    },
+    reset: (state) => {
       storage.del(storage.BEARER_TOKEN);
       state.isLoggedIn = false;
       state.token = null;
       state.user = null;
-    },
-    update: (state, action: PayloadAction<{ user: User; }>) => {
-      state.user = action.payload.user;
-      if (!state.isLoggedIn) state.isLoggedIn = true;
     },
   },
 });

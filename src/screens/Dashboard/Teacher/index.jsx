@@ -16,7 +16,7 @@ const Teacher = () => {
   const { isSetupFinished } = useSelector((state) => state.teacher);
 
   const logout = () => {
-    dispatch(userActions.logout());
+    dispatch(userActions.reset());
     dispatch(teacherActions.reset());
   };
 
