@@ -9,7 +9,7 @@ const Skills = ({ children }) => {
   const [subjects, setTheArray] = useState(subjectsInitial);
 
   function onChange(value) {
-    setTheArray([...subjects, value]);
+    setTheArray(prevState => [...prevState, value]);
     subjects.push(value);
     console.log(subjects);
   }
