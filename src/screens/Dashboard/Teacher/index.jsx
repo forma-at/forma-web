@@ -46,7 +46,7 @@ const Teacher = () => {
           ) : (
             <Switch>
               <Route exact path="/setup" component={Setup} />
-              <Route path="/" render={() => <Redirect to="/setup" />} />
+              <Route path="*" render={() => <Redirect to="/setup" />} />
             </Switch>
           )}
         </main>

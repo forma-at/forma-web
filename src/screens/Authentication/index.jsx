@@ -13,7 +13,7 @@ const Authentication = () => {
         <Route exact path="/signup" component={Signup} />
         <Route exact path="/password/forgot" component={PasswordForgot} />
         <Route exact path="/password/reset" component={PasswordReset} />
-        <Route path="/" render={() => <Redirect to="/signin" />} />
+        <Route path="*" render={() => <Redirect to="/signin" />} />
       </Switch>
     </BrowserRouter>
   );
