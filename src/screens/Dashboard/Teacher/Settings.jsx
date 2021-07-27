@@ -1,14 +1,16 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import MainScreenTeacher from '../../../components/DashBoard/MainScreenTeacher';
+import TeacherSettings from '../../../components/DashBoard/TeacherPageComponents/TeacherSettings';
 import classes from '../../../scss/Teacher.module.scss';
 
 const Settings = () => {
   const { t } = useTranslation();
 
   return (
-    <div className={classes.settings}>
-      <h1>{t('dashboard.pages.settings')}</h1>
-    </div>
+    <MainScreenTeacher>
+      <TeacherSettings name="Vasily Davydov" currentEmail="vasilyd@forma.fi" />
+    </MainScreenTeacher>
   );
 };
 
