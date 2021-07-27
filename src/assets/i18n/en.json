@@ -54,7 +54,15 @@
     "teacher.schedule": "Schedule",
     "teacher.classes": "My Classes",
     "teacher.skills": "My Skills",
-    "teacher.schools": "My Schools"
-    
+    "teacher.schools": "My Schools",
+
+    "account.school": "School account",
+    "account.teacher": "Teacher account",
+    "pages.schedule": "Schedules",
+    "pages.schools": "Schools",
+    "pages.teachers": "Teachers",
+    "pages.skills": "Skills",
+    "pages.settings": "Settings",
+    "pages.setup": "Setup"
   }
 }

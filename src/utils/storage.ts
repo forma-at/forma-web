@@ -22,7 +22,7 @@ const get = (name: ItemName): string | null => {
 // Set an item in localStorage
 const set = (name: ItemName, data: string): boolean => {
   try {
-    window.localStorage.setItem(name, JSON.stringify(data));
+    window.localStorage.setItem(name, data);
     return true;
   } catch (err) {
     // eslint-disable-next-line no-console

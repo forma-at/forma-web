@@ -20,7 +20,7 @@ const Signup = () => {
     lastName: '',
     password: '',
     confirm: '',
-    type: 'TEACHER',
+    type: 'teacher',
   };
 
   const validationSchema = yup.object({
@@ -37,8 +37,8 @@ const Signup = () => {
   const onSubmit = async ({ email, firstName, lastName, password, type }, actions) => {
     try {
       const response = await api.createUser(type, email, firstName, lastName, password, i18n.language);
-      const { userId, token } = response.data;
-      dispatch(userActions.login({ userId, token, rememberMe: true }));
+      const { token } = response.data;
+      dispatch(userActions.login({ token, rememberMe: true }));
     } catch (err) {
       if (err?.response?.status === 400) {
         const { details } = err.response.data;
@@ -92,8 +92,8 @@ const Signup = () => {
           <Radio
             name="type"
             options={[
-              { label: t('auth.field.teacher'), value: 'TEACHER' },
-              { label: t('auth.field.school'), value: 'SCHOOL' },
+              { label: t('auth.field.teacher'), value: 'teacher' },
+              { label: t('auth.field.school'), value: 'school' },
             ]}
           />
           <Button type="primary" title={t('auth.signup')} />

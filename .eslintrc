@@ -39,6 +39,7 @@
     "no-param-reassign": "off",
     "spaced-comment": "off",
     "no-shadow": "off",
+    "no-nested-ternary": "off",
     "import/extensions": ["error", "ignorePackages", { "js": "never", "jsx": "never", "ts": "never", "tsx": "never" }],
     "import/no-extraneous-dependencies": "off",
     "import/prefer-default-export": "off",
