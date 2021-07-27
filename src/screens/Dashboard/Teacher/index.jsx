@@ -1,16 +1,26 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { Layout, Menu } from 'antd';
 import { BrowserRouter, Redirect, Route, Switch, Link } from 'react-router-dom';
+import {
+  TableOutlined,
+  SettingOutlined,
+  LogoutOutlined,
+  UserOutlined } from '@ant-design/icons';
 import classes from '../../../scss/App.module.scss';
+import mainScreenClasses from '../../../components/DashBoard/MainScreen.module.scss';
+import flogo from '../../../assets/images/logomini.png';
 import { useDispatch, useSelector, teacherActions, userActions } from '../../../store';
 import Schedule from './Schedule';
 import Schools from './Schools';
 import Skills from './Skills';
 import Settings from './Settings';
 import Setup from './Setup';
+import DropDown from '../../../components/DropDown';
 
 const Teacher = () => {
   const { t } = useTranslation();
+  const { Header, Content, Sider } = Layout;
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.user);
   const { isSetupFinished } = useSelector((state) => state.teacher);
@@ -23,33 +33,66 @@ const Teacher = () => {
   return (
     <div className={classes.container}>
       <BrowserRouter>
-        <aside className={classes.sidebar}>
-          <p className={classes.name}>{user.firstName} {user.lastName}</p>
-          <p className={classes.title}>{t('dashboard.account.teacher')}</p>
-          <nav className={classes.navigation}>
-            <Link to="/schedule">{t('dashboard.pages.schedule')}</Link>
-            <Link to="/schools">{t('dashboard.pages.schools')}</Link>
-            <Link to="/skills">{t('dashboard.pages.skills')}</Link>
-            <Link to="/settings">{t('dashboard.pages.settings')}</Link>
-            <button type="button" onClick={logout}>{t('dashboard.logout')}</button>
-          </nav>
-        </aside>
-        <main className={classes.content}>
-          {isSetupFinished ? (
-            <Switch>
-              <Route exact path="/schedule" component={Schedule} />
-              <Route exact path="/schools" component={Schools} />
-              <Route exact path="/skills" component={Skills} />
-              <Route exact path="/settings" component={Settings} />
-              <Route path="*" render={() => <Redirect to="/schedule" />} />
-            </Switch>
-          ) : (
-            <Switch>
-              <Route exact path="/setup" component={Setup} />
-              <Route path="*" render={() => <Redirect to="/setup" />} />
-            </Switch>
-          )}
-        </main>
+        <Layout className={mainScreenClasses.wholeLayout}>
+          <Sider className={mainScreenClasses.Sider}>
+            <div className={mainScreenClasses.leftMenu}>
+              <UserOutlined className={mainScreenClasses.schoolIcon} />
+              <div className={mainScreenClasses.leftMenuTextArea}>
+                <div className={mainScreenClasses.leftMenuTextPrime}>
+                  {user.firstName} {user.lastName}
+                </div>
+                <div className={mainScreenClasses.leftMenuTextSecondary}>
+                  {t('dashboard.account.teacher')}
+                </div>
+              </div>
+              <Menu defaultSelectedKeys={['1']} mode="inline" className={mainScreenClasses.menuGroup}>
+                <Link to="/schedule" className={mainScreenClasses.menuItem}>
+                  <TableOutlined className={mainScreenClasses.smallIcon} />
+                  {t('dashboard.teacher.schedule')}
+                </Link>
+                <Link to="/skills" className={mainScreenClasses.menuItem} key="9">
+                  <SettingOutlined className={mainScreenClasses.smallIcon} />
+                  {t('dashboard.teacher.skills')}
+                </Link>
+                <Link to="/schools" className={mainScreenClasses.menuItem} key="9">
+                  <SettingOutlined className={mainScreenClasses.smallIcon} />
+                  {t('dashboard.teacher.schools')}
+                </Link>
+                <Link to="/settings" className={mainScreenClasses.menuItem} key="9">
+                  <SettingOutlined className={mainScreenClasses.smallIcon} />
+                  {t('dashboard.settings')}
+                </Link>
+                <div className={mainScreenClasses.menuItem} key="4" onClick={logout}>
+                  <LogoutOutlined className={mainScreenClasses.smallIcon} />
+                  {t('dashboard.logout')}
+                </div>
+              </Menu>
+            </div>
+          </Sider>
+          <Layout className={mainScreenClasses.MainContent}>
+            <Header className={mainScreenClasses.Header}>
+              <div className={mainScreenClasses.Header}>
+                <img className={mainScreenClasses.f_mini_logo} src={flogo} alt="Forma Logo" />
+                <div className={mainScreenClasses.headerText}>{t('general.forma')}</div>
+              </div>
+              <div className={mainScreenClasses.dropdownBox}><DropDown /></div>
+            </Header>
+            {!isSetupFinished ? (
+              <Switch>
+                <Route exact path="/schedule" component={Schedule} />
+                <Route exact path="/schools" component={Schools} />
+                <Route exact path="/skills" component={Skills} />
+                <Route exact path="/settings" component={Settings} />
+                <Route path="*" render={() => <Redirect to="/schedule" />} />
+              </Switch>
+            ) : (
+              <Switch>
+                <Route exact path="/setup" component={Setup} />
+                <Route path="*" render={() => <Redirect to="/setup" />} />
+              </Switch>
+            )}
+          </Layout>
+        </Layout>
       </BrowserRouter>
     </div>
   );

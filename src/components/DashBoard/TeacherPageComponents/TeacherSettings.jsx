@@ -6,7 +6,7 @@ import { Button, Form } from '../..';
 import BasicModal from '../../Modals/BasicModal';
 import styles from './TeacherPage.module.scss';
 
-const TeacherSettings = ({ name, currentEmail, props }) => {
+const TeacherSettings = ({ firstName, lastName, currentEmail, props }) => {
   const { t } = useTranslation();
   const [showUpdateProfile, setShowProfile] = useState(false);
   const [showUpdatePassword, setShowPassword] = useState(false);
@@ -76,11 +76,11 @@ const TeacherSettings = ({ name, currentEmail, props }) => {
           <div className={styles.blockColumn}>
             <Form className={styles.inputForm}>
               <div className={styles.fieldText}>First Name</div>
-              <Input style={{ width: '60%' }} placeholder="First Name" />
+              <Input style={{ width: '60%' }} placeholder={firstName} />
             </Form>
             <Form className={styles.inputForm}>
               <div className={styles.fieldText}>Last Name</div>
-              <Input style={{ width: '60%' }} placeholder="Last Name" />
+              <Input style={{ width: '60%' }} placeholder={lastName} />
             </Form>
           </div>
         </div>
@@ -88,7 +88,7 @@ const TeacherSettings = ({ name, currentEmail, props }) => {
         <div className={styles.blockColumn}>
           <div className={styles.inputForm}>
             <div className={styles.fieldText}>Email Address</div>
-            <div className={styles.infoText}>kristina.medvedeva@gmail.com</div>
+            <div className={styles.infoText}>{currentEmail}</div>
             <div className={styles.clickText} onClick={() => setShowProfile(true)}>Update Email</div>
           </div>
         </div>

@@ -28,7 +28,6 @@ $lightgrey: #BABABA;
   background-image: url(../../assets/images/dashbckgrnd.jpg);
   overflow-y: auto;
   display: flex;
-  justify-content: space-between;
   flex-direction: column;
 }
 
@@ -145,7 +144,6 @@ $lightgrey: #BABABA;
   line-height: 130%;
   /* or 32px */
   
-  display: flex;
   align-items: center;
   text-align: center;
   text-indent: 1px;
