@@ -47,15 +47,6 @@
   },
   "dashboard": {
     "welcome": "Welcome back!",
-    "settings": "Settings",
-    "logout": "Log Out",
-    "school.schedule": "Schedule",
-    "school.teachers": "Teachers",
-    "teacher.schedule": "Schedule",
-    "teacher.classes": "My Classes",
-    "teacher.skills": "My Skills",
-    "teacher.schools": "My Schools",
-
     "account.school": "School account",
     "account.teacher": "Teacher account",
     "pages.schedule": "Schedules",
@@ -63,6 +54,14 @@
     "pages.teachers": "Teachers",
     "pages.skills": "Skills",
     "pages.settings": "Settings",
-    "pages.setup": "Setup"
+    "pages.setup": "Setup",
+    "logout": "Log Out",
+    "settings": "Settings",
+    "school.schedule": "Schedule",
+    "school.teachers": "Teachers",
+    "teacher.schedule": "Schedule",
+    "teacher.classes": "My Classes",
+    "teacher.skills": "My Skills",
+    "teacher.schools": "My Schools"
   }
 }

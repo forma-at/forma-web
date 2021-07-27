@@ -47,15 +47,6 @@
   },
   "dashboard": {
     "welcome": "Tervetuloa takaisin!",
-    "settings": "Asetukset",
-    "logout": "Kirjaudu Ulos",
-    "school.schedule": "Lukujärjestys",
-    "school.teachers": "Opettajat",
-    "teacher.schedule": "Lukujärjestys",
-    "teacher.classes": "Minun Tunnit",
-    "teacher.skills": "Minun Taidot",
-    "teacher.schools": "Koulut",
-
     "account.school": "TODO",
     "account.teacher": "TODO",
     "pages.schedule": "TODO",
@@ -63,6 +54,14 @@
     "pages.teachers": "TODO",
     "pages.skills": "TODO",
     "pages.settings": "TODO",
-    "pages.setup": "TODO"
+    "pages.setup": "TODO",
+    "logout": "Kirjaudu Ulos",
+    "settings": "Asetukset",
+    "school.schedule": "Lukujärjestys",
+    "school.teachers": "Opettajat",
+    "teacher.schedule": "Lukujärjestys",
+    "teacher.classes": "Minun Tunnit",
+    "teacher.skills": "Minun Taidot",
+    "teacher.schools": "Koulut"
   }
 }
