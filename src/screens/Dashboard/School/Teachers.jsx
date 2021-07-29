@@ -1,10 +1,8 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import MainScreen from '../../../components/DashBoard/MainScreen';
 import TeacherApproved from '../../../components/DashBoard/SchoolPageComponents/TeacherApproved';
 import TeacherContainer from '../../../components/DashBoard/SchoolPageComponents/TeacherContainer';
 import TeacherForApprove from '../../../components/DashBoard/SchoolPageComponents/TeacherForApprove';
-import classes from '../../../scss/School.module.scss';
 
 const Teachers = () => {
   const { t } = useTranslation();

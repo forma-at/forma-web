@@ -2,7 +2,6 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import SchoolSearchContainer from '../../../components/DashBoard/TeacherPageComponents/SchoolSearchContainer';
 import SchoolDetails from '../../../components/DashBoard/TeacherPageComponents/SchoolDetails';
-import classes from '../../../scss/Teacher.module.scss';
 
 const Schools = () => {
   const { t } = useTranslation();
