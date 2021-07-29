@@ -36,6 +36,7 @@ const Teacher = () => {
         <Layout className={mainScreenClasses.wholeLayout}>
           <Sider className={mainScreenClasses.Sider}>
             <div className={mainScreenClasses.leftMenu}>
+              <div className={mainScreenClasses.dropdownBox}><DropDown /></div>
               <UserOutlined className={mainScreenClasses.schoolIcon} />
               <div className={mainScreenClasses.leftMenuTextArea}>
                 <div className={mainScreenClasses.leftMenuTextPrime}>
@@ -72,10 +73,11 @@ const Teacher = () => {
           <Layout className={mainScreenClasses.MainContent}>
             <Header className={mainScreenClasses.Header}>
               <div className={mainScreenClasses.Header}>
-                <img className={mainScreenClasses.f_mini_logo} src={flogo} alt="Forma Logo" />
+                <Link to="/schedule">
+                  <img className={mainScreenClasses.f_mini_logo} src={flogo} alt="Forma Logo" />
+                </Link>
                 <div className={mainScreenClasses.headerText}>{t('general.forma')}</div>
               </div>
-              <div className={mainScreenClasses.dropdownBox}><DropDown /></div>
             </Header>
             {!isSetupFinished ? (
               <Switch>

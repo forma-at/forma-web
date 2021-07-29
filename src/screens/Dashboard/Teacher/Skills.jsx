@@ -8,9 +8,9 @@ const Skills = () => {
   const { t } = useTranslation();
 
   return (
-    <MainScreenTeacher>
+    <div>
       <SkillsTeacher />
-    </MainScreenTeacher>
+    </div>
   );
 };
 

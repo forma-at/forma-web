@@ -5,14 +5,32 @@ import { useTranslation } from 'react-i18next';
 import { Button, Form } from '../..';
 import BasicModal from '../../Modals/BasicModal';
 import styles from './TeacherPage.module.scss';
+import { userReducer } from '../../../store/user';
 
 const TeacherSettings = ({ firstName, lastName, currentEmail, props }) => {
   const { t } = useTranslation();
+  const [showUpdateName, setShowName] = useState(false);
   const [showUpdateProfile, setShowProfile] = useState(false);
   const [showUpdatePassword, setShowPassword] = useState(false);
   const [showDeleteAccount, setShowAccount] = useState(false);
   return (
     <div>
+      <BasicModal onClose={() => setShowName(false)} show={showUpdateName}>
+        <div className={styles.modalBlock}>
+          <div className={styles.pageTitle}>Name Lastname</div>
+          <Form>
+            <div className={styles.marginedElement}>
+              <Input style={{ width: '80%' }} placeholder={firstName} />
+            </div>
+            <div className={styles.marginedElement}>
+              <Input style={{ width: '80%' }} placeholder={lastName} />
+            </div>
+            <div className={styles.marginedElement}>
+              <Button type="primary" title="Update" />
+            </div>
+          </Form>
+        </div>
+      </BasicModal>
       <BasicModal onClose={() => setShowProfile(false)} show={showUpdateProfile}>
         <div className={styles.modalBlock}>
           <div className={styles.pageTitle}>Email</div>
@@ -74,14 +92,11 @@ const TeacherSettings = ({ firstName, lastName, currentEmail, props }) => {
         <Divider className={styles.Divider} />
         <div className={styles.inputZone}>
           <div className={styles.blockColumn}>
-            <Form className={styles.inputForm}>
-              <div className={styles.fieldText}>First Name</div>
-              <Input style={{ width: '60%' }} placeholder={firstName} />
-            </Form>
-            <Form className={styles.inputForm}>
-              <div className={styles.fieldText}>Last Name</div>
-              <Input style={{ width: '60%' }} placeholder={lastName} />
-            </Form>
+            <div className={styles.inputForm}>
+              <div className={styles.fieldText}>Name and Lastname</div>
+              <div className={styles.infoText}>{firstName} {lastName}</div>
+              <div className={styles.clickText} onClick={() => setShowName(true)}>Update Name</div>
+            </div>
           </div>
         </div>
         <Divider className={styles.Divider} />
