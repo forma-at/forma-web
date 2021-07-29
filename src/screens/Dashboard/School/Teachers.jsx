@@ -10,7 +10,7 @@ const Teachers = () => {
   const { t } = useTranslation();
 
   return (
-    <MainScreen>
+    <div>
       <TeacherContainer approved="true">
         <TeacherApproved name="Vasily Davydov" email="vasilyd@forma.fi" />
         <TeacherApproved name="Andras Adam" email="andrasa@forma.fi" />
@@ -19,7 +19,7 @@ const Teachers = () => {
         <TeacherForApprove name="Joona Jalonen" email="joonaj@forma.fi" />
         <TeacherForApprove name="Kimi Raikkonen" email="kimir@forma.fi" />
       </TeacherContainer>
-    </MainScreen>
+    </div>
   );
 };
 

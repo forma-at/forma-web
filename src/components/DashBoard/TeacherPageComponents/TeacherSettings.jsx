@@ -88,7 +88,7 @@ const TeacherSettings = ({ firstName, lastName, currentEmail, props }) => {
         <div>Account</div>
       </BasicModal>
       <div className={styles.settingsContainer}>
-        <div className={styles.pageTitle}>Edit personal and school’s settings</div>
+        <div className={styles.pageTitle}>Edit personal teacher settings</div>
         <Divider className={styles.Divider} />
         <div className={styles.inputZone}>
           <div className={styles.blockColumn}>

@@ -32,63 +32,63 @@ const School = () => {
   return (
     <div className={classes.container}>
       <BrowserRouter>
-        <Layout className={mainScreenClasses.wholeLayout}>
-          <Sider className={mainScreenClasses.Sider}>
-            <div className={mainScreenClasses.leftMenu}>
-              <div className={mainScreenClasses.dropdownBox}><DropDown /></div>
-              <BankOutlined className={mainScreenClasses.schoolIcon} />
-              <div className={mainScreenClasses.leftMenuTextArea}>
-                <div className={mainScreenClasses.leftMenuTextPrime}>
-                  {user.firstName} {user.lastName}
+        {!isSetupFinished ? (
+          <Layout className={mainScreenClasses.wholeLayout}>
+            <Sider className={mainScreenClasses.Sider}>
+              <div className={mainScreenClasses.leftMenu}>
+                <div className={mainScreenClasses.dropdownBox}><DropDown /></div>
+                <BankOutlined className={mainScreenClasses.schoolIcon} />
+                <div className={mainScreenClasses.leftMenuTextArea}>
+                  <div className={mainScreenClasses.leftMenuTextPrime}>
+                    {user.firstName} {user.lastName}
+                  </div>
+                  <div className={mainScreenClasses.leftMenuTextSecondary}>
+                    {t('dashboard.account.school')}
+                  </div>
                 </div>
-                <div className={mainScreenClasses.leftMenuTextSecondary}>
-                  {t('dashboard.account.teacher')}
-                </div>
+                <Menu defaultSelectedKeys={['1']} mode="inline" className={mainScreenClasses.menuGroup}>
+                  <Link to="/schedule" className={mainScreenClasses.menuItem}>
+                    <TableOutlined className={mainScreenClasses.smallIcon} />
+                    {t('dashboard.school.schedule')}
+                  </Link>
+                  <Link to="/teachers" className={mainScreenClasses.menuItem} key="9">
+                    <TeamOutlined className={mainScreenClasses.smallIcon} />
+                    {t('dashboard.school.teachers')}
+                  </Link>
+                  <Link to="/settings" className={mainScreenClasses.menuItem} key="9">
+                    <SettingOutlined className={mainScreenClasses.smallIcon} />
+                    {t('dashboard.settings')}
+                  </Link>
+                  <div className={mainScreenClasses.menuItem} key="4" onClick={logout}>
+                    <LogoutOutlined className={mainScreenClasses.smallIcon} />
+                    {t('dashboard.logout')}
+                  </div>
+                </Menu>
               </div>
-              <Menu defaultSelectedKeys={['1']} mode="inline" className={mainScreenClasses.menuGroup}>
-                <Link to="/schedule" className={mainScreenClasses.menuItem}>
-                  <TableOutlined className={mainScreenClasses.smallIcon} />
-                  {t('dashboard.school.schedule')}
-                </Link>
-                <Link to="/teachers" className={mainScreenClasses.menuItem} key="9">
-                  <TeamOutlined className={mainScreenClasses.smallIcon} />
-                  {t('dashboard.school.teachers')}
-                </Link>
-                <Link to="/settings" className={mainScreenClasses.menuItem} key="9">
-                  <SettingOutlined className={mainScreenClasses.smallIcon} />
-                  {t('dashboard.settings')}
-                </Link>
-                <div className={mainScreenClasses.menuItem} key="4" onClick={logout}>
-                  <LogoutOutlined className={mainScreenClasses.smallIcon} />
-                  {t('dashboard.logout')}
+            </Sider>
+            <Layout className={mainScreenClasses.MainContent}>
+              <Header className={mainScreenClasses.Header}>
+                <div className={mainScreenClasses.Header}>
+                  <Link to="/schedule">
+                    <img className={mainScreenClasses.f_mini_logo} src={flogo} alt="Forma Logo" />
+                  </Link>
+                  <div className={mainScreenClasses.headerText}>{t('general.forma')}</div>
                 </div>
-              </Menu>
-            </div>
-          </Sider>
-          <Layout className={mainScreenClasses.MainContent}>
-            <Header className={mainScreenClasses.Header}>
-              <div className={mainScreenClasses.Header}>
-                <Link to="/schedule">
-                  <img className={mainScreenClasses.f_mini_logo} src={flogo} alt="Forma Logo" />
-                </Link>
-                <div className={mainScreenClasses.headerText}>{t('general.forma')}</div>
-              </div>
-            </Header>
-            {!isSetupFinished ? (
+              </Header>
               <Switch>
                 <Route exact path="/schedule" component={Schedule} />
                 <Route exact path="/teachers" component={Teachers} />
                 <Route exact path="/settings" component={Settings} />
                 <Route path="*" render={() => <Redirect to="/schedule" />} />
               </Switch>
-            ) : (
-              <Switch>
-                <Route exact path="/setup" component={Setup} />
-                <Route path="*" render={() => <Redirect to="/setup" />} />
-              </Switch>
-            )}
+            </Layout>
           </Layout>
-        </Layout>
+        ) : (
+          <Switch>
+            <Route exact path="/setup" component={Setup} />
+            <Route path="*" render={() => <Redirect to="/setup" />} />
+          </Switch>
+        )}
       </BrowserRouter>
     </div>
   );
