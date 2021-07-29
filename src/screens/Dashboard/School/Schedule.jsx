@@ -8,9 +8,9 @@ const Schedule = () => {
   const { t } = useTranslation();
 
   return (
-    <MainScreen>
+    <div>
       <ScheduleData />
-    </MainScreen>
+    </div>
   );
 };
 
