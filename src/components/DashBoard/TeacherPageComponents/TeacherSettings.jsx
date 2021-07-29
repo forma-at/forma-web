@@ -93,26 +93,34 @@ const TeacherSettings = ({ firstName, lastName, currentEmail, props }) => {
         <div className={styles.inputZone}>
           <div className={styles.blockColumn}>
             <div className={styles.inputForm}>
-              <div className={styles.fieldText}>Name and Lastname</div>
-              <div className={styles.infoText}>{firstName} {lastName}</div>
-              <div className={styles.clickText} onClick={() => setShowName(true)}>Update Name</div>
+              <Form>
+                <div className={styles.fieldText}>Firstname</div>
+                <Input className={styles.infoText} placeholder={firstName} style={{ width: '60%' }} disabled />
+                <div className={styles.fieldText}>Lastname</div>
+                <Input className={styles.infoText} placeholder={lastName} style={{ width: '60%' }} disabled />
+                <div className={styles.clickText} onClick={() => setShowName(true)}>Update Peronal Details</div>
+              </Form>
             </div>
           </div>
         </div>
         <Divider className={styles.Divider} />
         <div className={styles.blockColumn}>
           <div className={styles.inputForm}>
-            <div className={styles.fieldText}>Email Address</div>
-            <div className={styles.infoText}>{currentEmail}</div>
-            <div className={styles.clickText} onClick={() => setShowProfile(true)}>Update Email</div>
+            <Form>
+              <div className={styles.fieldText}>Email Address</div>
+              <Input className={styles.infoText} placeholder={currentEmail} style={{ width: '80%' }} disabled />
+              <div className={styles.clickText} onClick={() => setShowProfile(true)}>Update Email</div>
+            </Form>
           </div>
         </div>
         <Divider className={styles.Divider} />
         <div className={styles.blockColumn}>
           <div className={styles.inputForm}>
-            <div className={styles.fieldText}>Password</div>
-            <div className={styles.infoText}>*********</div>
-            <div className={styles.clickText} onClick={() => setShowPassword(true)}>Update Password</div>
+            <Form>
+              <div className={styles.fieldText}>Password</div>
+              <Input className={styles.infoText} placeholder="***********" style={{ width: '45%' }} disabled />
+              <div className={styles.clickText} onClick={() => setShowPassword(true)}>Update Password</div>
+            </Form>
           </div>
         </div>
         <Divider className={styles.Divider} />
