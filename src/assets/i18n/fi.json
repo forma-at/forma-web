@@ -47,8 +47,8 @@
   },
   "dashboard": {
     "welcome": "Tervetuloa takaisin!",
-    "account.school": "Koulu",
-    "account.teacher": "Opettaja",
+    "account.school": "Koulun Käyttäjä",
+    "account.teacher": "Opettajan Käyttäjä",
     "pages.schedule": "Lukujärjestys",
     "pages.schools": "Koulut",
     "pages.teachers": "Opettajat",
