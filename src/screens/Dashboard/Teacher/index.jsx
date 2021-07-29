@@ -20,7 +20,7 @@ import DropDown from '../../../components/DropDown';
 
 const Teacher = () => {
   const { t } = useTranslation();
-  const { Header, Content, Sider } = Layout;
+  const { Header, Sider } = Layout;
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.user);
   const { isSetupFinished } = useSelector((state) => state.teacher);
