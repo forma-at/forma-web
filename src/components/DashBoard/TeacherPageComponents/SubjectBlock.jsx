@@ -1,5 +1,3 @@
-import React, { useState } from 'react';
-import { Input } from 'antd';
 import styles from './TeacherPage.module.scss';
 
 const SubjectBlock = (props) => {

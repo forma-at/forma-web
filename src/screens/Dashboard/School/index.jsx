@@ -8,7 +8,7 @@ import { TeamOutlined,
   LogoutOutlined,
   BankOutlined } from '@ant-design/icons';
 import classes from '../../../scss/App.module.scss';
-import mainScreenClasses from '../../../components/DashBoard/MainScreen.module.scss';
+import mainScreenClasses from '../../../scss/MainScreen.module.scss';
 import { useDispatch, useSelector, schoolActions, userActions } from '../../../store';
 import flogo from '../../../assets/images/logomini.png';
 import Schedule from './Schedule';

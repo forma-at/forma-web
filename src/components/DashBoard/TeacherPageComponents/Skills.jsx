@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Input, Select } from 'antd';
+import { Select } from 'antd';
 import styles from './TeacherPage.module.scss';
 import SubjectBlock from './SubjectBlock';
 
@@ -11,7 +11,6 @@ const Skills = ({ children }) => {
   function onChange(value) {
     setTheArray((prevState) => [...prevState, value]);
     subjects.push(value);
-    console.log(subjects);
   }
 
   return (

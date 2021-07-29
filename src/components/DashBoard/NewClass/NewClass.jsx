@@ -1,8 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
 import { Divider, Select, Calendar, TimePicker, Input } from 'antd';
-import { lang } from 'moment';
 import Form from '../../../components/Form/Form';
 import Button from '../../../components/Button/Button';
 import classes from './NewClass.module.scss';
@@ -12,7 +10,6 @@ import classes from './NewClass.module.scss';
 
 const NewClass = () => {
   function onPanelChange(value, mode) {
-    console.log(value, mode);
   }
   const { t } = useTranslation();
   const { TextArea } = Input;

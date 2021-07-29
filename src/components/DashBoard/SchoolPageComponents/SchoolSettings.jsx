@@ -14,6 +14,22 @@ const SchoolSettings = ({ firstName, lastName, currentEmail, schoolName, schoolA
   const [showDeleteAccount, setShowAccount] = useState(false);
   return (
     <div>
+      <BasicModal onClose={() => setShowName(false)} show={showUpdateName}>
+        <div className={styles.modalBlock}>
+          <div className={styles.pageTitle}>Name Lastname</div>
+          <Form>
+            <div className={styles.marginedElement}>
+              <Input style={{ width: '80%' }} placeholder={firstName} />
+            </div>
+            <div className={styles.marginedElement}>
+              <Input style={{ width: '80%' }} placeholder={lastName} />
+            </div>
+            <div className={styles.marginedElement}>
+              <Button type="primary" title="Update" />
+            </div>
+          </Form>
+        </div>
+      </BasicModal>
       <BasicModal onClose={() => setShowProfile(false)} show={showUpdateProfile}>
         <div className={styles.modalBlock}>
           <div className={styles.pageTitle}>Email</div>

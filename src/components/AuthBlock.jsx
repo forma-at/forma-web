@@ -1,7 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import classnames from 'classnames';
-import classes from './AuthBlock.module.scss';
+import classes from '../scss/AuthBlock.module.scss';
 import flogo from '../assets/images/logomini.png';
 import DropDown from './DropDown';
 

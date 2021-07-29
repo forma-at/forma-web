@@ -5,7 +5,7 @@ import { UserOutlined } from '@ant-design/icons';
 import * as yup from 'yup';
 import api from '../../api';
 import { Form, Input, Button, Alert } from '../../components';
-import classes from '../../components/AuthBlock.module.scss';
+import classes from '../../scss/AuthBlock.module.scss';
 import AuthBlock from '../../components/AuthBlock';
 
 const PasswordForgot = () => {

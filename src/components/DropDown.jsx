@@ -3,7 +3,7 @@ import { Menu, Dropdown } from 'antd';
 import { useTranslation } from 'react-i18next';
 import { DownOutlined } from '@ant-design/icons';
 import classnames from 'classnames';
-import classes from './AuthBlock.module.scss';
+import classes from '../scss/AuthBlock.module.scss';
 
 const DropDown = ({ className }) => {
 

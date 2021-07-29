@@ -1,5 +1,5 @@
 import React from 'react';
-import { Input, Button } from 'antd';
+import { Button } from 'antd';
 import styles from './SchoolPage.module.scss';
 
 const TeacherForApprove = ({ name, email, props }) => {

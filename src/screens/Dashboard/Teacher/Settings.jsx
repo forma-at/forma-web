@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import TeacherSettings from '../../../components/DashBoard/TeacherPageComponents/TeacherSettings';
-import { useDispatch, useSelector, teacherActions, userActions } from '../../../store';
+import { useSelector } from '../../../store';
 
 const Settings = () => {
   const { t } = useTranslation();

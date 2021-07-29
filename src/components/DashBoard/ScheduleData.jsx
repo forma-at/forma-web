@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Calendar, Badge, Button } from 'antd';
 import { PlusOutlined } from '@ant-design/icons';
-import classes from './ScheduleData.module.scss';
+import classes from '../../scss/ScheduleData.module.scss';
 import BasicModal from '../Modals/BasicModal';
 import NewClass from '../DashBoard/NewClass/NewClass';
 

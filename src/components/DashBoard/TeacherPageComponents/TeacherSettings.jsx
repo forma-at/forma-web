@@ -5,7 +5,6 @@ import { useTranslation } from 'react-i18next';
 import { Button, Form } from '../..';
 import BasicModal from '../../Modals/BasicModal';
 import styles from './TeacherPage.module.scss';
-import { userReducer } from '../../../store/user';
 
 const TeacherSettings = ({ firstName, lastName, currentEmail, props }) => {
   const { t } = useTranslation();

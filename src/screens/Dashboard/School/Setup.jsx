@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Select, Input } from 'antd';
-import classes from '../../../components/AuthBlock.module.scss';
+import classes from '../../../scss/AuthBlock.module.scss';
 import { Button, Form } from '../../../components';
 
 const Setup = () => {

@@ -7,7 +7,7 @@ import queryString from 'query-string';
 import api from '../../api';
 import { Form, Input, Button, Alert } from '../../components';
 import AuthBlock from '../../components/AuthBlock';
-import classes from '../../components/AuthBlock.module.scss';
+import classes from '../../scss/AuthBlock.module.scss';
 
 const PasswordReset = () => {
   const { t } = useTranslation();
