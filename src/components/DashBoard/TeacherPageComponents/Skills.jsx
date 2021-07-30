@@ -17,6 +17,7 @@ const Skills = ({ children }) => {
   const subjectsInitial = [];
   const [subjects, setTheArray] = useState(subjectsInitial);
 
+  //function for getting a color of a current chosen subject
   const getCurrentColor = (currentTitle) => {
     return subjectsFull.find(({ title }) => title === currentTitle).color;
   };
