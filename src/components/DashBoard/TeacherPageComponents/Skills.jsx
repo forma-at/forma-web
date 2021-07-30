@@ -5,40 +5,47 @@ import SubjectBlock from './SubjectBlock';
 
 const Skills = ({ children }) => {
   const { Option } = Select;
-  const subjectsInitial = ['Matematiikka', 'Fysiikka', 'Kemia', 'Uskonto'];
+  const subjectsFull = [
+    { id: 0, title: 'Physics', color: '#D8DEFF' },
+    { id: 1, title: 'Mathematics', color: '#FFEBD9' },
+    { id: 2, title: 'PE', color: '#F0D1FF' },
+    { id: 3, title: 'Terveystieto', color: '#F3F4B0' },
+    { id: 4, title: 'Chemistry', color: '#E0FFC8' },
+    { id: 5, title: 'Religion', color: '#FAC9FE' },
+    { id: 6, title: 'History', color: '#B9FFF3' },
+  ];
+  const subjectsInitial = [];
   const [subjects, setTheArray] = useState(subjectsInitial);
 
+  const getCurrentColor = (currentTitle) => {
+    return subjectsFull.find(({ title }) => title === currentTitle).color;
+  };
+
+  //listOfAllSubjects is a list for a selector on the line 52.
+  const listOfAllSubjects = subjectsFull.map((subjectOption) => {
+    return (
+      <Option value={subjectOption.title}>{subjectOption.title}</Option>
+    );
+  });
+
+  //pushes a value from Option list to an array of added Subjects
   function onChange(value) {
     setTheArray((prevState) => [...prevState, value]);
     subjects.push(value);
   }
 
+  //returns a list off new Subjects
+  const listOfNewSubjects = subjects.map((subject) => {
+    return (
+      <SubjectBlock title={subject} blockColor={getCurrentColor(subject)} />
+    );
+  });
+
   return (
     <div>
       <div className={styles.skillsBlock}>
         <div className={styles.subjectList}>
-          <SubjectBlock title={subjects[0]} />
-          <SubjectBlock title={subjects[1]} />
-          <SubjectBlock title={subjects[2]} />
-          <SubjectBlock title={subjects[3]} />
-          <SubjectBlock title={subjects[4]} />
-          <SubjectBlock title={subjects[5]} />
-        </div>
-        <div className={styles.subjectList}>
-          <SubjectBlock title={subjects[6]} />
-          <SubjectBlock title={subjects[7]} />
-          <SubjectBlock title={subjects[8]} />
-          <SubjectBlock title={subjects[9]} />
-          <SubjectBlock title={subjects[10]} />
-          <SubjectBlock title={subjects[11]} />
-        </div>
-        <div className={styles.subjectList}>
-          <SubjectBlock title={subjects[6]} />
-          <SubjectBlock title={subjects[7]} />
-          <SubjectBlock title={subjects[8]} />
-          <SubjectBlock title={subjects[9]} />
-          <SubjectBlock title={subjects[10]} />
-          <SubjectBlock title={subjects[11]} />
+          {listOfNewSubjects}
         </div>
         <div className={styles.searchBlock}>
           <Select
@@ -49,10 +56,7 @@ const Skills = ({ children }) => {
             onChange={onChange}
             filterOption={(input, option) => option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0}
           >
-            <Option value="Venaja">Venaja</Option>
-            <Option value="Liikunta">Liikunta</Option>
-            <Option value="Kotitalous">Kotitalous</Option>
-            <Option value="Uskonto">Uskonto</Option>
+            {listOfAllSubjects}
           </Select>
         </div>
       </div>
