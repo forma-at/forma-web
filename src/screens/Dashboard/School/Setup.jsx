@@ -3,11 +3,18 @@ import { useTranslation } from 'react-i18next';
 import { Select, Input } from 'antd';
 import classes from '../../../scss/AuthBlock.module.scss';
 import { Button, Form } from '../../../components';
+import { useDispatch, schoolActions, userActions } from '../../../store';
 
 const Setup = () => {
   const { t } = useTranslation();
   const { Option } = Select;
   const { TextArea } = Input;
+  const dispatch = useDispatch();
+
+  const logout = () => {
+    dispatch(userActions.reset());
+    dispatch(schoolActions.reset());
+  };
 
   return (
     <div className={classes.setup}>
@@ -33,7 +40,7 @@ const Setup = () => {
               </div>
               <div>
                 <Button type="primary" title={t('auth.signup')} />
-                <Button type="ghost" title={t('general.cancel')} />
+                <Button type="ghost" title={t('general.cancel')} onClick={logout} />
               </div>
             </Form>
           </div>

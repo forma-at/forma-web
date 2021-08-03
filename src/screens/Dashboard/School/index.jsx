@@ -32,7 +32,7 @@ const School = () => {
   return (
     <div className={classes.container}>
       <BrowserRouter>
-        {!isSetupFinished ? (
+        {isSetupFinished ? (
           <Layout className={mainScreenClasses.wholeLayout}>
             <Sider className={mainScreenClasses.Sider}>
               <div className={mainScreenClasses.leftMenu}>
