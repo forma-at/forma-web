@@ -63,5 +63,14 @@
     "teacher.classes": "My Classes",
     "teacher.skills": "My Skills",
     "teacher.schools": "My Schools"
+  },
+  "subjects": {
+    "math": "Mathematics",
+    "physics": "Physics",
+    "pe": "PE",
+    "health": "TODO",
+    "chem": "Chemistry",
+    "religion": "Religion",
+    "history": "History"
   }
 }

@@ -63,5 +63,14 @@
     "teacher.classes": "Minun Tunnit",
     "teacher.skills": "Minun Taidot",
     "teacher.schools": "Koulut"
+  },
+  "subjects": {
+    "math": "Matematiika",
+    "physics": "Fysiikka",
+    "pe": "Liikunta",
+    "health": "Terveystieto",
+    "chem": "Kemia",
+    "religion": "Uskonto",
+    "history": "Historia"
   }
 }
