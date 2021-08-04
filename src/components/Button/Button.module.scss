@@ -2,7 +2,7 @@
 
 $light: #49a38c;
 $dark: #2d6a65;
-$shadow: #0000003F;
+$shadow: #0000003f;
 
 .Button {
   width: 335px;
@@ -13,6 +13,7 @@ $shadow: #0000003F;
   border-color: $light;
   background-color: $light;
   box-shadow: 0 4px 4px $shadow;
+
   &:hover, &:active {
     background-color: $dark;
     border-color: $dark;

@@ -13,7 +13,7 @@
   width: 1080px;
   height: 560px;
   background: #90f2e1;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
   border-radius: 30px;
 }
 
@@ -22,7 +22,7 @@
   width: 688px;
   height: 560px;
   background: #ffffff;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
   border-radius: 30px;
   flex-direction: column;
   align-items: center;
@@ -46,10 +46,11 @@
   font-style: normal;
   font-weight: 400;
   line-height: 45px;
-  letter-spacing: 0em;
+  letter-spacing: 0;
   text-align: center;
   font-size: 30px;
   line-height: 150%;
+
   /* or 45px */
 
   text-align: center;
@@ -63,6 +64,7 @@ img {
   height: 150px;
   border-radius: 30px;
 }
+
 .authElementsBlock {
   display: flex;
   flex-direction: column;
@@ -83,24 +85,27 @@ img {
   height: 100px;
   background-color: #49a38c;
   border-color: #49a38c;
-  &:hover {
-    background-color: #2d6a65;
-    border-color: #2d6a65;
-  }
-  &:active {
-    background-color: #2d6a65;
-    border-color: #2d6a65;
-  }
-  &:focus {
-    background-color: #49a38c;
-    border-color: #49a38c;
-  }
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
   font-family: Alata;
   font-style: normal;
   font-weight: normal;
   font-size: 25px;
   text-align: center;
+
+  &:hover {
+    background-color: #2d6a65;
+    border-color: #2d6a65;
+  }
+
+  &:active {
+    background-color: #2d6a65;
+    border-color: #2d6a65;
+  }
+
+  &:focus {
+    background-color: #49a38c;
+    border-color: #49a38c;
+  }
 }
 
 .passwordInput {
@@ -115,40 +120,46 @@ img {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  color: #BABABA;
+  color: #bababa;
 }
 
-.langDrop{
-  color:#49A38C;
+.langDrop {
+  color: #49a38c;
+
   &:hover {
     color: #2d6a65;
   }
+
   &:active {
     color: #2d6a65;
   }
+
   &:focus {
     color: #49a38c;
   }
 }
 
-.secondaryTextAuthButton{
-  color:#8A8A8A;
-  &:hover {
-    color: #2d6a65;
-  }
-  &:active {
-    color: #2d6a65;
-  }
-  &:focus {
-    color: #49a38c;
-  }
+.secondaryTextAuthButton {
+  color: #8a8a8a;
   font-family: Lato;
   font-style: normal;
   font-weight: normal;
   font-size: 20px;
-  margin:10px;
+  margin: 10px;
   text-align: center;
   text-indent: 1px;
+
+  &:hover {
+    color: #2d6a65;
+  }
+
+  &:active {
+    color: #2d6a65;
+  }
+
+  &:focus {
+    color: #49a38c;
+  }
 }
 
 .secondaryTextAuth {
@@ -156,15 +167,11 @@ img {
   font-style: normal;
   font-weight: normal;
   font-size: 20px;
-  margin:10px;
+  margin: 10px;
   text-align: center;
   text-indent: 1px;
-
-  color: #8A8A8A;
-
+  color: #8a8a8a;
 }
-
-
 
 .alertSecondary {
   max-height: 91px;
@@ -176,14 +183,15 @@ img {
   font-weight: normal;
   font-size: 20px;
   line-height: 150%;
+
   /* or 30px */
   text-align: center;
   text-indent: 1px;
   margin: 15px;
-  color: #2D6A65;
+  color: #2d6a65;
 }
 
-.emailInput{
+.emailInput {
   max-width: 335px;
   min-width: none;
 }
@@ -214,14 +222,13 @@ img {
   font-style: normal;
   font-weight: 400;
   line-height: 45px;
-  letter-spacing: 0em;
+  letter-spacing: 0;
   text-align: center;
   font-size: 30px;
   color: #2d6a65;
   background-color: #90f2e1;
   height: 100vh;
 }
-
 
 .spinnerFormaContainer {
   display: flex;
@@ -232,24 +239,24 @@ img {
   align-items: center;
 }
 
-.spinnerForma{
-  position:absolute;
-  color:#49A38C;
+.spinnerForma {
+  position: absolute;
+  color: #49a38c;
 }
 
-.spinnerlogo{
+.spinnerlogo {
   border-radius: 100px;
 }
 
 .teacherOrSchoolCheck {
   display: flex;
-  justify-content:center;
-  flex-direction:row;
-  align-items:center;
+  justify-content: center;
+  flex-direction: row;
+  align-items: center;
 }
 
 .switchForma {
-  background-color: #49A38C;
+  background-color: #49a38c;
 }
 
 .marginedButton {
