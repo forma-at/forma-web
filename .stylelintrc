@@ -8,6 +8,7 @@
     "indentation": [2, { "severity": "error" }],
     "max-nesting-depth": [3, { "severity": "warning" }],
     "block-no-empty": [true, { "severity": "warning" }],
+    "selector-class-pattern": null,
     "comment-empty-line-before": ["always", { "ignore": ["after-comment", "stylelint-commands"] }],
     "comment-whitespace-inside": "always",
     "value-list-comma-newline-after": "never-multi-line",

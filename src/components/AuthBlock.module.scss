@@ -3,7 +3,7 @@
   justify-content: center;
   align-items: center;
   height: 100vh;
-  background-image: url(../assets/images/authbckgrnd.jpg);
+  background-image: url("../assets/images/authbckgrnd.jpg");
 }
 
 .mainblockBlue {
@@ -41,19 +41,13 @@
 .welcomeTxt {
   width: 257px;
   height: 90px;
-  font-family: Alata;
+  font-family: Alata, sans-serif;
   font-size: 30px;
   font-style: normal;
   font-weight: 400;
-  line-height: 45px;
   letter-spacing: 0;
   text-align: center;
-  font-size: 30px;
-  line-height: 150%;
-
-  /* or 45px */
-
-  text-align: center;
+  line-height: 150%; // or 45px
   text-indent: 1px;
   margin-bottom: 150px;
   color: #2d6a65;
@@ -73,7 +67,7 @@ img {
 }
 
 .primaryText {
-  font-family: Alata;
+  font-family: Alata, sans-serif;
   font-style: normal;
   font-weight: normal;
   font-size: 30px;
@@ -86,7 +80,7 @@ img {
   background-color: #49a38c;
   border-color: #49a38c;
   box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
-  font-family: Alata;
+  font-family: Alata, sans-serif;
   font-style: normal;
   font-weight: normal;
   font-size: 25px;
@@ -108,12 +102,8 @@ img {
   }
 }
 
-.passwordInput {
-  width: 30%;
-}
-
 .signinFormBlock {
-  font-family: Lato;
+  font-family: Lato, sans-serif;
   font-style: normal;
   font-weight: normal;
   font-size: 14px;
@@ -125,6 +115,7 @@ img {
 
 .langDrop {
   color: #49a38c;
+  margin-bottom: 125px;
 
   &:hover {
     color: #2d6a65;
@@ -141,7 +132,7 @@ img {
 
 .secondaryTextAuthButton {
   color: #8a8a8a;
-  font-family: Lato;
+  font-family: Lato, sans-serif;
   font-style: normal;
   font-weight: normal;
   font-size: 20px;
@@ -163,7 +154,7 @@ img {
 }
 
 .secondaryTextAuth {
-  font-family: Lato;
+  font-family: Lato, sans-serif;
   font-style: normal;
   font-weight: normal;
   font-size: 20px;
@@ -178,13 +169,11 @@ img {
   max-width: 335px;
   min-width: 110px;
   min-height: 30px;
-  font-family: Lato;
+  font-family: Lato, sans-serif;
   font-style: normal;
   font-weight: normal;
   font-size: 20px;
-  line-height: 150%;
-
-  /* or 30px */
+  line-height: 150%; // or 30px
   text-align: center;
   text-indent: 1px;
   margin: 15px;
@@ -193,7 +182,7 @@ img {
 
 .emailInput {
   max-width: 335px;
-  min-width: none;
+  min-width: 0;
 }
 
 .twoInputs {
@@ -205,11 +194,8 @@ img {
 
 .passwordInput {
   margin-top: 20px;
+  //width: 30%;
   width: 100%;
-}
-
-.langDrop {
-  margin-bottom: 125px;
 }
 
 .loadingForma {
@@ -217,14 +203,13 @@ img {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-family: Alata;
+  font-family: Alata, sans-serif;
   font-size: 30px;
   font-style: normal;
   font-weight: 400;
   line-height: 45px;
   letter-spacing: 0;
   text-align: center;
-  font-size: 30px;
   color: #2d6a65;
   background-color: #90f2e1;
   height: 100vh;
