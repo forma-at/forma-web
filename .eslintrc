@@ -38,7 +38,7 @@
     "no-use-before-define": "off",
     "arrow-body-style": "off",
     "no-param-reassign": "off",
-    "spaced-comment": ["warn", "always"],
+    "spaced-comment": ["warn", "always", { "markers": ["/"] }],
     "no-shadow": "off",
     "no-nested-ternary": "off",
     "import/extensions": ["error", "ignorePackages", { "js": "never", "jsx": "never", "ts": "never", "tsx": "never" }],
