@@ -17,6 +17,7 @@ $white: #ffffff;
   border-color: $light;
   background-color: $light;
   box-shadow: 0 4px 4px $shadow;
+
   &:hover, &:active {
     background-color: $dark;
     border-color: $dark;
@@ -27,6 +28,7 @@ $white: #ffffff;
   color: $shadow;
   border-color: $shadow;
   background-color: $white;
+
   &:hover, &:active {
     color: $dark;
     background-color: $white;

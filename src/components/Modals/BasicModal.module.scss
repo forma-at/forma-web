@@ -1,10 +1,10 @@
-$white: #FFFFFF;
-$light: #55B79F;
-$darkest: #459B87;
-$dark: #49A38C;
-$highlight: #90F2E1;
-$darkerThanDarkest: #2D6A65;
-$grey:#8A8A8A;
+$white: #ffffff;
+$light: #55b79f;
+$darkest: #459b87;
+$dark: #49a38c;
+$highlight: #90f2e1;
+$darkerThanDarkest: #2d6a65;
+$grey: #8a8a8a;
 
 .modal {
   background-color: rgba(45, 106, 101, 0.47);
@@ -18,11 +18,10 @@ $grey:#8A8A8A;
   align-items: center;
   justify-content: center;
   z-index: 999;
-
 }
 
 .modalContent {
-  background-color:$white;
+  background-color: $white;
   position: absolute;
   border-radius: 30px;
   display: flex;
@@ -40,6 +39,7 @@ $grey:#8A8A8A;
   margin: 10px;
   border-color: $dark;
   background-color: $dark;
+
   &:hover, &:active {
     background-color: $darkerThanDarkest;
     border-color: $darkerThanDarkest;

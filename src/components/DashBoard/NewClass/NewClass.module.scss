@@ -1,11 +1,11 @@
-$white: #FFFFFF;
-$light: #55B79F;
-$darkest: #459B87;
-$dark: #49A38C;
-$highlight: #90F2E1;
-$darkerThanDarkest: #2D6A65;
-$grey:#8A8A8A;
-$lightgrey: #BABABA;
+$white: #ffffff;
+$light: #55b79f;
+$darkest: #459b87;
+$dark: #49a38c;
+$highlight: #90f2e1;
+$darkerThanDarkest: #2d6a65;
+$grey: #8a8a8a;
+$lightgrey: #bababa;
 
 .mainBlock {
   min-width: 376px;
@@ -19,6 +19,7 @@ $lightgrey: #BABABA;
   font-style: normal;
   font-weight: normal;
   font-size: 23px;
+
   /* or 34px */
 
   display: flex;
@@ -27,7 +28,6 @@ $lightgrey: #BABABA;
   padding-left: 20px;
   padding: 15px;
   color: $grey;
-
 }
 
 .rowElement {
@@ -49,6 +49,7 @@ $lightgrey: #BABABA;
   font-weight: normal;
   font-size: 15px;
   line-height: 150%;
+
   /* identical to box height, or 22px */
 
   display: flex;
@@ -56,7 +57,7 @@ $lightgrey: #BABABA;
   text-indent: 1px;
   padding-left: 15px;
   padding-bottom: 15px;
-  color:$grey;
+  color: $grey;
 }
 
 .Select {
@@ -66,7 +67,6 @@ $lightgrey: #BABABA;
   font-family: Alata;
   font-style: normal;
   font-weight: normal;
-
 }
 
 .SelectTime {
@@ -81,15 +81,13 @@ $lightgrey: #BABABA;
   max-width: 80%;
   padding-left: 15px;
   margin: 0%;
-
 }
 
 .calendarSmall {
   width: 300px;
   border: 1px solid #f0f0f0;
   border-radius: 5px;
-  margin:15px;
-
+  margin: 15px;
 }
 
 .textField {

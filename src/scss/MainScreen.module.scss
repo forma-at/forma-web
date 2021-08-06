@@ -1,11 +1,11 @@
-$white: #FFFFFF;
-$light: #55B79F;
-$darkest: #459B87;
-$dark: #49A38C;
-$highlight: #90F2E1;
-$darkerThanDarkest: #2D6A65;
-$grey:#8A8A8A;
-$lightgrey: #BABABA;
+$white: #ffffff;
+$light: #55b79f;
+$darkest: #459b87;
+$dark: #49a38c;
+$highlight: #90f2e1;
+$darkerThanDarkest: #2d6a65;
+$grey: #8a8a8a;
+$lightgrey: #bababa;
 
 .wholeLayout {
   overflow: hidden;
@@ -56,7 +56,7 @@ $lightgrey: #BABABA;
 
 .DataBox {
   margin: 30px;
-  background-color:$white;
+  background-color: $white;
   border-radius: 30px;
 }
 
@@ -78,7 +78,7 @@ $lightgrey: #BABABA;
 .leftMenu {
   height: 100vh;
   display: flex;
-  justify-content:flex-start;
+  justify-content: flex-start;
   flex-direction: column;
 }
 
@@ -100,19 +100,23 @@ $lightgrey: #BABABA;
   font-weight: bold;
   font-size: 20px;
   color: $grey !important;
+
   &:hover {
     background-color: $highlight !important;
     color: $grey !important;
     cursor: pointer;
   }
+
   &:active {
     background-color: $highlight !important;
     color: white !important;
   }
+
   &:focus {
     background-color: #49a38c;
     border-color: #49a38c;
   }
+
   &::selection {
     background-color: $highlight !important;
     color: white;
@@ -124,7 +128,7 @@ $lightgrey: #BABABA;
   transform: scaleY(0.0001);
   opacity: 0;
   transition: transform 0.15s cubic-bezier(0.215, 0.61, 0.355, 1), opacity 0.15s cubic-bezier(0.215, 0.61, 0.355, 1);
-  content: '';
+  content: "";
 }
 
 .menuGroup {
@@ -143,6 +147,7 @@ $lightgrey: #BABABA;
   font-weight: normal;
   font-size: 25px;
   line-height: 130%;
+
   /* or 32px */
 
   align-items: center;
@@ -157,6 +162,7 @@ $lightgrey: #BABABA;
   font-weight: normal;
   font-size: 20px;
   line-height: 150%;
+
   /* or 30px */
 
   text-align: center;
@@ -169,16 +175,15 @@ $lightgrey: #BABABA;
   padding-top: 15px;
 }
 
-
-
 .newClassButton {
-  color: #FFFFFF;
+  color: #ffffff;
   font-family: Alata, serif;
   border-color: $dark;
   background-color: $dark;
+
   &:hover, &:active, &:focus {
     background-color: $darkerThanDarkest;
     border-color: $darkerThanDarkest;
-    color: #FFFFFF;
+    color: #ffffff;
   }
 }
