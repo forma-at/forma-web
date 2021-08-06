@@ -106,20 +106,19 @@ $orangePressed: rgb(209, 94, 55);
 }
 
 .pageTitle {
-  font-family: Alata;
+  font-family: Alata, sans-serif;
   font-style: normal;
   font-weight: normal;
   font-size: 23px;
   display: flex;
   justify-content: start;
   text-indent: 1px;
-  padding-left: 20px;
-  padding: 15px;
+  padding: 15px 20px 15px 15px;
   color: $grey;
 }
 
 .primaryText {
-  font-family: Alata;
+  font-family: Alata, sans-serif;
   font-style: normal;
   font-weight: normal;
   font-size: 15px;
@@ -128,7 +127,7 @@ $orangePressed: rgb(209, 94, 55);
 }
 
 .fieldText {
-  font-family: Alata;
+  font-family: Alata, sans-serif;
   font-style: normal;
   font-weight: normal;
   font-size: 15px;
@@ -140,7 +139,7 @@ $orangePressed: rgb(209, 94, 55);
 }
 
 .infoText {
-  font-family: Alata;
+  font-family: Alata, sans-serif;
   font-style: normal;
   font-weight: normal;
   font-size: 15px;
@@ -153,7 +152,7 @@ $orangePressed: rgb(209, 94, 55);
 }
 
 .clickText {
-  font-family: Alata;
+  font-family: Alata, sans-serif;
   font-style: normal;
   font-weight: normal;
   font-size: 15px;
@@ -169,7 +168,7 @@ $orangePressed: rgb(209, 94, 55);
 }
 
 .descriptiveText {
-  font-family: Alata;
+  font-family: Alata, sans-serif;
   font-style: normal;
   font-weight: normal;
   font-size: 15px;
@@ -182,7 +181,7 @@ $orangePressed: rgb(209, 94, 55);
 }
 
 .approveButton {
-  font-family: Inter;
+  font-family: Inter, sans-serif;
   font-style: normal;
   font-weight: bold;
   font-size: 15px;
@@ -197,7 +196,7 @@ $orangePressed: rgb(209, 94, 55);
 }
 
 .rejectButton {
-  font-family: Inter;
+  font-family: Inter, sans-serif;
   font-style: normal;
   font-weight: bold;
   font-size: 15px;

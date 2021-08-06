@@ -16,7 +16,7 @@ $lightgrey: #bababa;
   display: flex;
   justify-content: center;
   align-items: center;
-  background-image: url(../assets/images/authbckgrnd.jpg);
+  background-image: url("../assets/images/authbckgrnd.jpg");
   margin: auto;
 }
 
@@ -25,7 +25,7 @@ $lightgrey: #bababa;
 }
 
 .MainContent {
-  background-image: url(../assets/images/dashbckgrnd.jpg);
+  background-image: url("../assets/images/dashbckgrnd.jpg");
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -63,7 +63,7 @@ $lightgrey: #bababa;
 .headerText {
   width: 68px;
   height: 50px;
-  font-family: Alata;
+  font-family: Alata, sans-serif;
   font-style: normal;
   font-weight: normal;
   font-size: 23px;
@@ -95,7 +95,7 @@ $lightgrey: #bababa;
   height: 40px;
   line-height: 40px;
   background-color: $white !important;
-  font-family: Lato;
+  font-family: Lato, sans-serif;
   font-style: normal;
   font-weight: bold;
   font-size: 20px;
@@ -109,7 +109,7 @@ $lightgrey: #bababa;
 
   &:active {
     background-color: $highlight !important;
-    color: white !important;
+    color: $white !important;
   }
 
   &:focus {
@@ -119,7 +119,7 @@ $lightgrey: #bababa;
 
   &::selection {
     background-color: $highlight !important;
-    color: white;
+    color: $white;
   }
 }
 
@@ -142,7 +142,7 @@ $lightgrey: #bababa;
 }
 
 .leftMenuTextPrime {
-  font-family: Lato;
+  font-family: Lato, sans-serif;
   font-style: normal;
   font-weight: normal;
   font-size: 25px;
@@ -157,7 +157,7 @@ $lightgrey: #bababa;
 }
 
 .leftMenuTextSecondary {
-  font-family: Lato;
+  font-family: Lato, sans-serif;
   font-style: normal;
   font-weight: normal;
   font-size: 20px;
