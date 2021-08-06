@@ -29,7 +29,7 @@ $orangePressed: rgb(209, 94, 55);
   justify-content: space-between;
   flex-direction: column;
   margin: 40px;
-  
+
 }
 
 .modalBlock {
@@ -74,7 +74,7 @@ $orangePressed: rgb(209, 94, 55);
   max-height: 700px;
   min-height: 150px;
   overflow-y: scroll;
-  
+
 
 }
 
@@ -96,7 +96,7 @@ $orangePressed: rgb(209, 94, 55);
   grid-gap: auto 120px;
   margin: 3px;
   margin-left: 15px;
-  
+
 }
 
 .deleteButtonConatiner {
@@ -186,7 +186,7 @@ $orangePressed: rgb(209, 94, 55);
   &:hover, &:active, &:focus {
     color: $dark;
     cursor: pointer;
- }
+  }
 }
 
 .descriptiveText {
@@ -213,7 +213,7 @@ $orangePressed: rgb(209, 94, 55);
   width: 120vh;
   margin-bottom: 10px;
   transition: all 0.0s !important;
-  
+
 }
 
 .approveButton {
@@ -224,11 +224,11 @@ $orangePressed: rgb(209, 94, 55);
   color: $white;
 
   border-color: $green;
-   background-color: $green;
-   &:hover, &:active, &:focus {
-      background-color: $greenPressed;
-      border-color: $greenPressed;
-   }
+  background-color: $green;
+  &:hover, &:active, &:focus {
+    background-color: $greenPressed;
+    border-color: $greenPressed;
+  }
 }
 
 
@@ -242,11 +242,11 @@ $orangePressed: rgb(209, 94, 55);
   margin: 15px;
 
   border-color: $orange;
-   background-color: $orange;
-   &:hover, &:active, &:focus {
-      background-color: $orangePressed;
-      border-color: $orangePressed;
-   }
+  background-color: $orange;
+  &:hover, &:active, &:focus {
+    background-color: $orangePressed;
+    border-color: $orangePressed;
+  }
 }
 
 .deleteButton {
@@ -256,11 +256,11 @@ $orangePressed: rgb(209, 94, 55);
   margin-bottom: 15px;
 
   border-color: $grey;
-   background-color: $grey;
-   &:hover, &:active, &:focus {
-      background-color: $black;
-      border-color: $black;
-   }
+  background-color: $grey;
+  &:hover, &:active, &:focus {
+    background-color: $black;
+    border-color: $black;
+  }
 }
 
 .skillsBlock {

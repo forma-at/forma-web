@@ -106,25 +106,25 @@ $lightgrey: #BABABA;
     cursor: pointer;
   }
   &:active {
-      background-color: $highlight !important;
-      color: white !important;
+    background-color: $highlight !important;
+    color: white !important;
   }
   &:focus {
-      background-color: #49a38c;
-      border-color: #49a38c;
-}
-&::selection {
-      background-color: $highlight !important;
-      color: white;
-}
+    background-color: #49a38c;
+    border-color: #49a38c;
+  }
+  &::selection {
+    background-color: $highlight !important;
+    color: white;
+  }
 }
 
 .menuItem::after {
   border-right: 3px solid $dark !important;
-    transform: scaleY(0.0001);
-    opacity: 0;
-    transition: transform 0.15s cubic-bezier(0.215, 0.61, 0.355, 1), opacity 0.15s cubic-bezier(0.215, 0.61, 0.355, 1);
-    content: '';
+  transform: scaleY(0.0001);
+  opacity: 0;
+  transition: transform 0.15s cubic-bezier(0.215, 0.61, 0.355, 1), opacity 0.15s cubic-bezier(0.215, 0.61, 0.355, 1);
+  content: '';
 }
 
 .menuGroup {
@@ -144,11 +144,11 @@ $lightgrey: #BABABA;
   font-size: 25px;
   line-height: 130%;
   /* or 32px */
-  
+
   align-items: center;
   text-align: center;
   text-indent: 1px;
-  color: $grey;  
+  color: $grey;
 }
 
 .leftMenuTextSecondary {
@@ -158,7 +158,7 @@ $lightgrey: #BABABA;
   font-size: 20px;
   line-height: 150%;
   /* or 30px */
-  
+
   text-align: center;
   text-indent: 1px;
   color: $lightgrey;
@@ -175,10 +175,10 @@ $lightgrey: #BABABA;
   color: #FFFFFF;
   font-family: Alata, serif;
   border-color: $dark;
-   background-color: $dark;
-   &:hover, &:active, &:focus {
-      background-color: $darkerThanDarkest;
-      border-color: $darkerThanDarkest;
-      color: #FFFFFF;
-   }
+  background-color: $dark;
+  &:hover, &:active, &:focus {
+    background-color: $darkerThanDarkest;
+    border-color: $darkerThanDarkest;
+    color: #FFFFFF;
+  }
 }

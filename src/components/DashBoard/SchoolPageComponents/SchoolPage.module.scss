@@ -167,7 +167,7 @@ $orangePressed: rgb(209, 94, 55);
   &:hover, &:active, &:focus {
     color: $dark;
     cursor: pointer;
- }
+  }
 }
 
 .descriptiveText {
@@ -193,11 +193,11 @@ $orangePressed: rgb(209, 94, 55);
   color: $white;
 
   border-color: $green;
-   background-color: $green;
-   &:hover, &:active, &:focus {
-      background-color: $greenPressed;
-      border-color: $greenPressed;
-   }
+  background-color: $green;
+  &:hover, &:active, &:focus {
+    background-color: $greenPressed;
+    border-color: $greenPressed;
+  }
 }
 
 
@@ -211,11 +211,11 @@ $orangePressed: rgb(209, 94, 55);
   margin: 15px;
 
   border-color: $orange;
-   background-color: $orange;
-   &:hover, &:active, &:focus {
-      background-color: $orangePressed;
-      border-color: $orangePressed;
-   }
+  background-color: $orange;
+  &:hover, &:active, &:focus {
+    background-color: $orangePressed;
+    border-color: $orangePressed;
+  }
 }
 
 .deleteButton {
@@ -226,9 +226,9 @@ $orangePressed: rgb(209, 94, 55);
   margin-left: 150px;
 
   border-color: $grey;
-   background-color: $grey;
-   &:hover, &:active, &:focus {
-      background-color: $black;
-      border-color: $black;
-   }
+  background-color: $grey;
+  &:hover, &:active, &:focus {
+    background-color: $black;
+    border-color: $black;
+  }
 }
