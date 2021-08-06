@@ -5,8 +5,8 @@ import Form from '../../../components/Form/Form';
 import Button from '../../../components/Button/Button';
 import classes from './NewClass.module.scss';
 
-//Divider is used only for a while, will make our own.
-//Ask Andreas about the list for selector
+// Divider is used only for a while, will make our own.
+// Ask Andreas about the list for selector
 
 const NewClass = () => {
   function onPanelChange(value, mode) {

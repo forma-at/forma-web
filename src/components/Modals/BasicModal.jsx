@@ -13,7 +13,7 @@ const BasicModal = ({ children, show, onClose, button, props }) => {
       <div className={classes.modal}>
         <div className={classes.modalContent}>
           <div className={classes.modalHeader} />
-          { children }
+          {children}
         </div>
       </div>
     );
@@ -30,7 +30,7 @@ const BasicModal = ({ children, show, onClose, button, props }) => {
             className={classes.closeButton}
           />
         </div>
-        { children }
+        {children}
       </div>
     </div>
   );

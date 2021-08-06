@@ -6,8 +6,8 @@ import styles from './SchoolPage.module.scss';
 const TeacherApproved = ({ name, email, props }) => {
   return (
     <div className={styles.teacherContainer}>
-      <div className={styles.primaryText}>{ name }</div>
-      <div className={styles.primaryText}>{ email }</div>
+      <div className={styles.primaryText}>{name}</div>
+      <div className={styles.primaryText}>{email}</div>
       <div className={styles.deleteButtonConatiner}>
         <Button className={styles.deleteButton} type="primary" shape="circle" size="large" icon={<CloseOutlined />} />
       </div>

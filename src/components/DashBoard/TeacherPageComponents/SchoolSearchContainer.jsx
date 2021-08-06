@@ -3,7 +3,7 @@ import { Input } from 'antd';
 import styles from './TeacherPage.module.scss';
 
 const TeacherContainer = ({ children }) => {
-  //const onSearch = (value) => console.log(value);
+  // const onSearch = (value) => console.log(value);
   return (
     <div className={styles.forApproveBlock}>
       <div className={styles.descriptiveTextContent}>
@@ -18,7 +18,7 @@ const TeacherContainer = ({ children }) => {
         size="large"
       />
       <div className={styles.scrollableList}>
-        { children }
+        {children}
       </div>
     </div>
   );

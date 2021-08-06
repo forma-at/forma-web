@@ -3,8 +3,8 @@ import { Input } from 'antd';
 import styles from './SchoolPage.module.scss';
 
 const TeacherContainer = ({ children, approved }) => {
-  //const onSearch = (value) => console.log(value);
-  //Ask Andras about logic for text div
+  // const onSearch = (value) => console.log(value);
+  // Ask Andras about logic for text div
   if (!approved) {
     return (
       <div className={styles.forApproveBlock}>
@@ -20,7 +20,7 @@ const TeacherContainer = ({ children, approved }) => {
           size="large"
         />
         <div className={styles.scrollableList}>
-          { children }
+          {children}
         </div>
       </div>
     );
@@ -42,7 +42,7 @@ const TeacherContainer = ({ children, approved }) => {
         size="large"
       />
       <div className={styles.scrollableList}>
-        { children }
+        {children}
       </div>
     </div>
   );
