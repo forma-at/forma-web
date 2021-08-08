@@ -1,13 +1,13 @@
-$white: #FFFFFF;
-$light: #55B79F;
-$darkest: #459B87;
-$dark: #49A38C;
-$highlight: #90F2E1;
-$darkerThanDarkest: #2D6A65;
-$grey:#8A8A8A;
+$white: #ffffff;
+$light: #55b79f;
+$darkest: #459b87;
+$dark: #49a38c;
+$highlight: #90f2e1;
+$darkerThanDarkest: #2d6a65;
+$grey: #8a8a8a;
 
 .Calendar {
-  font-family: Alata;
+  font-family: Alata, sans-serif;
   font-style: normal;
   font-weight: normal;
   color: $grey;
@@ -17,7 +17,7 @@ $grey:#8A8A8A;
 
 .DataBox {
   margin: 30px;
-  background-color:$white;
+  background-color: $white;
   border-radius: 30px;
 }
 
@@ -30,28 +30,30 @@ $grey:#8A8A8A;
 }
 
 .leftMenuTextPrime {
-  font-family: Lato;
+  font-family: Lato, sans-serif;
   font-style: normal;
   font-weight: normal;
   font-size: 25px;
   line-height: 130%;
+
   /* or 32px */
-  
+
   display: flex;
   align-items: center;
   text-align: center;
   text-indent: 1px;
-  color: $grey;  
+  color: $grey;
 }
 
 .newClassButton {
-  color: #FFFFFF;
+  color: #ffffff;
   font-family: Alata, serif;
   border-color: $dark;
-   background-color: $dark;
-   &:hover, &:active, &:focus {
-      background-color: $darkerThanDarkest;
-      border-color: $darkerThanDarkest;
-      color: #FFFFFF;
-   }
+  background-color: $dark;
+
+  &:hover, &:active, &:focus {
+    background-color: $darkerThanDarkest;
+    border-color: $darkerThanDarkest;
+    color: #ffffff;
+  }
 }

@@ -2,35 +2,36 @@
 
 $light: #49a38c;
 $dark: #2d6a65;
-$shadow: #0000003F;
-$white: #FFFFFF;
+$shadow: #0000003f;
+$white: #ffffff;
 
 .Button {
-   width: 335px;
-   height: 100px;
-   font-family: Alata, serif;
-   font-size: 25px;
-   text-align: center;
+  width: 335px;
+  height: 100px;
+  font-family: Alata, serif;
+  font-size: 25px;
+  text-align: center;
 }
 
-
 .ButtonPrimary {
-   border-color: $light;
-   background-color: $light;
-   box-shadow: 0 4px 4px $shadow;
-   &:hover, &:active {
-      background-color: $dark;
-      border-color: $dark;
-   }
+  border-color: $light;
+  background-color: $light;
+  box-shadow: 0 4px 4px $shadow;
+
+  &:hover, &:active {
+    background-color: $dark;
+    border-color: $dark;
+  }
 }
 
 .ButtonSecondary {
-   color: $shadow;
-   border-color: $shadow;
-   background-color: $white;
-   &:hover, &:active {
-      color: $dark;
-      background-color: $white;
-      border-color: $dark;
-   }
+  color: $shadow;
+  border-color: $shadow;
+  background-color: $white;
+
+  &:hover, &:active {
+    color: $dark;
+    background-color: $white;
+    border-color: $dark;
+  }
 }

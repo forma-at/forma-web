@@ -19,7 +19,7 @@ const TeacherContainer = ({ children, approved }) => {
           size="large"
         />
         <div className={styles.scrollableList}>
-          { children }
+          {children}
         </div>
       </div>
     );
@@ -41,7 +41,7 @@ const TeacherContainer = ({ children, approved }) => {
         size="large"
       />
       <div className={styles.scrollableList}>
-        { children }
+        {children}
       </div>
     </div>
   );

@@ -19,28 +19,28 @@ const Skills = ({ children }) => {
   const subjectsInitial = [];
   const [subjects, setSubjects] = useState(subjectsInitial);
 
-  //function for getting a color of a current chosen subject
+  // function for getting a color of a current chosen subject
   const getCurrentColor = (currentId) => {
     return subjectsFull.find(({ id }) => id === currentId).color;
   };
 
-  //listOfAllSubjects is a list for a selector on the line 52.
+  // listOfAllSubjects is a list for a selector on the line 52.
   const listOfAllSubjects = subjectsFull.map((subjectsList) => {
     return (
       <Option value={subjectsList.id}>{t(`subjects.${subjectsList.id}`)}</Option>
     );
   });
 
-  //pushes a value from Option list to an array of added Subjects
+  // pushes a value from Option list to an array of added Subjects
   function onChange(value) {
-    //Checking if the value alredy exists in the array of own subjects and then pushing it
+    // Checking if the value alredy exists in the array of own subjects and then pushing it
     if (subjects.find((doubled) => doubled === value) !== value) {
       setSubjects((prevState) => [...prevState, value]);
       subjects.push(value);
     }
   }
 
-  //returns a list off new Subjects
+  // returns a list off new Subjects
   const listOfNewSubjects = subjects.map((subject) => {
     return (
       <SubjectBlock

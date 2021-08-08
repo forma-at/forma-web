@@ -9,28 +9,28 @@ import NewClass from '../DashBoard/NewClass/NewClass';
 const getListData = (value) => {
   let listData;
   switch (value.date()) {
-  case 8:
-    listData = [
-      { type: 'warning', content: 'Matematiikka 6B' },
-      { type: 'success', content: 'Fysiikka 7A' },
-    ];
-    break;
-  case 10:
-    listData = [
-      { type: 'warning', content: 'Englanti 8A' },
-      { type: 'success', content: 'Historia 3 13' },
-      { type: 'error', content: 'Liikunta 9A' },
-    ];
-    break;
-  case 15:
-    listData = [
-      { type: 'warning', content: 'Suomi 7A' },
-      { type: 'success', content: 'Psykologia 3 11' },
-      { type: 'error', content: 'Filosofia 2 12' },
-      { type: 'error', content: 'Matematiikka 7 12' },
-    ];
-    break;
-  default:
+    case 8:
+      listData = [
+        { type: 'warning', content: 'Matematiikka 6B' },
+        { type: 'success', content: 'Fysiikka 7A' },
+      ];
+      break;
+    case 10:
+      listData = [
+        { type: 'warning', content: 'Englanti 8A' },
+        { type: 'success', content: 'Historia 3 13' },
+        { type: 'error', content: 'Liikunta 9A' },
+      ];
+      break;
+    case 15:
+      listData = [
+        { type: 'warning', content: 'Suomi 7A' },
+        { type: 'success', content: 'Psykologia 3 11' },
+        { type: 'error', content: 'Filosofia 2 12' },
+        { type: 'error', content: 'Matematiikka 7 12' },
+      ];
+      break;
+    default:
   }
   return listData || [];
 };
