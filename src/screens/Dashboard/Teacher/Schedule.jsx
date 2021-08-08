@@ -1,14 +1,15 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import classes from '../../../scss/Teacher.module.scss';
+import ScheduleData from '../../../components/DashBoard/ScheduleData';
 
 const Schedule = () => {
   const { t } = useTranslation();
 
   return (
-    <div className={classes.schedule}>
-      <h1>{t('dashboard.pages.schedule')}</h1>
+    <div>
+      <ScheduleData />
     </div>
+
   );
 };
 

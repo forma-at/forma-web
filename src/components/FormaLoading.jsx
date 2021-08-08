@@ -3,7 +3,7 @@ import { Spin } from 'antd';
 import { LoadingOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import flogo from '../assets/images/logomini.png';
-import classes from './AuthBlock.module.scss';
+import classes from '../scss/AuthBlock.module.scss';
 
 const FormaLoading = () => {
   const { t } = useTranslation();

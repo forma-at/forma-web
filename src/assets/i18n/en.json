@@ -7,25 +7,33 @@
     "en": "English",
     "greetings": "Welcome to Forma website",
     "back": "Go back",
-    "error.unexpected": "An unexpected error has occured."
+    "error.unexpected": "An unexpected error has occured.",
+    "phonenumber": "Phone Number",
+    "cancel": "Cancel"
   },
   "auth": {
-    "signin": "Sign in",
-    "signup": "Sign up",
+    "signin": "Sign In",
+    "signup": "Sign Up",
     "forgotPassword": "Forgot password",
     "resetPassword": "Reset password",
     "createAccount": "Create a new account",
     "forgotPasswordInfo": "We will send you an email with the link to create your new password.",
     "resetPasswordInfo": "Great! Now you can create your new password.",
+    "teachersignup": "Fill required details for Teacher",
+    "schoolsignup": "Fill required details for School",
     "field.email": "Email",
     "field.firstName": "First name",
+    "field.description": "The description of the school, such as the substitution policy",
     "field.lastName": "Last name",
     "field.password": "Password",
+    "field.currPassword": "Current Password",
     "field.newPassword": "New password",
     "field.confirmPassword": "Confirm password",
     "field.rememberMe": "Remember me",
     "field.teacher": "Teacher",
     "field.school": "School",
+    "field.subjects": "Choose your subjects",
+    "field.langs": "Choose your languages",
     "required.email": "The email is required.",
     "required.firstName": "The first name is required.",
     "required.lastName": "The last name is required.",
@@ -38,12 +46,12 @@
     "error.passwordWeak": "The password is too weak.",
     "error.signupFailed": "Failed to create your account.",
     "error.resetCodeInvalid": "The reset code is invalid or expired.",
+    "error.name": "Name can include letters and (. - ') ",
     "success.resetLinkSent": "We have sent you an email with the reset link!",
     "success.resetPassword": "We have reset your password!"
   },
   "dashboard": {
     "welcome": "Welcome back!",
-    "logout": "Log out",
     "account.school": "School account",
     "account.teacher": "Teacher account",
     "pages.schedule": "Schedules",
@@ -51,6 +59,30 @@
     "pages.teachers": "Teachers",
     "pages.skills": "Skills",
     "pages.settings": "Settings",
-    "pages.setup": "Setup"
+    "pages.setup": "Setup",
+    "logout": "Log Out",
+    "settings": "Settings",
+    "school.schedule": "Schedule",
+    "school.teachers": "Teachers",
+    "teacher.schedule": "Schedule",
+    "teacher.classes": "My Classes",
+    "teacher.skills": "My Skills",
+    "teacher.schools": "My Schools"
+  },
+  "subjects": {
+    "math": "Mathematics",
+    "physics": "Physics",
+    "pe": "PE",
+    "health": "Health",
+    "chem": "Chemistry",
+    "religion": "Religion",
+    "history": "History"
+  },
+  "langs": {
+    "finnish": "Finnish",
+    "english": "English",
+    "swedish": "Swedish",
+    "french": "French",
+    "spanish": "Spanish"
   }
 }

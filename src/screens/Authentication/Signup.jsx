@@ -7,7 +7,7 @@ import api from '../../api';
 import { useDispatch, userActions } from '../../store';
 import { Form, Input, Button, Radio, Alert } from '../../components';
 import AuthBlock from '../../components/AuthBlock';
-import classes from '../../components/AuthBlock.module.scss';
+import classes from '../../scss/AuthBlock.module.scss';
 
 const Signup = () => {
   const { t, i18n } = useTranslation();
@@ -25,8 +25,8 @@ const Signup = () => {
 
   const validationSchema = yup.object({
     email: yup.string().email(t('auth.error.invalidEmail')).required(t('auth.required.email')),
-    firstName: yup.string().required(t('auth.required.firstName')),
-    lastName: yup.string().required(t('auth.required.lastName')),
+    firstName: yup.string().matches(/^[a-zA-Z\.\-']+$/gi, t('auth.error.name')).required(t('auth.required.firstName')),
+    lastName: yup.string().matches(/^[a-zA-Z\.\-']+$/gi, t('auth.error.name')).required(t('auth.required.lastName')),
     password: yup.string().required(t('auth.required.password')),
     confirm: yup.string().test('passwords-match', t('auth.error.passwordMismatch'), (value, context) => (
       value === context.parent.password
@@ -96,7 +96,7 @@ const Signup = () => {
               { label: t('auth.field.school'), value: 'school' },
             ]}
           />
-          <Button title={t('auth.signup')} />
+          <Button type="primary" title={t('auth.signup')} />
         </Form>
       </div>
       <Link to="/signin" className={classes.secondaryTextAuthButton}>{t('general.back')}</Link>

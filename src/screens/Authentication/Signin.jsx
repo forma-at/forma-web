@@ -7,7 +7,7 @@ import api from '../../api';
 import { useDispatch, userActions } from '../../store';
 import { Form, Input, Checkbox, Button, Alert } from '../../components';
 import AuthBlock from '../../components/AuthBlock';
-import classes from '../../components/AuthBlock.module.scss';
+import classes from '../../scss/AuthBlock.module.scss';
 
 const Signin = () => {
   const { t } = useTranslation();
@@ -60,7 +60,7 @@ const Signin = () => {
             title={t('auth.field.rememberMe')}
             className={classes.secondaryTextAuth}
           />
-          <Button title={t('auth.signin')} />
+          <Button type="primary" title={t('auth.signin')} />
           <Link to="/password/forgot" className={classes.secondaryTextAuthButton}>
             {t('auth.forgotPassword')}
           </Link>

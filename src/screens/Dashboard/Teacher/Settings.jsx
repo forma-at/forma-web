@@ -1,13 +1,15 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import classes from '../../../scss/Teacher.module.scss';
+import TeacherSettings from '../../../components/DashBoard/TeacherPageComponents/TeacherSettings';
+import { useSelector } from '../../../store';
 
 const Settings = () => {
   const { t } = useTranslation();
+  const { user } = useSelector((state) => state.user);
 
   return (
-    <div className={classes.settings}>
-      <h1>{t('dashboard.pages.settings')}</h1>
+    <div>
+      <TeacherSettings firstName={user.firstName} lastName={user.lastName} currentEmail={user.email} />
     </div>
   );
 };

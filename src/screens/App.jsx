@@ -2,12 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { useSelector, useDispatch, userActions, schoolActions, teacherActions } from '../store';
 import { UserType } from '../types/User';
 import api from '../api';
+import FormaLoading from '../components/FormaLoading';
 import DetectLanguage from '../components/DetectLanguage';
 import Authentication from './Authentication';
 import School from './Dashboard/School';
 import Teacher from './Dashboard/Teacher';
 import styles from '../scss/App.module.scss';
-import FormaLoading from '../components/FormaLoading';
 
 const App = () => {
   const dispatch = useDispatch();

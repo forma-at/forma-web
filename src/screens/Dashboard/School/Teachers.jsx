@@ -1,13 +1,22 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import classes from '../../../scss/School.module.scss';
+import TeacherApproved from '../../../components/DashBoard/SchoolPageComponents/TeacherApproved';
+import TeacherContainer from '../../../components/DashBoard/SchoolPageComponents/TeacherContainer';
+import TeacherForApprove from '../../../components/DashBoard/SchoolPageComponents/TeacherForApprove';
 
 const Teachers = () => {
   const { t } = useTranslation();
 
   return (
-    <div className={classes.teachers}>
-      <h1>{t('dashboard.pages.teachers')}</h1>
+    <div>
+      <TeacherContainer approved="true">
+        <TeacherApproved name="Vasily Davydov" email="vasilyd@forma.fi" />
+        <TeacherApproved name="Andras Adam" email="andrasa@forma.fi" />
+      </TeacherContainer>
+      <TeacherContainer>
+        <TeacherForApprove name="Joona Jalonen" email="joonaj@forma.fi" />
+        <TeacherForApprove name="Kimi Raikkonen" email="kimir@forma.fi" />
+      </TeacherContainer>
     </div>
   );
 };

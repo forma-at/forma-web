@@ -7,7 +7,7 @@ import queryString from 'query-string';
 import api from '../../api';
 import { Form, Input, Button, Alert } from '../../components';
 import AuthBlock from '../../components/AuthBlock';
-import classes from '../../components/AuthBlock.module.scss';
+import classes from '../../scss/AuthBlock.module.scss';
 
 const PasswordReset = () => {
   const { t } = useTranslation();
@@ -65,7 +65,7 @@ const PasswordReset = () => {
             autoComplete="new-password"
             prefix={<LockOutlined className="site-form-item-icon" />}
           />
-          <Button title={t('auth.resetPassword')} />
+          <Button type="primary" title={t('auth.resetPassword')} />
         </Form>
       </div>
       <Link to="/signin" className={classes.secondaryTextAuthButton}>{t('general.back')}</Link>

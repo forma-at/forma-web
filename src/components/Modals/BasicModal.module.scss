@@ -1,0 +1,47 @@
+$white: #ffffff;
+$light: #55b79f;
+$darkest: #459b87;
+$dark: #49a38c;
+$highlight: #90f2e1;
+$darkerThanDarkest: #2d6a65;
+$grey: #8a8a8a;
+
+.modal {
+  background-color: rgba(45, 106, 101, 0.47);
+  backdrop-filter: blur(10px);
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modalContent {
+  background-color: $white;
+  position: absolute;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.modalHeader {
+  display: flex;
+  align-self: start;
+}
+
+.closeButton {
+  margin: 10px;
+  border-color: $dark;
+  background-color: $dark;
+
+  &:hover, &:active {
+    background-color: $darkerThanDarkest;
+    border-color: $darkerThanDarkest;
+  }
+}
