@@ -67,6 +67,7 @@
     "teacher.schedule": "Lukujärjestys",
     "teacher.classes": "Minun Tunnit",
     "teacher.skills": "Minun Taidot",
+    "teacher.langs": "Minun Kielet",
     "teacher.schools": "Koulut"
   },
   "subjects": {
