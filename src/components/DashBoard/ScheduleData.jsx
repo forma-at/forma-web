@@ -6,7 +6,7 @@ import classes from '../../scss/ScheduleData.module.scss';
 import BasicModal from '../Modals/BasicModal';
 import NewClass from '../DashBoard/NewClass/NewClass';
 
-function getListData(value) {
+const getListData = (value) => {
   let listData;
   switch (value.date()) {
   case 8:
@@ -33,9 +33,9 @@ function getListData(value) {
   default:
   }
   return listData || [];
-}
+};
 
-function dateCellRender(value) {
+const dateCellRender = (value) => {
   const listData = getListData(value);
   return (
     <ul className="events">
@@ -46,15 +46,15 @@ function dateCellRender(value) {
       ))}
     </ul>
   );
-}
+};
 
-function getMonthData(value) {
+const getMonthData = (value) => {
   if (value.month() === 8) {
     return 1394;
   }
-}
+};
 
-function monthCellRender(value) {
+const monthCellRender = (value) => {
   const num = getMonthData(value);
   return num ? (
     <div className="notes-month">
@@ -62,7 +62,7 @@ function monthCellRender(value) {
       <span>Backlog number</span>
     </div>
   ) : null;
-}
+};
 
 const ScheduleData = () => {
   const [show, setShow] = useState(false);

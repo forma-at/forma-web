@@ -2,6 +2,8 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Select, Input } from 'antd';
 import classes from '../../../scss/AuthBlock.module.scss';
+import mainScreenClasses from '../../../scss/MainScreen.module.scss';
+import flogo from '../../../assets/images/logomini.png';
 import { Button, Form } from '../../../components';
 import { useDispatch, schoolActions, userActions } from '../../../store';
 
@@ -21,7 +23,8 @@ const Setup = () => {
       <div className={classes.mainblockWhite}>
         <div className={classes.authElementsBlock}>
           <div>
-            <p className={classes.primaryText}>{t('auth.field.school')} {t('auth.signup')} </p>{' '}
+            <img className={mainScreenClasses.f_mini_logo} src={flogo} alt="Forma Logo" />
+            <p className={classes.primaryText}>{t('auth.field.school')}</p>{' '}
           </div>
           <div>
             <Form>

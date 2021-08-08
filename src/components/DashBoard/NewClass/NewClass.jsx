@@ -5,12 +5,10 @@ import Form from '../../../components/Form/Form';
 import Button from '../../../components/Button/Button';
 import classes from './NewClass.module.scss';
 
-//Divider is used only for a while, will make our own.
-//Ask Andreas about the list for selector
-
 const NewClass = () => {
-  function onPanelChange(value, mode) {
-  }
+  //This will be used later
+  const onPanelChange = (value, mode) => {
+  };
   const { t } = useTranslation();
   const { TextArea } = Input;
   const { Option } = Select;

@@ -3,7 +3,7 @@ import { Button } from 'antd';
 import { CloseOutlined } from '@ant-design/icons';
 import classes from './BasicModal.module.scss';
 
-const BasicModal = ({ children, show, onClose, button, props }) => {
+const BasicModal = ({ children, show, onClose, button }) => {
   if (!show) {
     return null;
   }

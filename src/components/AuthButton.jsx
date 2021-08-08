@@ -1,4 +1,3 @@
-/* eslint-disable react/react-in-jsx-scope */
 import { Button } from 'antd';
 import mainScreenClasses from '../scss/AuthBlock.module.scss';
 

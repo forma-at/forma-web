@@ -74,6 +74,7 @@ $orangePressed: rgb(209, 94, 55);
   max-height: 700px;
   min-height: 150px;
   overflow-y: scroll;
+  width: 100%;
   
 
 }
@@ -89,13 +90,12 @@ $orangePressed: rgb(209, 94, 55);
 }
 
 .teacherContainer {
-  width: 120vh;
+  width: 100%;
   background-color: $white;
   display: grid;
   grid-template-columns: auto auto auto auto;
   grid-gap: auto 120px;
-  margin: 3px;
-  margin-left: 15px;
+  margin-bottom: 3px;
   
 }
 
@@ -283,7 +283,7 @@ $orangePressed: rgb(209, 94, 55);
 }
 
 .SubjectBlock {
-  width: 178px;
+  width: 150px;
   height: 39px;
   font-family: Alata;
   font-style: normal;

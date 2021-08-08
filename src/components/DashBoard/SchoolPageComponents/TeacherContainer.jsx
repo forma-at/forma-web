@@ -4,7 +4,6 @@ import styles from './SchoolPage.module.scss';
 
 const TeacherContainer = ({ children, approved }) => {
   //const onSearch = (value) => console.log(value);
-  //Ask Andras about logic for text div
   if (!approved) {
     return (
       <div className={styles.forApproveBlock}>

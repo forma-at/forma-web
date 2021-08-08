@@ -30,6 +30,8 @@
     "field.rememberMe": "Muista minut",
     "field.teacher": "Opettaja",
     "field.school": "Koulu",
+    "field.subjects": "Valitse omat aineet",
+    "field.langs": "Valitse omat kielet",
     "required.email": "Sähköposti vaaditaan",
     "required.firstName": "Etunimi vaaditaan",
     "required.lastName": "Sukunimi Vaaditaan",
@@ -42,6 +44,7 @@
     "error.passwordWeak": "Heikko Salasana",
     "error.signupFailed": "Tilisi luominen epäonnistui.",
     "error.resetCodeInvalid": "Palautuskoodi on virheellinen tai vanhentunut.",
+    "error.name": "Nimessä voi käyttää kirjamia ja (. - ') ",
     "success.resetLinkSent": "Olemme lähettäneet sinulle sähköpostin sisältävän palautuslinkin!",
     "success.resetPassword": "Olemme vaihtaneet salasanasi!"
   },
@@ -72,5 +75,12 @@
     "chem": "Kemia",
     "religion": "Uskonto",
     "history": "Historia"
+  },
+  "langs": {
+    "finnish": "Suomi",
+    "english": "Englanti",
+    "swedish": "Ruotsi",
+    "french": "Ranska",
+    "spanish": "Espanja"
   }
 }

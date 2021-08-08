@@ -2,14 +2,11 @@ import { Button } from 'antd';
 import { CloseOutlined } from '@ant-design/icons';
 import styles from './TeacherPage.module.scss';
 
-const SubjectBlock = (props) => {
-  const name = props.title;
-  const color = props.blockColor;
-  const { onDelete } = props;
+const SubjectBlock = ({ title, blockColor, onDelete }) => {
 
   return (
-    <div className={styles.SubjectBlock} style={{ backgroundColor: color }}>
-      {name}
+    <div className={styles.SubjectBlock} style={{ backgroundColor: blockColor }}>
+      {title}
       <Button
         className={styles.deleteButton}
         type="primary"

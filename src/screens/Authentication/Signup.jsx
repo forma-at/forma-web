@@ -25,8 +25,8 @@ const Signup = () => {
 
   const validationSchema = yup.object({
     email: yup.string().email(t('auth.error.invalidEmail')).required(t('auth.required.email')),
-    firstName: yup.string().required(t('auth.required.firstName')),
-    lastName: yup.string().required(t('auth.required.lastName')),
+    firstName: yup.string().matches(/^[a-zA-Z\.\-']+$/gi, t('auth.error.name')).required(t('auth.required.firstName')),
+    lastName: yup.string().matches(/^[a-zA-Z\.\-']+$/gi, t('auth.error.name')).required(t('auth.required.lastName')),
     password: yup.string().required(t('auth.required.password')),
     confirm: yup.string().test('passwords-match', t('auth.error.passwordMismatch'), (value, context) => (
       value === context.parent.password
