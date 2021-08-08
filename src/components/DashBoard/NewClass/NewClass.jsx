@@ -6,7 +6,6 @@ import Button from '../../../components/Button/Button';
 import classes from './NewClass.module.scss';
 
 const NewClass = () => {
-  //This will be used later
   const onPanelChange = (value, mode) => {
   };
   const { t } = useTranslation();

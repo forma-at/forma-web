@@ -24,7 +24,7 @@ const Setup = () => {
         <div className={classes.authElementsBlock}>
           <div>
             <img className={mainScreenClasses.f_mini_logo} src={flogo} alt="Forma Logo" />
-            <p className={classes.primaryText}>{t('auth.field.school')}</p>{' '}
+            <p className={classes.primaryText}>{t('auth.schoolsignup')}</p>{' '}
           </div>
           <div>
             <Form>

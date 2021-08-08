@@ -19,6 +19,8 @@
     "createAccount": "Luo Uusi Tili",
     "forgotPasswordInfo": "Lähetämme sinulle linkin sähköpostitse. Napsauttamalla linkkiä voit luoda uuden salasanan.",
     "resetPasswordInfo": "Hienoa! Nyt voit luoda uuden salasanasi!",
+    "teachersignup": "Täytä opettajan tarvittavat tiedot",
+    "schoolsignup": "Täytä koulun tarvittavat tiedot",
     "field.email": "Sähköposti",
     "field.firstName": "Etunimi",
     "field.description": "Koulun kuvaus, kuten korvauskäytäntö",

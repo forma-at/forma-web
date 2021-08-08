@@ -19,6 +19,8 @@
     "createAccount": "Create a new account",
     "forgotPasswordInfo": "We will send you an email with the link to create your new password.",
     "resetPasswordInfo": "Great! Now you can create your new password.",
+    "teachersignup": "Fill required details for Teacher",
+    "schoolsignup": "Fill required details for School",
     "field.email": "Email",
     "field.firstName": "First name",
     "field.description": "The description of the school, such as the substitution policy",

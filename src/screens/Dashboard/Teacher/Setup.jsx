@@ -34,7 +34,7 @@ const Setup = () => {
   const [subjects, setSubjects] = useState(subjectsInitial);
   const [langs, setLangs] = useState(langsInitial);
 
-  //FUNCTIONS FOR SUBJECTS
+  //  FUNCTIONS FOR SUBJECTS
   const getCurrentColorS = (currentId) => {
     return subjectsFull.find(({ id }) => id === currentId).color;
   };
@@ -62,7 +62,7 @@ const Setup = () => {
     );
   });
 
-  //FUNCTIONS FOR LANGUAGES
+  //  FUNCTIONS FOR LANGUAGES
   const getCurrentColorL = (currentId) => {
     return langsFull.find(({ id }) => id === currentId).color;
   };
@@ -90,7 +90,7 @@ const Setup = () => {
     );
   });
 
-  //OTHER FUNCTIONS
+  //  OTHER FUNCTIONS
   const logout = () => {
     dispatch(userActions.reset());
     dispatch(schoolActions.reset());
@@ -102,7 +102,7 @@ const Setup = () => {
         <div className={classes.authElementsBlock}>
           <div>
             <img className={mainScreenClasses.f_mini_logo} src={flogo} alt="Forma Logo" />
-            <p className={classes.primaryText}>{t('auth.field.teacher')} </p>{' '}
+            <p className={classes.primaryText}>{t('auth.teachersignup')} </p>{' '}
           </div>
           <Form>
             <Select
