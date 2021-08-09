@@ -100,24 +100,25 @@ const Skills = ({ children }) => {
         <div className={styles.grid}>
           {listOfNewSubjects}
         </div>
-      </div>
-      <div className={styles.skillsBlock}>
-        <div className={styles.pageTitle}>{t('dashboard.teacher.langs')}</div>
-        <Select
-          showSearch
-          style={{ width: 200, margin: 25 }}
-          placeholder={t('auth.field.langs')}
-          optionFilterProp="children"
-          onChange={onChangeLangs}
-          filterOption={(input, option) => option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0}
-        >
-          {listOfAllLangs}
-        </Select>
-        <div className={styles.grid}>
-          {listOfNewLangs}
+        <div className={styles.skillsBlock}>
+          <div className={styles.pageTitle}>{t('dashboard.teacher.langs')}</div>
+          <Select
+            showSearch
+            style={{ width: 200, margin: 25 }}
+            placeholder={t('auth.field.langs')}
+            optionFilterProp="children"
+            onChange={onChangeLangs}
+            filterOption={(input, option) => option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0}
+          >
+            {listOfAllLangs}
+          </Select>
+          <div className={styles.grid}>
+            {listOfNewLangs}
+          </div>
         </div>
       </div>
     </div>
+
   );
 };
 
