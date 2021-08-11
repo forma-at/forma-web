@@ -52,8 +52,6 @@
   },
   "dashboard": {
     "welcome": "Tervetuloa takaisin!",
-    "account.school": "Koulun Käyttäjä",
-    "account.teacher": "Opettajan Käyttäjä",
     "pages.schedule": "Lukujärjestys",
     "pages.schools": "Koulut",
     "pages.teachers": "Opettajat",
@@ -70,13 +68,21 @@
     "buttonEmail": "Päivitä sähköpostisi",
     "buttonPassword": "Päivitä salasanasi",
     "buttonDelete": "Poista käyttäjä",
-    "account": "Käyttäjä",
+    "schoolSearch": "Löydä koulusi ja liity",
     "school.schedule": "Lukujärjestys",
     "school.teachers": "Opettajat",
     "teacher.schedule": "Lukujärjestys",
     "teacher.classes": "Minun Tunnit",
     "teacher.skills": "Minun Taidot",
-    "teacher.schools": "Koulut"
+    "teacher.schools": "Koulut",
+    "account.school": "Koulun Käyttäjä",
+    "account.teacher": "Opettajan Käyttäjä",
+    "newClass.title": "Luo uusi luokka",
+    "newClass.subject": "Aine",
+    "newClass.class": "Luokka",
+    "newClass.date": "Päivämäärä",
+    "newClass.time": "Aika",
+    "newClass.description": "Lisää opettajan ohjeet"
   },
   "subjects": {
     "math": "Matematiika",

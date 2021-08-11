@@ -52,8 +52,6 @@
   },
   "dashboard": {
     "welcome": "Welcome back!",
-    "account.school": "School account",
-    "account.teacher": "Teacher account",
     "pages.schedule": "Schedules",
     "pages.schools": "Schools",
     "pages.teachers": "Teachers",
@@ -70,13 +68,21 @@
     "buttonEmail": "Update Email",
     "buttonPassword": "Update Password",
     "buttonDelete": "Delete Account",
-    "account": "Account",
+    "schoolSearch": "Search schools to join",
     "school.schedule": "Schedule",
     "school.teachers": "Teachers",
     "teacher.schedule": "Schedule",
     "teacher.classes": "My Classes",
     "teacher.skills": "My Skills",
-    "teacher.schools": "My Schools"
+    "teacher.schools": "My Schools",
+    "account.school": "School account",
+    "account.teacher": "Teacher account",
+    "newClass.title": "Create a new class",
+    "newClass.subject": "Subject",
+    "newClass.class": "Class",
+    "newClass.date": "Date",
+    "newClass.time": "Time",
+    "newClass.description": "Add Class Description"
   },
   "subjects": {
     "math": "Mathematics",

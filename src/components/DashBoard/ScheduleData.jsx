@@ -79,7 +79,7 @@ const ScheduleData = () => {
             onClick={() => setShow(true)}
             icon={<PlusOutlined />}
             className={classes.newClassButton}
-          >Create a new Class
+          >{t('dashboard.newClass.title')}
           </Button>
         </div>
         <Calendar dateCellRender={dateCellRender} monthCellRender={monthCellRender} className={classes.Calendar} />

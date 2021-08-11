@@ -13,12 +13,12 @@ const NewClass = () => {
   const { Option } = Select;
   return (
     <div className={classes.mainBlock}>
-      <div className={classes.textPrimary}>Create a new class</div>
+      <div className={classes.textPrimary}>{t('dashboard.newClass.title')}</div>
       <Divider className={classes.Divider} />
       <div className={classes.rowElement}>
         <div className={classes.columnElement}>
           <div className={classes.textSecondary}>
-            Subject
+            {t('dashboard.newClass.subject')}
           </div>
           <Select defaultValue="Choose Subject" className={classes.Select}>
             <Option value="jack">Jack</Option>
@@ -31,7 +31,7 @@ const NewClass = () => {
         </div>
         <div className={classes.columnElement}>
           <div className={classes.textSecondary}>
-            Class
+            {t('dashboard.newClass.class')}
           </div>
           <Select defaultValue="Choose class" className={classes.Select}>
             <Option value="jack">Jack</Option>
@@ -47,7 +47,7 @@ const NewClass = () => {
       <div className={classes.rowElement}>
         <div className={classes.columnElement}>
           <div className={classes.textSecondary}>
-            Date
+            {t('dashboard.newClass.date')}
           </div>
           <div className={classes.calendarSmall}>
             <Calendar fullscreen={false} onPanelChange={onPanelChange} />
@@ -55,11 +55,11 @@ const NewClass = () => {
         </div>
         <div className={classes.columnElement}>
           <div className={classes.textSecondary}>
-            Time
+            {t('dashboard.newClass.time')}
           </div>
           <TimePicker.RangePicker className={classes.SelectTime} />
           <div className={classes.textSecondary}>
-            Add Class Description
+            {t('dashboard.newClass.description')}
           </div>
           <TextArea className={classes.textField} placeholder={t('auth.field.description')} />
           <Form><Button type="primary" title="Create a New Class" /></Form>
