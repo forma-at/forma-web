@@ -86,7 +86,7 @@ const TeacherSettings = ({ firstName, lastName, currentEmail, props }) => {
         </div>
       </BasicModal>
       <BasicModal onClose={() => setShowAccount(false)} show={showDeleteAccount}>
-        <div>{t('dashboard.account')}</div>
+        <div>I don't know what goes here</div>
       </BasicModal>
       <div className={styles.settingsContainer}>
         <div className={styles.pageTitle}>{t('dashboard.settings')}</div>
