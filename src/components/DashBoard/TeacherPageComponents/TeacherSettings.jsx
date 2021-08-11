@@ -17,7 +17,7 @@ const TeacherSettings = ({ firstName, lastName, currentEmail, props }) => {
       <BasicModal onClose={() => setShowName(false)} show={showUpdateName}>
         <div className={styles.modalBlock}>
           <div className={styles.pageTitle}>
-            {t('dashboard.settings.updateName')} {t('dashboard.settings.updateLastname')}
+            {t('dashboard.updateName')} {t('dashboard.updateLastname')}
           </div>
           <Form>
             <div className={styles.marginedElement}>
@@ -34,7 +34,7 @@ const TeacherSettings = ({ firstName, lastName, currentEmail, props }) => {
       </BasicModal>
       <BasicModal onClose={() => setShowProfile(false)} show={showUpdateProfile}>
         <div className={styles.modalBlock}>
-          <div className={styles.pageTitle}>{t('dashboard.settings.updateEmail')}</div>
+          <div className={styles.pageTitle}>{t('dashboard.updateEmail')}</div>
           <Form>
             <div className={styles.marginedElement}>
               <Input style={{ width: '80%' }} placeholder="Enter New Email" />
@@ -50,7 +50,7 @@ const TeacherSettings = ({ firstName, lastName, currentEmail, props }) => {
       </BasicModal>
       <BasicModal onClose={() => setShowPassword(false)} show={showUpdatePassword}>
         <div className={styles.modalBlock}>
-          <div className={styles.pageTitle}>{t('dashboard.settings.updatePassword')}</div>
+          <div className={styles.pageTitle}>{t('dashboard.updatePassword')}</div>
           <Form>
             <div className={styles.marginedElement}>
               <Input
@@ -86,7 +86,7 @@ const TeacherSettings = ({ firstName, lastName, currentEmail, props }) => {
         </div>
       </BasicModal>
       <BasicModal onClose={() => setShowAccount(false)} show={showDeleteAccount}>
-        <div>{t('dashboard.settings.account')}</div>
+        <div>{t('dashboard.account')}</div>
       </BasicModal>
       <div className={styles.settingsContainer}>
         <div className={styles.pageTitle}>{t('dashboard.settings')}</div>
@@ -95,12 +95,12 @@ const TeacherSettings = ({ firstName, lastName, currentEmail, props }) => {
           <div className={styles.blockColumn}>
             <div className={styles.inputForm}>
               <Form>
-                <div className={styles.fieldText}>{t('dashboard.settings.updateName')}</div>
+                <div className={styles.fieldText}>{t('dashboard.updateName')}</div>
                 <Input className={styles.infoText} placeholder={firstName} style={{ width: '60%' }} disabled />
-                <div className={styles.fieldText}>{t('dashboard.settings.updateLastname')}</div>
+                <div className={styles.fieldText}>{t('dashboard.updateLastname')}</div>
                 <Input className={styles.infoText} placeholder={lastName} style={{ width: '60%' }} disabled />
                 <div className={styles.clickText} onClick={() => setShowName(true)}>
-                  {t('dashboard.settings.buttonDetails')}
+                  {t('dashboard.buttonDetails')}
                 </div>
               </Form>
             </div>
@@ -110,10 +110,10 @@ const TeacherSettings = ({ firstName, lastName, currentEmail, props }) => {
         <div className={styles.blockColumn}>
           <div className={styles.inputForm}>
             <Form>
-              <div className={styles.fieldText}>{t('dashboard.settings.updateEmail')}</div>
+              <div className={styles.fieldText}>{t('dashboard.updateEmail')}</div>
               <Input className={styles.infoText} placeholder={currentEmail} style={{ width: '80%' }} disabled />
               <div className={styles.clickText} onClick={() => setShowProfile(true)}>
-                {t('dashboard.settings.buttonEmail')}
+                {t('dashboard.buttonEmail')}
               </div>
             </Form>
           </div>
@@ -122,10 +122,10 @@ const TeacherSettings = ({ firstName, lastName, currentEmail, props }) => {
         <div className={styles.blockColumn}>
           <div className={styles.inputForm}>
             <Form>
-              <div className={styles.fieldText}>{t('dashboard.settings.updatePassword')}</div>
+              <div className={styles.fieldText}>{t('dashboard.updatePassword')}</div>
               <Input className={styles.infoText} placeholder="***********" style={{ width: '45%' }} disabled />
               <div className={styles.clickText} onClick={() => setShowPassword(true)}>
-                {t('dashboard.settings.buttonPassword')}
+                {t('dashboard.buttonPassword')}
               </div>
             </Form>
           </div>
@@ -133,9 +133,9 @@ const TeacherSettings = ({ firstName, lastName, currentEmail, props }) => {
         <Divider className={styles.Divider} />
         <div className={styles.blockColumn}>
           <div className={styles.inputForm}>
-            <div className={styles.fieldText}>{t('dashboard.settings.buttonDelete')}</div>
+            <div className={styles.fieldText}>{t('dashboard.buttonDelete')}</div>
             <div className={styles.clickText} onClick={() => setShowAccount(true)}>
-              {t('dashboard.settings.buttonDelete')}
+              {t('dashboard.buttonDelete')}
             </div>
           </div>
         </div>
