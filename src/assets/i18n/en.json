@@ -78,6 +78,8 @@
     "teacher.schedule": "Schedule",
     "teacher.classes": "My Classes",
     "teacher.skills": "My Skills",
+    "teacher.langs": "My Languages",
+    "teacher.schools": "My Schools"
     "teacher.schools": "My Schools",
     "account.school": "School account",
     "account.teacher": "Teacher account",
@@ -96,6 +98,7 @@
     "teachers.current": "Currently working teachers",
     "teachers.pending": "Pending requests",
     "teachers.remove": "Remove"
+
   },
   "subjects": {
     "math": "Mathematics",

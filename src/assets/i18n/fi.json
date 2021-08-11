@@ -78,6 +78,8 @@
     "teacher.schedule": "Lukujärjestys",
     "teacher.classes": "Minun Tunnit",
     "teacher.skills": "Minun Taidot",
+    "teacher.langs": "Minun Kielet",
+    "teacher.schools": "Koulut"
     "teacher.schools": "Koulut",
     "account.school": "Koulun Käyttäjä",
     "account.teacher": "Opettajan Käyttäjä",
