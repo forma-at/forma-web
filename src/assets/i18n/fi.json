@@ -82,7 +82,11 @@
     "newClass.class": "Luokka",
     "newClass.date": "Päivämäärä",
     "newClass.time": "Aika",
-    "newClass.description": "Lisää opettajan ohjeet"
+    "newClass.description": "Lisätiedot",
+    "newClass.chooseSubject": "Valitse aine",
+    "newClass.chooseClass": "Valitse luokka",
+    "newClass.timeStart": "Aloitusaika",
+    "newClass.timeEnd": "Lopetusaika"
   },
   "subjects": {
     "math": "Matematiika",

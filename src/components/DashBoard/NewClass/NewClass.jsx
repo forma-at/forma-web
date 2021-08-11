@@ -20,7 +20,7 @@ const NewClass = () => {
           <div className={classes.textSecondary}>
             {t('dashboard.newClass.subject')}
           </div>
-          <Select defaultValue="Choose Subject" className={classes.Select}>
+          <Select defaultValue={t('dashboard.newClass.chooseSubject')} className={classes.Select}>
             <Option value="jack">Jack</Option>
             <Option value="lucy">Lucy</Option>
             <Option value="disabled" disabled>
@@ -33,7 +33,7 @@ const NewClass = () => {
           <div className={classes.textSecondary}>
             {t('dashboard.newClass.class')}
           </div>
-          <Select defaultValue="Choose class" className={classes.Select}>
+          <Select defaultValue={t('dashboard.newClass.chooseClass')} className={classes.Select}>
             <Option value="jack">Jack</Option>
             <Option value="lucy">Lucy</Option>
             <Option value="disabled" disabled>

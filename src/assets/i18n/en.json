@@ -82,7 +82,11 @@
     "newClass.class": "Class",
     "newClass.date": "Date",
     "newClass.time": "Time",
-    "newClass.description": "Add Class Description"
+    "newClass.description": "Add Class Description",
+    "newClass.chooseSubject": "Choose Subject",
+    "newClass.chooseClass": "Choose Class",
+    "newClass.timeStart": "Start Time",
+    "newClass.timeEnd": "End Time"
   },
   "subjects": {
     "math": "Mathematics",
