@@ -28,7 +28,7 @@ const SchoolSettings = ({ firstName, lastName, currentEmail, schoolName, schoolA
               <Input style={{ width: '80%' }} placeholder={lastName} />
             </div>
             <div className={styles.marginedElement}>
-              <Button type="primary" title="Update" />
+              <Button type="primary" title={t('general.updateButton')} />
             </div>
           </Form>
         </div>
@@ -46,7 +46,7 @@ const SchoolSettings = ({ firstName, lastName, currentEmail, schoolName, schoolA
               <Input style={{ width: '80%' }} placeholder={schoolAddress} />
             </div>
             <div className={styles.marginedElement}>
-              <Button type="primary" title="Update" />
+              <Button type="primary" title={t('general.updateButton')} />
             </div>
           </Form>
         </div>
@@ -62,7 +62,7 @@ const SchoolSettings = ({ firstName, lastName, currentEmail, schoolName, schoolA
               <Input.Password style={{ width: '80%' }} placeholder="Password" />
             </div>
             <div className={styles.marginedElement}>
-              <Button type="primary" title="Update" />
+              <Button type="primary" title={t('general.updateButton')} />
             </div>
           </Form>
         </div>
@@ -99,7 +99,7 @@ const SchoolSettings = ({ firstName, lastName, currentEmail, schoolName, schoolA
               />
             </div>
             <div className={styles.marginedElement}>
-              <Button type="primary" title="Update" />
+              <Button type="primary" title={t('general.updateButton')} />
             </div>
           </Form>
         </div>

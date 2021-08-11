@@ -9,7 +9,8 @@
     "back": "Takaisin",
     "error.unexpected": "Odottamaton virhe on tapahtunut",
     "phonenumber": "Puhelin Numero",
-    "cancel": "Kumoa"
+    "cancel": "Kumoa",
+    "updateButton": "Päivitä"
   },
   "auth": {
     "signin": "Kirjaudu",

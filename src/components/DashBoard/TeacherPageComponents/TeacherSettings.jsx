@@ -27,7 +27,7 @@ const TeacherSettings = ({ firstName, lastName, currentEmail, props }) => {
               <Input style={{ width: '80%' }} placeholder={lastName} />
             </div>
             <div className={styles.marginedElement}>
-              <Button type="primary" title="Update" />
+              <Button type="primary" title={t('general.updateButton')} />
             </div>
           </Form>
         </div>
@@ -43,7 +43,7 @@ const TeacherSettings = ({ firstName, lastName, currentEmail, props }) => {
               <Input.Password style={{ width: '80%' }} placeholder="Password" />
             </div>
             <div className={styles.marginedElement}>
-              <Button type="primary" title="Update" />
+              <Button type="primary" title={t('general.updateButton')} />
             </div>
           </Form>
         </div>
@@ -80,7 +80,7 @@ const TeacherSettings = ({ firstName, lastName, currentEmail, props }) => {
               />
             </div>
             <div className={styles.marginedElement}>
-              <Button type="primary" title="Update" />
+              <Button type="primary" title={t('general.updateButton')} />
             </div>
           </Form>
         </div>

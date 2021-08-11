@@ -9,7 +9,8 @@
     "back": "Go back",
     "error.unexpected": "An unexpected error has occured.",
     "phonenumber": "Phone Number",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "updateButton": "Update"
   },
   "auth": {
     "signin": "Sign In",
