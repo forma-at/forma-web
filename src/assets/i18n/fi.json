@@ -90,7 +90,12 @@
     "newClass.chooseSubject": "Valitse aine",
     "newClass.chooseClass": "Valitse luokka",
     "newClass.timeStart": "Aloitusaika",
-    "newClass.timeEnd": "Lopetusaika"
+    "newClass.timeEnd": "Lopetusaika",
+    "teachers.approve": "Hyväksy",
+    "teachers.reject": "Hylkää",
+    "teachers.current": "Työskentelevät opettajat",
+    "teachers.pending": "Odottavat pyynnöt",
+    "teachers.remove": "Poista"
   },
   "subjects": {
     "math": "Matematiika",

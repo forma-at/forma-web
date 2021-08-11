@@ -90,7 +90,12 @@
     "newClass.chooseSubject": "Choose Subject",
     "newClass.chooseClass": "Choose Class",
     "newClass.timeStart": "Start Time",
-    "newClass.timeEnd": "End Time"
+    "newClass.timeEnd": "End Time",
+    "teachers.approve": "Approve",
+    "teachers.reject": "Reject",
+    "teachers.current": "Currently working teachers",
+    "teachers.pending": "Pending requests",
+    "teachers.remove": "Remove"
   },
   "subjects": {
     "math": "Mathematics",
