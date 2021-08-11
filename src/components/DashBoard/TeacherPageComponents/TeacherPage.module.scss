@@ -254,13 +254,12 @@ $orangePressed: rgb(209, 94, 55);
 }
 
 .skillsBlock {
-  width: 110vh;
-  height: 50vh;
+  width: 100%;
   background-color: $white;
   border-radius: 10px;
   margin: 15px;
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   align-items: center;
 }
 
@@ -292,5 +291,11 @@ $orangePressed: rgb(209, 94, 55);
   display: flex;
   flex-direction: column;
   align-items: flex-end;
+  margin: 5px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(160px, 1fr));
   margin: 5px;
 }
