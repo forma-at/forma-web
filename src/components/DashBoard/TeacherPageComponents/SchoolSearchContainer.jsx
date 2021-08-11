@@ -1,14 +1,16 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Input } from 'antd';
 import styles from './TeacherPage.module.scss';
 
 const TeacherContainer = ({ children }) => {
   // const onSearch = (value) => console.log(value);
+  const { t } = useTranslation();
   return (
     <div className={styles.forApproveBlock}>
       <div className={styles.descriptiveTextContent}>
         <div className={styles.descriptiveText}>
-          Search Schools to join
+          {t('dashboard.schoolSearch')}
         </div>
       </div>
       <Input

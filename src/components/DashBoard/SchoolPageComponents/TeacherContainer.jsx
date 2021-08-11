@@ -1,15 +1,17 @@
 import React from 'react';
 import { Input } from 'antd';
+import { useTranslation } from 'react-i18next';
 import styles from './SchoolPage.module.scss';
 
 const TeacherContainer = ({ children, approved }) => {
-  //const onSearch = (value) => console.log(value);
+  // const onSearch = (value) => console.log(value);
+  const { t } = useTranslation();
   if (!approved) {
     return (
       <div className={styles.forApproveBlock}>
         <div className={styles.descriptiveTextContentShow}>
           <div className={styles.descriptiveText}>
-            Pending Requests
+            {t('dashboard.teachers.pending')}
           </div>
         </div>
         <Input
@@ -28,10 +30,10 @@ const TeacherContainer = ({ children, approved }) => {
     <div className={styles.forApproveBlock}>
       <div className={styles.descriptiveTextContent}>
         <div className={styles.descriptiveText}>
-          Currently Working Teachers
+          {t('dashboard.teachers.current')}
         </div>
         <div className={styles.descriptiveText}>
-          Remove
+          {t('dashboard.teachers.remove')}
         </div>
       </div>
       <Input
