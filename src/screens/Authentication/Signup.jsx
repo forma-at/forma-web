@@ -12,7 +12,7 @@ import classes from '../../scss/AuthBlock.module.scss';
 const Signup = () => {
   const { t, i18n } = useTranslation();
   const dispatch = useDispatch();
-  const [error, setError] = useState(null);
+  const [alert, setAlert] = useState({});
 
   const initialValues = {
     email: '',
@@ -44,9 +44,9 @@ const Signup = () => {
         const { details } = err.response.data;
         if ('email' in details) actions.setFieldError('email', t('auth.error.emailInUse'));
         if ('password' in details) actions.setFieldError('password', t('auth.error.passwordWeak'));
-        setError(t('auth.error.signupFailed'));
+        setAlert({ error: t('auth.error.signupFailed') });
       } else {
-        setError(t('general.error.unexpected'));
+        setAlert({ error: t('general.error.unexpected') });
       }
     }
   };
@@ -56,7 +56,7 @@ const Signup = () => {
       <div className={classes.authElementsBlock}>
         <h1 className={classes.primaryText}>{t('auth.signup')}</h1>
         <Form name="signup" initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
-          <Alert shown={!!error} message={error} type="error" showIcon />
+          <Alert error={alert.error} showIcon />
           <Input
             name="email"
             placeholder={t('auth.field.email')}

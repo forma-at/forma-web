@@ -10,8 +10,7 @@ import AuthBlock from '../../components/AuthBlock';
 
 const PasswordForgot = () => {
   const { t } = useTranslation();
-  const [error, setError] = useState(null);
-  const [success, setSuccess] = useState(null);
+  const [alert, setAlert] = useState({});
 
   const initialValues = { email: '' };
 
@@ -22,11 +21,9 @@ const PasswordForgot = () => {
   const onSubmit = async ({ email }) => {
     try {
       await api.forgotPassword(email);
-      if (error) setError(null);
-      setSuccess(t('auth.success.resetLinkSent'));
+      setAlert({ success: t('auth.success.resetLinkSent') });
     } catch (err) {
-      if (success) setSuccess(null);
-      setError(t('general.error.unexpected'));
+      setAlert({ error: t('general.error.unexpected') });
     }
   };
 
@@ -35,8 +32,7 @@ const PasswordForgot = () => {
       <div className={classes.authElementsBlock}>
         <h1 className={classes.primaryText}>{t('auth.forgotPassword')}</h1>
         <Form name="forgotPwd" initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
-          <Alert shown={!!error} message={error} type="error" showIcon />
-          <Alert shown={!!success} message={success} type="success" showIcon />
+          <Alert error={alert.error} success={alert.success} showIcon />
           <Input
             name="email"
             placeholder={t('auth.field.email')}

@@ -12,8 +12,7 @@ import classes from '../../scss/AuthBlock.module.scss';
 const PasswordReset = () => {
   const { t } = useTranslation();
   const location = useLocation();
-  const [error, setError] = useState(null);
-  const [success, setSuccess] = useState(null);
+  const [alert, setAlert] = useState({});
 
   const initialValues = { password: '', confirm: '' };
 
@@ -27,18 +26,16 @@ const PasswordReset = () => {
   const onSubmit = async ({ password }) => {
     try {
       const { userId, code } = queryString.parse(location.search);
-      if (!userId || !code) return setError(t('auth.error.resetCodeInvalid'));
+      if (!userId || !code) return setAlert({ error: t('auth.error.resetCodeInvalid') });
       await api.resetPassword(userId, code, password);
-      if (error) setError(null);
-      setSuccess(t('auth.success.resetPassword'));
+      setAlert({ success: t('auth.success.resetPassword') });
     } catch (err) {
-      if (success) setSuccess(null);
       if (err?.response?.status === 404) {
-        setError(t('auth.error.resetCodeInvalid'));
+        setAlert({ error: t('auth.error.resetCodeInvalid') });
       } else if (err?.response?.status === 400) {
-        setError(t('auth.error.passwordWeak'));
+        setAlert({ error: t('auth.error.passwordWeak') });
       } else {
-        setError(t('general.error.unexpected'));
+        setAlert({ error: t('general.error.unexpected') });
       }
     }
   };
@@ -49,8 +46,7 @@ const PasswordReset = () => {
         <h1 className={classes.primaryText}>{t('auth.resetPassword')}</h1>
         <p className={classes.alertSecondary}>{t('auth.resetPasswordInfo')}</p>
         <Form name="resetPwd" initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
-          <Alert shown={!!error} message={error} type="error" showIcon />
-          <Alert shown={!!success} message={success} type="success" showIcon />
+          <Alert error={alert.error} success={alert.success} showIcon />
           <Input
             name="password"
             type="password"

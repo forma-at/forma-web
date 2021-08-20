@@ -12,7 +12,7 @@ import classes from '../../scss/AuthBlock.module.scss';
 const Signin = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
-  const [error, setError] = useState(null);
+  const [alert, setAlert] = useState({});
 
   const initialValues = { email: '', password: '', rememberMe: true };
 
@@ -29,9 +29,9 @@ const Signin = () => {
       dispatch(userActions.login({ token, rememberMe }));
     } catch (err) {
       if (err?.response?.status === 400) {
-        setError(t('auth.error.signinFailed'));
+        setAlert({ error: t('auth.error.signinFailed') });
       } else {
-        setError(t('general.error.unexpected'));
+        setAlert({ error: t('general.error.unexpected') });
       }
     }
   };
@@ -41,7 +41,7 @@ const Signin = () => {
       <div className={classes.authElementsBlock}>
         <h1 className={classes.primaryText}>{t('auth.signin')}</h1>
         <Form name="signin" initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
-          <Alert shown={!!error} message={error} type="error" showIcon />
+          <Alert error={alert.error} showIcon />
           <Input
             name="email"
             placeholder={t('auth.field.email')}
