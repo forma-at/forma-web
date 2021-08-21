@@ -13,41 +13,6 @@
     "cancel": "Cancel",
     "error.unexpected": "An unexpected error has occured."
   },
-  "auth": {
-    "signin": "Sign in",
-    "signup": "Sign up",
-    "rememberMe": "Remember me",
-    "createAccount": "Create a new account",
-    "forgotPassword": "Forgot password",
-    "resetPassword": "Reset password",
-    "forgotPasswordInfo": "We will send you an email with the link to create your new password.",
-    "resetPasswordInfo": "Great! Now you can create your new password.",
-    "error.signinFailed": "The email or password is invalid.",
-    "error.signupFailed": "Failed to create your account.",
-    "error.resetCodeInvalid": "The reset code is invalid or expired.",
-    "success.forgotPassword": "We have sent you an email with the reset link!",
-    "success.resetPassword": "We have reset your password!"
-  },
-  "dashboard": {
-    "welcome": "Welcome back!",
-    "pages.schedule": "Schedules",
-    "pages.schools": "Schools",
-    "pages.teachers": "Teachers",
-    "pages.skills": "Skills",
-    "pages.settings": "Settings",
-    "pages.setup": "Setup",
-    "logout": "Log Out",
-    "settings": "Settings",
-    "schoolDescription": "The description of the school, such as the substitution policy",
-    "schoolsignup": "Fill required details for school",
-    "teachersignup": "Fill required details for teacher",
-    "school.schedule": "Schedule",
-    "school.teachers": "Teachers",
-    "teacher.schedule": "Schedule",
-    "teacher.schools": "My Schools",
-    "account.school": "School account",
-    "account.teacher": "Teacher account"
-  },
   "form": {
     "firstName": {
       "field": "First name",
@@ -128,6 +93,41 @@
         "field": "Choose languages"
       }
     }
+  },
+  "auth": {
+    "signin": "Sign in",
+    "signup": "Sign up",
+    "rememberMe": "Remember me",
+    "createAccount": "Create a new account",
+    "forgotPassword": "Forgot password",
+    "resetPassword": "Reset password",
+    "forgotPasswordInfo": "We will send you an email with the link to create your new password.",
+    "resetPasswordInfo": "Great! Now you can create your new password.",
+    "error": {
+      "signinFailed": "The email or password is invalid.",
+      "signupFailed": "Failed to create your account.",
+      "resetCodeInvalid": "The reset code is invalid or expired."
+    },
+    "success": {
+      "forgotPassword": "We have sent you an email with the reset link!",
+      "resetPassword": "We have reset your password!"
+    }
+  },
+  "dashboard": {
+    "schoolDescription": "The description of the school, such as the substitution policy",
+    "schoolsignup": "Fill required details for school",
+    "teachersignup": "Fill required details for teacher"
+  },
+  "sidebar": {
+    "schedule": "Schedule",
+    "schools": "Schools",
+    "teachers": "Teachers",
+    "skills": "Skills",
+    "settings": "Settings",
+    "setup": "Setup",
+    "logout": "Log out",
+    "schoolAccount": "School account",
+    "teacherAccount": "Teacher account"
   },
   "schedule": {
     "title": "Schedule",

@@ -14,7 +14,7 @@ import flogo from '../../../assets/images/logomini.png';
 import Schedule from '../Schedule/Schedule';
 import Teachers from '../Teachers/Teachers';
 import Settings from '../Settings/Settings';
-import Setup from './Setup';
+import Setup from '../Setup/Setup';
 import DropDown from '../../../components/DropDown';
 
 const School = () => {
@@ -43,25 +43,25 @@ const School = () => {
                     {user.firstName} {user.lastName}
                   </div>
                   <div className={mainScreenClasses.leftMenuTextSecondary}>
-                    {t('dashboard.account.school')}
+                    {t('sidebar.schoolAccount')}
                   </div>
                 </div>
                 <nav className={mainScreenClasses.menuGroup}>
                   <Link to="/schedule" className={mainScreenClasses.menuItem}>
                     <TableOutlined className={mainScreenClasses.smallIcon} />
-                    {t('dashboard.school.schedule')}
+                    {t('sidebar.schedule')}
                   </Link>
                   <Link to="/teachers" className={mainScreenClasses.menuItem}>
                     <TeamOutlined className={mainScreenClasses.smallIcon} />
-                    {t('dashboard.school.teachers')}
+                    {t('sidebar.teachers')}
                   </Link>
                   <Link to="/settings" className={mainScreenClasses.menuItem}>
                     <SettingOutlined className={mainScreenClasses.smallIcon} />
-                    {t('dashboard.settings')}
+                    {t('sidebar.settings')}
                   </Link>
                   <div className={mainScreenClasses.menuItem} onClick={logout}>
                     <LogoutOutlined className={mainScreenClasses.smallIcon} />
-                    {t('dashboard.logout')}
+                    {t('sidebar.logout')}
                   </div>
                 </nav>
               </div>

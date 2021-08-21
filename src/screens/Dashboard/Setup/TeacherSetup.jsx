@@ -8,7 +8,7 @@ import { Button, Form } from '../../../components';
 import { useDispatch, schoolActions, userActions } from '../../../store';
 import SubjectItem from '../Skills/SubjectItem';
 
-const Setup = () => {
+const TeacherSetup = () => {
   const { t } = useTranslation();
   const { Option } = Select;
   const dispatch = useDispatch();
@@ -139,4 +139,4 @@ const Setup = () => {
   );
 };
 
-export default Setup;
+export default TeacherSetup;

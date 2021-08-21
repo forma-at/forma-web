@@ -7,7 +7,7 @@ import flogo from '../../../assets/images/logomini.png';
 import { Button, Form } from '../../../components';
 import { useDispatch, schoolActions, userActions } from '../../../store';
 
-const Setup = () => {
+const SchoolSetup = () => {
   const { t } = useTranslation();
   const { Option } = Select;
   const { TextArea } = Input;
@@ -53,4 +53,4 @@ const Setup = () => {
   );
 };
 
-export default Setup;
+export default SchoolSetup;

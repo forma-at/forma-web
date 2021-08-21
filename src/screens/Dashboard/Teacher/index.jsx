@@ -15,7 +15,7 @@ import Schedule from '../Schedule/Schedule';
 import Schools from '../Schools/Schools';
 import Skills from '../Skills/Skills';
 import Settings from '../Settings/Settings';
-import Setup from './Setup';
+import Setup from '../Setup/Setup';
 import DropDown from '../../../components/DropDown';
 
 const Teacher = () => {
@@ -44,29 +44,29 @@ const Teacher = () => {
                     {user.firstName} {user.lastName}
                   </div>
                   <div className={mainScreenClasses.leftMenuTextSecondary}>
-                    {t('dashboard.account.teacher')}
+                    {t('sidebar.teacherAccount')}
                   </div>
                 </div>
                 <nav className={mainScreenClasses.menuGroup}>
                   <Link to="/schedule" className={mainScreenClasses.menuItem}>
                     <TableOutlined className={mainScreenClasses.smallIcon} />
-                    {t('dashboard.teacher.schedule')}
+                    {t('sidebar.schedule')}
                   </Link>
                   <Link to="/skills" className={mainScreenClasses.menuItem}>
                     <SettingOutlined className={mainScreenClasses.smallIcon} />
-                    {t('dashboard.teacher.skills')}
+                    {t('sidebar.skills')}
                   </Link>
                   <Link to="/schools" className={mainScreenClasses.menuItem}>
                     <SettingOutlined className={mainScreenClasses.smallIcon} />
-                    {t('dashboard.teacher.schools')}
+                    {t('sidebar.schools')}
                   </Link>
                   <Link to="/settings" className={mainScreenClasses.menuItem}>
                     <SettingOutlined className={mainScreenClasses.smallIcon} />
-                    {t('dashboard.settings')}
+                    {t('sidebar.settings')}
                   </Link>
                   <div className={mainScreenClasses.menuItem} onClick={logout}>
                     <LogoutOutlined className={mainScreenClasses.smallIcon} />
-                    {t('dashboard.logout')}
+                    {t('sidebar.logout')}
                   </div>
                 </nav>
               </div>

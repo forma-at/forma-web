@@ -13,41 +13,6 @@
     "cancel": "Kumoa",
     "error.unexpected": "Odottamaton virhe on tapahtunut"
   },
-  "auth": {
-    "signin": "Kirjaudu",
-    "signup": "Rekisteröidy",
-    "rememberMe": "Muista minut",
-    "createAccount": "Luo uusi tili",
-    "forgotPassword": "Unohditko salanasi",
-    "resetPassword": "Vaihda salasanasi",
-    "forgotPasswordInfo": "Lähetämme sinulle linkin sähköpostitse. Napsauttamalla linkkiä voit luoda uuden salasanan.",
-    "resetPasswordInfo": "Hienoa! Nyt voit luoda uuden salasanasi!",
-    "error.signinFailed": "Sähköposti tai salasana on virheellinen.",
-    "error.signupFailed": "Tilisi luominen epäonnistui.",
-    "error.resetCodeInvalid": "Palautuskoodi on virheellinen tai vanhentunut.",
-    "success.forgotPassword": "Olemme lähettäneet sinulle sähköpostin sisältävän palautuslinkin!",
-    "success.resetPassword": "Olemme vaihtaneet salasanasi!"
-  },
-  "dashboard": {
-    "welcome": "Tervetuloa takaisin!",
-    "pages.schedule": "Lukujärjestys",
-    "pages.schools": "Koulut",
-    "pages.teachers": "Opettajat",
-    "pages.skills": "Osaaminen",
-    "pages.settings": "Asetukset",
-    "pages.setup": "Lisätiedot",
-    "logout": "Kirjaudu Ulos",
-    "settings": "Asetukset",
-    "schoolDescription": "Koulun kuvaus, kuten korvauskäytäntö",
-    "schoolsignup": "Täytä koulun tarvittavat tiedot",
-    "teachersignup": "Täytä opettajan tarvittavat tiedot",
-    "school.schedule": "Lukujärjestys",
-    "school.teachers": "Opettajat",
-    "teacher.schedule": "Lukujärjestys",
-    "teacher.schools": "Koulut",
-    "account.school": "Koulun Käyttäjä",
-    "account.teacher": "Opettajan Käyttäjä"
-  },
   "form": {
     "firstName": {
       "field": "Etunimi",
@@ -128,6 +93,41 @@
         "field": "Valitse omat kielet"
       }
     }
+  },
+  "auth": {
+    "signin": "Kirjaudu",
+    "signup": "Rekisteröidy",
+    "rememberMe": "Muista minut",
+    "createAccount": "Luo uusi tili",
+    "forgotPassword": "Unohditko salanasi",
+    "resetPassword": "Vaihda salasanasi",
+    "forgotPasswordInfo": "Lähetämme sinulle linkin sähköpostitse. Napsauttamalla linkkiä voit luoda uuden salasanan.",
+    "resetPasswordInfo": "Hienoa! Nyt voit luoda uuden salasanasi!",
+    "error": {
+      "signinFailed": "Sähköposti tai salasana on virheellinen.",
+      "signupFailed": "Tilisi luominen epäonnistui.",
+      "resetCodeInvalid": "Palautuskoodi on virheellinen tai vanhentunut."
+},
+    "success": {
+      "forgotPassword": "Olemme lähettäneet sinulle sähköpostin sisältävän palautuslinkin!",
+      "resetPassword": "Olemme vaihtaneet salasanasi!"
+    }
+  },
+  "dashboard": {
+    "schoolDescription": "Koulun kuvaus, kuten korvauskäytäntö",
+    "schoolsignup": "Täytä koulun tarvittavat tiedot",
+    "teachersignup": "Täytä opettajan tarvittavat tiedot"
+  },
+  "sidebar": {
+    "schedule": "Lukujärjestys",
+    "schools": "Koulut",
+    "teachers": "Opettajat",
+    "skills": "Osaaminen",
+    "settings": "Asetukset",
+    "setup": "Lisätiedot",
+    "logout": "Kirjaudu ulos",
+    "schoolAccount": "Koulun käyttäjä",
+    "teacherAccount": "Opettajan käyttäjä"
   },
   "schedule": {
     "title": "Lukujärjestys",
