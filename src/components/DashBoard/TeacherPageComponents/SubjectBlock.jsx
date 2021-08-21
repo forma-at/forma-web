@@ -1,6 +1,6 @@
 import { Button } from 'antd';
 import { CloseOutlined } from '@ant-design/icons';
-import styles from './TeacherPage.module.scss';
+import styles from '../../../scss/TeacherPage.module.scss';
 
 const SubjectBlock = ({ title, blockColor, onDelete }) => {
 

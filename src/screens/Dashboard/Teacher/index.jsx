@@ -12,7 +12,7 @@ import mainScreenClasses from '../../../scss/MainScreen.module.scss';
 import flogo from '../../../assets/images/logomini.png';
 import { useDispatch, useSelector, teacherActions, userActions } from '../../../store';
 import Schedule from '../Schedule/Schedule';
-import Schools from './Schools';
+import Schools from '../Schools/Schools';
 import Skills from './Skills';
 import Settings from '../Settings/Settings';
 import Setup from './Setup';

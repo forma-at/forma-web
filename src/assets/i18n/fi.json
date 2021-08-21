@@ -9,10 +9,9 @@
     "teacher": "Opettaja",
     "greetings": "Tervetuloa Forman nettisivulle",
     "back": "Takaisin",
-    "error.unexpected": "Odottamaton virhe on tapahtunut",
-    "phonenumber": "",
+    "continue": "TODO",
     "cancel": "Kumoa",
-    "updateButton": "Päivitä"
+    "error.unexpected": "Odottamaton virhe on tapahtunut"
   },
   "auth": {
     "signin": "Kirjaudu",
@@ -39,9 +38,6 @@
     "pages.setup": "Lisätiedot",
     "logout": "Kirjaudu Ulos",
     "settings": "Asetukset",
-    "schoolSearch": "Löydä koulusi ja liity",
-    "schoolName": "Koulun nimi",
-    "schoolAddress": "Koulun osoite",
     "schoolDescription": "Koulun kuvaus, kuten korvauskäytäntö",
     "schoolsignup": "Täytä koulun tarvittavat tiedot",
     "teachersignup": "Täytä opettajan tarvittavat tiedot",
@@ -156,6 +152,11 @@
     "approve": "Hyväksy",
     "reject": "Hylkää",
     "remove": "Poista",
+    "search": "Hae"
+  },
+  "schools": {
+    "title": "Koulut",
+    "searchTitle": "Löydä koulusi ja liity",
     "search": "Hae"
   },
   "settings": {

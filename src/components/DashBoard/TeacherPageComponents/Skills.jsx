@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Select } from 'antd';
 import { useTranslation } from 'react-i18next';
-import styles from './TeacherPage.module.scss';
 import SubjectBlock from './SubjectBlock';
+import styles from '../../../scss/TeacherPage.module.scss';
 
 const Skills = ({ children }) => {
   const { t } = useTranslation();

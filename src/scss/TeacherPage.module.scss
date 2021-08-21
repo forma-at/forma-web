@@ -70,10 +70,8 @@ $orangePressed: rgb(209, 94, 55);
 .scrollableList {
   max-height: 700px;
   min-height: 150px;
-  overflow-y: scroll;
+  overflow-y: auto;
   width: 100%;
-
-
 }
 
 .Divider {
@@ -90,9 +88,8 @@ $orangePressed: rgb(209, 94, 55);
   background-color: $white;
   display: grid;
   grid-template-columns: auto auto auto auto;
-  grid-gap: auto 120px;
+  grid-gap: 0 120px;
   margin-bottom: 3px;
-
 }
 
 .deleteButtonConatiner {

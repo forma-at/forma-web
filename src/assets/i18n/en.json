@@ -11,7 +11,6 @@
     "back": "Go back",
     "continue": "Continue",
     "cancel": "Cancel",
-    "updateButton": "Update",
     "error.unexpected": "An unexpected error has occured."
   },
   "auth": {
@@ -39,9 +38,6 @@
     "pages.setup": "Setup",
     "logout": "Log Out",
     "settings": "Settings",
-    "schoolSearch": "Search schools to join",
-    "schoolName": "School's name",
-    "schoolAddress": "School's address",
     "schoolDescription": "The description of the school, such as the substitution policy",
     "schoolsignup": "Fill required details for school",
     "teachersignup": "Fill required details for teacher",
@@ -156,6 +152,11 @@
     "approve": "Approve",
     "reject": "Reject",
     "remove": "Remove",
+    "search": "Search"
+  },
+  "schools": {
+    "title": "Schools",
+    "searchTitle": "Search schools to join",
     "search": "Search"
   },
   "settings": {
