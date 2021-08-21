@@ -52,12 +52,7 @@
     "teacher.langs": "My Languages",
     "teacher.schools": "My Schools",
     "account.school": "School account",
-    "account.teacher": "Teacher account",
-    "teachers.approve": "Approve",
-    "teachers.reject": "Reject",
-    "teachers.current": "Currently working teachers",
-    "teachers.pending": "Pending requests",
-    "teachers.remove": "Remove"
+    "account.teacher": "Teacher account"
   },
   "form": {
     "firstName": {
@@ -153,6 +148,15 @@
     "timeStart": "Start time",
     "timeEnd": "End time",
     "addDescription": "Add class description"
+  },
+  "teachers": {
+    "title": "Teachers",
+    "accepted": "Currently working teachers",
+    "pending": "Pending requests",
+    "approve": "Approve",
+    "reject": "Reject",
+    "remove": "Remove",
+    "search": "Search"
   },
   "settings": {
     "title": "Settings",

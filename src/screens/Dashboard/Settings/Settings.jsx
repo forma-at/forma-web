@@ -7,7 +7,7 @@ import UpdateProfileForm from './UpdateProfileForm';
 import UpdatePasswordForm from './UpdatePasswordForm';
 import UpdateSchoolForm from './UpdateSchoolForm';
 import DeleteAccountForm from './DeleteAccountForm';
-import styles from '../../../components/DashBoard/SchoolPageComponents/SchoolPage.module.scss';
+import styles from '../../../scss/SchoolPage.module.scss';
 
 const Settings = () => {
   const { t } = useTranslation();

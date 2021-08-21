@@ -52,12 +52,7 @@
     "teacher.langs": "Minun Kielet",
     "teacher.schools": "Koulut",
     "account.school": "Koulun Käyttäjä",
-    "account.teacher": "Opettajan Käyttäjä",
-    "teachers.approve": "Hyväksy",
-    "teachers.reject": "Hylkää",
-    "teachers.current": "Työskentelevät opettajat",
-    "teachers.pending": "Odottavat pyynnöt",
-    "teachers.remove": "Poista"
+    "account.teacher": "Opettajan Käyttäjä"
   },
   "form": {
     "firstName": {
@@ -153,6 +148,15 @@
     "timeStart": "Aloitusaika",
     "timeEnd": "Lopetusaika",
     "addDescription": "Lisätiedot"
+  },
+  "teachers": {
+    "title": "Opettajat",
+    "accepted": "Työskentelevät opettajat",
+    "pending": "Odottavat pyynnöt",
+    "approve": "Hyväksy",
+    "reject": "Hylkää",
+    "remove": "Poista",
+    "search": "Hae"
   },
   "settings": {
     "title": "Settings",

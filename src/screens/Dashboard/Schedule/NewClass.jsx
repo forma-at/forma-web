@@ -1,8 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Divider, Select, Calendar, TimePicker, Input } from 'antd';
-import Form from '../../../components/Form/Form';
-import Button from '../../../components/Button/Button';
+import { Form, Button } from '../../../components';
 import styles from '../../../scss/NewClass.module.scss';
 
 const NewClass = () => {

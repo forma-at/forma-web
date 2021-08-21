@@ -5,7 +5,7 @@ import { LockOutlined } from '@ant-design/icons';
 import { useDispatch, userActions, useSelector } from '../../../store';
 import { Alert, Button, Form, Input } from '../../../components';
 import api from '../../../api';
-import styles from '../../../components/DashBoard/SchoolPageComponents/SchoolPage.module.scss';
+import styles from '../../../scss/SchoolPage.module.scss';
 
 const UpdatePasswordForm = () => {
   const { t } = useTranslation();

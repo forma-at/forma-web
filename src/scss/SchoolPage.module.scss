@@ -69,7 +69,7 @@ $orangePressed: rgb(209, 94, 55);
 .scrollableList {
   max-height: 216px;
   min-height: 150px;
-  overflow-y: scroll;
+  overflow-y: auto;
 }
 
 .Divider {

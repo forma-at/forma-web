@@ -6,7 +6,7 @@ import { useDispatch, useSelector, userActions, schoolActions, teacherActions } 
 import { Alert, Button, Form, Input } from '../../../components';
 import api from '../../../api';
 import { UserType } from '../../../types/User';
-import styles from '../../../components/DashBoard/SchoolPageComponents/SchoolPage.module.scss';
+import styles from '../../../scss/SchoolPage.module.scss';
 
 const DeleteAccountForm = () => {
   const { t } = useTranslation();
