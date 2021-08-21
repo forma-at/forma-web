@@ -3,12 +3,11 @@
     "forma": "Forma",
     "logo": "TODO",
     "loading": "Ladataan",
-    "lang": "Kieli",
-    "fi": "Suomi",
-    "en": "English",
-    "school": "Koulu",
-    "teacher": "Opettaja",
-    "greetings": "Tervetuloa Forman nettisivulle",
+    "languages": {
+      "language": "Kieli",
+      "en": "English",
+      "fi": "Suomi"
+    },
     "error": {
       "unexpected": "Odottamaton virhe on tapahtunut"
     }
@@ -102,6 +101,9 @@
     "forgotPassword": "Unohditko salanasi",
     "resetPassword": "Vaihda salasanasi",
     "back": "Takaisin",
+    "schoolType": "Koulu",
+    "teacherType": "Opettaja",
+    "greetings": "Tervetuloa Forman nettisivulle",
     "forgotPasswordInfo": "Lähetämme sinulle linkin sähköpostitse. Napsauttamalla linkkiä voit luoda uuden salasanan.",
     "resetPasswordInfo": "Hienoa! Nyt voit luoda uuden salasanasi!",
     "error": {

@@ -3,4 +3,7 @@ export { default as Button } from './Button/Button';
 export { default as Checkbox } from './Checkbox/Checkbox';
 export { default as Form } from './Form/Form';
 export { default as Input } from './Input/Input';
+export { default as LanguageSelector } from './LanguageSelector/LanguageSelector';
+export { default as Loading } from './Loading/Loading';
+export { default as Modal } from './Modal/Modal';
 export { default as Radio } from './Radio/Radio';

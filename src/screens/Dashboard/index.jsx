@@ -5,7 +5,7 @@ import { Layout } from 'antd';
 import { BankOutlined, LogoutOutlined, SettingOutlined, TableOutlined, TeamOutlined } from '@ant-design/icons';
 import { useDispatch, useSelector, userActions, schoolActions, teacherActions } from '../../store';
 import { UserType } from '../../types/User';
-import DropDown from '../../components/DropDown';
+import { LanguageSelector } from '../../components';
 import flogo from '../../assets/images/logomini.png';
 import Schedule from './Schedule/Schedule';
 import Schools from './Schools/Schools';
@@ -39,7 +39,7 @@ const Dashboard = () => {
           <Layout className={mainScreenClasses.wholeLayout}>
             <Layout.Sider className={mainScreenClasses.Sider}>
               <div className={mainScreenClasses.leftMenu}>
-                <div className={mainScreenClasses.dropdownBox}><DropDown /></div>
+                <div className={mainScreenClasses.dropdownBox}><LanguageSelector /></div>
                 <BankOutlined className={mainScreenClasses.schoolIcon} />
                 <div className={mainScreenClasses.leftMenuTextArea}>
                   <div className={mainScreenClasses.leftMenuTextPrime}>

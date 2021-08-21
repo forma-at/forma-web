@@ -96,8 +96,8 @@ const Signup = () => {
         <Radio
           name="type"
           options={[
-            { label: t('general.teacher'), value: 'teacher' },
-            { label: t('general.school'), value: 'school' },
+            { label: t('auth.schoolType'), value: 'school' },
+            { label: t('auth.teacherType'), value: 'teacher' },
           ]}
         />
         <Button type="primary" title={t('auth.signup')} />

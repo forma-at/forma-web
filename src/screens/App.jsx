@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useSelector, useDispatch, userActions, schoolActions, teacherActions } from '../store';
 import { UserType } from '../types/User';
 import api from '../api';
-import FormaLoading from '../components/FormaLoading';
+import { Loading } from '../components';
 import DetectLanguage from '../components/DetectLanguage';
 import Authentication from './Authentication';
 import Dashboard from './Dashboard';
@@ -31,7 +31,7 @@ const App = () => {
       });
   }, [token]);
 
-  if (loading) return <FormaLoading />;
+  if (loading) return <Loading />;
   return (
     <div className={styles.app}>
       <DetectLanguage>

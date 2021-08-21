@@ -3,12 +3,11 @@
     "forma": "Forma",
     "logo": "Forma logo",
     "loading": "Loading",
-    "lang": "Language",
-    "fi": "Suomi",
-    "en": "English",
-    "school": "School",
-    "teacher": "Teacher",
-    "greetings": "Welcome to Forma website",
+    "languages": {
+      "language": "Language",
+      "en": "English",
+      "fi": "Finnish"
+    },
     "error": {
       "unexpected": "An unexpected error has occured."
     }
@@ -102,6 +101,9 @@
     "forgotPassword": "Forgot password",
     "resetPassword": "Reset password",
     "back": "Go back",
+    "schoolType": "School",
+    "teacherType": "Teacher",
+    "greetings": "Welcome to Forma website",
     "forgotPasswordInfo": "We will send you an email with the link to create your new password.",
     "resetPasswordInfo": "Great! Now you can create your new password.",
     "error": {

@@ -4,7 +4,7 @@ import { Calendar, Badge, Button } from 'antd';
 import { PlusOutlined } from '@ant-design/icons';
 import { useSelector } from '../../../store';
 import { UserType } from '../../../types/User';
-import BasicModal from '../../../components/Modals/BasicModal';
+import { Modal } from '../../../components';
 import NewClass from './NewClass';
 import styles from '../../../scss/ScheduleData.module.scss';
 
@@ -73,7 +73,7 @@ const Schedule = () => {
 
   return (
     <div>
-      <BasicModal onClose={() => setShow(false)} show={show}><NewClass /></BasicModal>
+      <Modal onClose={() => setShow(false)} show={show}><NewClass /></Modal>
       <div className={styles.DataBox}>
         <div className={styles.newClassHeader}>
           <h1 className={styles.leftMenuTextPrime}>{t('schedule.title')}</h1>
