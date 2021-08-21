@@ -16,9 +16,9 @@ const App = () => {
     api.getSelfData()
       .then((res) => {
         const { user, school, teacher } = res.data;
-        dispatch(userActions.update({ user }));
-        if (user.type === UserType.school) dispatch(schoolActions.init({ school }));
-        if (user.type === UserType.teacher) dispatch(teacherActions.init({ teacher }));
+        dispatch(userActions.update({ user, school, teacher }));
+        if (user.type === UserType.school) dispatch(schoolActions.update({ school }));
+        if (user.type === UserType.teacher) dispatch(teacherActions.update({ teacher }));
       })
       .catch(() => {
         dispatch(userActions.reset());

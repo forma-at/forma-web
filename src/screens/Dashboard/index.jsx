@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { Layout } from 'antd';
 import { BankOutlined, LogoutOutlined, SettingOutlined, TableOutlined, TeamOutlined } from '@ant-design/icons';
 import { useDispatch, useSelector, userActions, schoolActions, teacherActions } from '../../store';
-import { UserType } from '../../types/User';
 import { LanguageSelector } from '../../components';
 import flogo from '../../assets/images/logo.png';
 import Schedule from './Schedule/Schedule';
@@ -19,18 +18,13 @@ import mainScreenClasses from '../../scss/MainScreen.module.scss';
 const Dashboard = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
-  const { user } = useSelector((state) => state.user);
-  const { isSetupFinished: isSchoolSetupFinished } = useSelector((state) => state.school);
-  const { isSetupFinished: isTeacherSetupFinished } = useSelector((state) => state.teacher);
+  const { user, isSetupFinished, isSchoolAccount, isTeacherAccount } = useSelector((state) => state.user);
 
   const logout = () => {
     dispatch(userActions.reset());
     dispatch(schoolActions.reset());
     dispatch(teacherActions.reset());
   };
-
-  // eslint-disable-next-line max-len
-  const isSetupFinished = (user.type === UserType.school && isSchoolSetupFinished) || (user.type === UserType.teacher && isTeacherSetupFinished);
 
   return (
     <div className={classes.container}>
@@ -46,8 +40,8 @@ const Dashboard = () => {
                     {user.firstName} {user.lastName}
                   </div>
                   <div className={mainScreenClasses.leftMenuTextSecondary}>
-                    {user.type === UserType.school && t('sidebar.schoolAccount')}
-                    {user.type === UserType.teacher && t('sidebar.teacherAccount')}
+                    {isSchoolAccount && t('sidebar.schoolAccount')}
+                    {isTeacherAccount && t('sidebar.teacherAccount')}
                   </div>
                 </div>
                 <nav className={mainScreenClasses.menuGroup}>
@@ -55,19 +49,19 @@ const Dashboard = () => {
                     <TableOutlined className={mainScreenClasses.smallIcon} />
                     {t('sidebar.schedule')}
                   </Link>
-                  {user.type === UserType.school && (
+                  {isSchoolAccount && (
                     <Link to="/teachers" className={mainScreenClasses.menuItem}>
                       <TeamOutlined className={mainScreenClasses.smallIcon} />
                       {t('sidebar.teachers')}
                     </Link>
                   )}
-                  {user.type === UserType.teacher && (
+                  {isTeacherAccount && (
                     <Link to="/skills" className={mainScreenClasses.menuItem}>
                       <SettingOutlined className={mainScreenClasses.smallIcon} />
                       {t('sidebar.skills')}
                     </Link>
                   )}
-                  {user.type === UserType.teacher && (
+                  {isTeacherAccount && (
                     <Link to="/schools" className={mainScreenClasses.menuItem}>
                       <SettingOutlined className={mainScreenClasses.smallIcon} />
                       {t('sidebar.schools')}
@@ -93,7 +87,7 @@ const Dashboard = () => {
                   <div className={mainScreenClasses.headerText}>{t('general.forma')}</div>
                 </div>
               </Layout.Header>
-              {user.type === UserType.school && (
+              {isSchoolAccount && (
                 <Switch>
                   <Route exact path="/schedule" component={Schedule} />
                   <Route exact path="/teachers" component={Teachers} />
@@ -101,7 +95,7 @@ const Dashboard = () => {
                   <Route path="*" render={() => <Redirect to="/schedule" />} />
                 </Switch>
               )}
-              {user.type === UserType.teacher && (
+              {isTeacherAccount && (
                 <Switch>
                   <Route exact path="/schedule" component={Schedule} />
                   <Route exact path="/schools" component={Schools} />
