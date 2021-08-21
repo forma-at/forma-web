@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { UserOutlined, LockOutlined } from '@ant-design/icons';
+import { UserOutlined, LockOutlined, PhoneOutlined } from '@ant-design/icons';
 import { Link } from 'react-router-dom';
 import * as yup from 'yup';
 import api from '../../api';
 import { useDispatch, userActions } from '../../store';
 import { Form, Input, Button, Radio, Alert } from '../../components';
-import { isName } from '../../utils/helpers';
+import { isName, isPhone } from '../../utils/helpers';
 import styles from '../../scss/AuthBlock.module.scss';
 
 const Signup = () => {
@@ -15,18 +15,20 @@ const Signup = () => {
   const [alert, setAlert] = useState({});
 
   const signupInitialValues = {
-    email: '',
     firstName: '',
     lastName: '',
+    email: '',
+    phone: '',
     password: '',
     confirm: '',
     type: 'teacher',
   };
 
   const signupValidationSchema = yup.object({
-    email: yup.string().email(t('form.email.invalid')).required(t('form.email.required')),
     firstName: yup.string().test('is-name', t('form.firstName.invalid'), isName).required(t('form.firstName.required')),
     lastName: yup.string().test('is-name', t('form.lastName.invalid'), isName).required(t('form.lastName.required')),
+    email: yup.string().email(t('form.email.invalid')).required(t('form.email.required')),
+    phone: yup.string().test('is-phone', t('form.phone.invalid'), isPhone),
     newPassword: yup.string().required(t('form.newPassword.required')),
     confirmPassword: yup.string().test('passwords-match', t('form.confirmPassword.mismatch'), (value, context) => (
       value === context.parent.newPassword
@@ -34,9 +36,9 @@ const Signup = () => {
     type: yup.string().required(t('form.type.required')),
   });
 
-  const signupOnSubmit = async ({ email, firstName, lastName, newPassword, type }, actions) => {
+  const signupOnSubmit = async ({ firstName, lastName, email, phone, newPassword, type }, actions) => {
     try {
-      const response = await api.createUser(type, email, firstName, lastName, newPassword, i18n.language);
+      const response = await api.createUser(type, firstName, lastName, email, phone, newPassword, i18n.language);
       const { token } = response.data;
       dispatch(userActions.login({ token, rememberMe: true }));
     } catch (err) {
@@ -62,12 +64,6 @@ const Signup = () => {
       >
         <Alert error={alert.error} showIcon />
         <Input
-          name="email"
-          placeholder={t('form.email.field')}
-          autoComplete="email"
-          prefix={<UserOutlined className="site-form-item-icon" />}
-        />
-        <Input
           name="firstName"
           placeholder={t('form.firstName.field')}
           autoComplete="given-name"
@@ -78,6 +74,18 @@ const Signup = () => {
           placeholder={t('form.lastName.field')}
           autoComplete="family-name"
           prefix={<UserOutlined className="site-form-item-icon" />}
+        />
+        <Input
+          name="email"
+          placeholder={t('form.email.field')}
+          autoComplete="email"
+          prefix={<UserOutlined className="site-form-item-icon" />}
+        />
+        <Input
+          name="phone"
+          placeholder={t('form.phone.field')}
+          autoComplete="tel"
+          prefix={<PhoneOutlined className="site-form-item-icon" />}
         />
         <Input
           name="newPassword"

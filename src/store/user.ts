@@ -36,7 +36,7 @@ const userSlice = createSlice({
       if (action.payload.rememberMe) storage.set(storage.BEARER_TOKEN, action.payload.token);
       state.token = action.payload.token;
     },
-    update: (state, action: PayloadAction<{ user: User; school: School; teacher: Teacher; }>) => {
+    update: (state, action: PayloadAction<{ user: User; school?: School; teacher?: Teacher; }>) => {
       state.user = action.payload.user;
       if (!state.isLoggedIn) state.isLoggedIn = true;
       if (action.payload.user.type === UserType.school) {
