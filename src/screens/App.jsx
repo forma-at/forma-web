@@ -3,7 +3,6 @@ import { useSelector, useDispatch, userActions, schoolActions, teacherActions } 
 import { UserType } from '../types/User';
 import api from '../api';
 import { Loading } from '../components';
-import DetectLanguage from '../components/DetectLanguage';
 import Authentication from './Authentication';
 import Dashboard from './Dashboard';
 import styles from '../scss/App.module.scss';
@@ -34,9 +33,7 @@ const App = () => {
   if (loading) return <Loading />;
   return (
     <div className={styles.app}>
-      <DetectLanguage>
-        {isLoggedIn ? <Dashboard /> : <Authentication />}
-      </DetectLanguage>
+      {isLoggedIn ? <Dashboard /> : <Authentication />}
     </div>
   );
 };

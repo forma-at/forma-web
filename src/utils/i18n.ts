@@ -10,8 +10,6 @@ export const resources = {
   fi: { common: translationFI },
 };
 
-export const supportedLanguages = Object.keys(resources);
-
 i18n
   .use(initReactI18next)
   .use(LanguageDetector)
