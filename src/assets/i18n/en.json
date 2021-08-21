@@ -1,6 +1,7 @@
 {
   "general": {
     "forma": "Forma",
+    "logo": "Forma logo",
     "loading": "Loading",
     "lang": "Language",
     "fi": "Suomi",
@@ -8,10 +9,9 @@
     "school": "School",
     "teacher": "Teacher",
     "greetings": "Welcome to Forma website",
-    "back": "Go back",
-    "continue": "Continue",
-    "cancel": "Cancel",
-    "error.unexpected": "An unexpected error has occured."
+    "error": {
+      "unexpected": "An unexpected error has occured."
+    }
   },
   "form": {
     "firstName": {
@@ -101,6 +101,7 @@
     "createAccount": "Create a new account",
     "forgotPassword": "Forgot password",
     "resetPassword": "Reset password",
+    "back": "Go back",
     "forgotPasswordInfo": "We will send you an email with the link to create your new password.",
     "resetPasswordInfo": "Great! Now you can create your new password.",
     "error": {
@@ -113,10 +114,12 @@
       "resetPassword": "We have reset your password!"
     }
   },
-  "dashboard": {
-    "schoolDescription": "The description of the school, such as the substitution policy",
-    "schoolsignup": "Fill required details for school",
-    "teachersignup": "Fill required details for teacher"
+  "setup": {
+    "title": "Setup",
+    "schoolSetup": "Fill required details for school",
+    "teacherSetup": "Fill required details for teacher",
+    "continue": "Continue",
+    "cancel": "Cancel"
   },
   "sidebar": {
     "schedule": "Schedule",

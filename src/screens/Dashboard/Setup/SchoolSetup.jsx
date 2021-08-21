@@ -23,8 +23,8 @@ const SchoolSetup = () => {
       <div className={classes.mainblockWhite}>
         <div className={classes.authElementsBlock}>
           <div>
-            <img className={mainScreenClasses.f_mini_logo} src={flogo} alt="Forma Logo" />
-            <p className={classes.primaryText}>{t('dashboard.schoolsignup')}</p>{' '}
+            <img className={mainScreenClasses.f_mini_logo} src={flogo} alt={t('general.logo')} />
+            <p className={classes.primaryText}>{t('setup.schoolSetup')}</p>{' '}
           </div>
           <div>
             <Form>
@@ -38,12 +38,12 @@ const SchoolSetup = () => {
                   <Option value="ESPOO">Espoo</Option>
                   <Option value="VANTAA">Vantaa</Option>
                 </Select>
-                <Input style={{ margin: '20px', width: '100%' }} placeholder={t('form.phone.field')} />
-                <TextArea rows={18} style={{ margin: '20px' }} placeholder={t('dashboard.schoolDescription')} />
+                {/* <Input style={{ margin: '20px', width: '100%' }} placeholder={t('form.phone.field')} /> */}
+                <TextArea rows={18} style={{ margin: '20px' }} placeholder={t('form.school.description.field')} />
               </div>
               <div>
-                <Button type="primary" title={t('general.continue')} />
-                <Button type="ghost" title={t('general.cancel')} onClick={logout} />
+                <Button type="primary" title={t('setup.continue')} />
+                <Button type="ghost" title={t('setup.cancel')} onClick={logout} />
               </div>
             </Form>
           </div>

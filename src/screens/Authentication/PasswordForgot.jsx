@@ -48,7 +48,7 @@ const PasswordForgot = () => {
           <Button type="primary" title={t('auth.forgotPassword')} />
         </Form>
       </div>
-      <Link to="/signin" className={classes.secondaryTextAuthButton}>{t('general.back')}</Link>
+      <Link to="/signin" className={classes.secondaryTextAuthButton}>{t('auth.back')}</Link>
     </AuthBlock>
   );
 };

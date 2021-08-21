@@ -105,7 +105,7 @@ const Signup = () => {
           <Button type="primary" title={t('auth.signup')} />
         </Form>
       </div>
-      <Link to="/signin" className={classes.secondaryTextAuthButton}>{t('general.back')}</Link>
+      <Link to="/signin" className={classes.secondaryTextAuthButton}>{t('auth.back')}</Link>
     </AuthBlock>
   );
 };

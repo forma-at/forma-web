@@ -68,7 +68,7 @@ const TeacherSetup = () => {
 
   const listOfAllLangs = langsFull.map((langsList) => {
     return (
-      <Option value={langsList.id}>{t(`langs.${langsList.id}`)}</Option>
+      <Option value={langsList.id}>{t(`languages.${langsList.id}`)}</Option>
     );
   });
 
@@ -82,7 +82,7 @@ const TeacherSetup = () => {
   const listOfNewLangs = langs.map((lang) => {
     return (
       <SubjectItem
-        title={t(`langs.${lang}`)}
+        title={t(`languages.${lang}`)}
         color={getCurrentColorL(lang)}
         onDelete={() => setSubjects((prevState) => prevState.filter((l) => l !== lang))}
       />
@@ -100,8 +100,8 @@ const TeacherSetup = () => {
       <div className={classes.mainblockWhite}>
         <div className={classes.authElementsBlock}>
           <div>
-            <img className={mainScreenClasses.f_mini_logo} src={flogo} alt="Forma Logo" />
-            <p className={classes.primaryText}>{t('dashboard.teachersignup')} </p>{' '}
+            <img className={mainScreenClasses.f_mini_logo} src={flogo} alt={t('general.logo')} />
+            <p className={classes.primaryText}>{t('setup.teacherSetup')} </p>{' '}
           </div>
           <Form>
             <Select
@@ -130,8 +130,8 @@ const TeacherSetup = () => {
             <div className={classes.grid}>
               {listOfNewLangs}
             </div>
-            <Button type="primary" title={t('general.continue')} />
-            <Button type="ghost" title={t('general.cancel')} onClick={logout} />
+            <Button type="primary" title={t('setup.continue')} />
+            <Button type="ghost" title={t('setup.cancel')} onClick={logout} />
           </Form>
         </div>
       </div>

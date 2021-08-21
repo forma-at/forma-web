@@ -1,6 +1,7 @@
 {
   "general": {
     "forma": "Forma",
+    "logo": "TODO",
     "loading": "Ladataan",
     "lang": "Kieli",
     "fi": "Suomi",
@@ -8,10 +9,9 @@
     "school": "Koulu",
     "teacher": "Opettaja",
     "greetings": "Tervetuloa Forman nettisivulle",
-    "back": "Takaisin",
-    "continue": "TODO",
-    "cancel": "Kumoa",
-    "error.unexpected": "Odottamaton virhe on tapahtunut"
+    "error": {
+      "unexpected": "Odottamaton virhe on tapahtunut"
+    }
   },
   "form": {
     "firstName": {
@@ -101,6 +101,7 @@
     "createAccount": "Luo uusi tili",
     "forgotPassword": "Unohditko salanasi",
     "resetPassword": "Vaihda salasanasi",
+    "back": "Takaisin",
     "forgotPasswordInfo": "Lähetämme sinulle linkin sähköpostitse. Napsauttamalla linkkiä voit luoda uuden salasanan.",
     "resetPasswordInfo": "Hienoa! Nyt voit luoda uuden salasanasi!",
     "error": {
@@ -113,10 +114,12 @@
       "resetPassword": "Olemme vaihtaneet salasanasi!"
     }
   },
-  "dashboard": {
-    "schoolDescription": "Koulun kuvaus, kuten korvauskäytäntö",
-    "schoolsignup": "Täytä koulun tarvittavat tiedot",
-    "teachersignup": "Täytä opettajan tarvittavat tiedot"
+  "setup": {
+    "title": "Setup",
+    "schoolSetup": "Täytä koulun tarvittavat tiedot",
+    "teacherSetup": "Täytä opettajan tarvittavat tiedot",
+    "continue": "TODO",
+    "cancel": "Kumoa"
   },
   "sidebar": {
     "schedule": "Lukujärjestys",

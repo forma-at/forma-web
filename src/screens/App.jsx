@@ -5,15 +5,12 @@ import api from '../api';
 import FormaLoading from '../components/FormaLoading';
 import DetectLanguage from '../components/DetectLanguage';
 import Authentication from './Authentication';
-import School from './Dashboard/School';
-import Teacher from './Dashboard/Teacher';
+import Dashboard from './Dashboard';
 import styles from '../scss/App.module.scss';
 
 const App = () => {
   const dispatch = useDispatch();
   const { token, isLoggedIn } = useSelector((state) => state.user);
-  const { isSchoolAccount } = useSelector((state) => state.school);
-  const { isTeacherAccount } = useSelector((state) => state.teacher);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -38,9 +35,7 @@ const App = () => {
   return (
     <div className={styles.app}>
       <DetectLanguage>
-        {!isLoggedIn && <Authentication />}
-        {isLoggedIn && isSchoolAccount && <School />}
-        {isLoggedIn && isTeacherAccount && <Teacher />}
+        {isLoggedIn ? <Dashboard /> : <Authentication />}
       </DetectLanguage>
     </div>
   );
