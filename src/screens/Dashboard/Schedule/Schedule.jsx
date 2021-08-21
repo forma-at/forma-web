@@ -2,13 +2,16 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Calendar, Badge, Button } from 'antd';
 import { PlusOutlined } from '@ant-design/icons';
+import { useSelector } from '../../../store';
+import { UserType } from '../../../types/User';
 import BasicModal from '../../../components/Modals/BasicModal';
 import NewClass from './NewClass';
 import styles from '../../../scss/ScheduleData.module.scss';
 
 const Schedule = () => {
-  const [show, setShow] = useState(false);
   const { t } = useTranslation();
+  const { user } = useSelector((state) => state.user);
+  const [show, setShow] = useState(false);
 
   const getListData = (value) => {
     let listData;
@@ -74,14 +77,16 @@ const Schedule = () => {
       <div className={styles.DataBox}>
         <div className={styles.newClassHeader}>
           <h1 className={styles.leftMenuTextPrime}>{t('schedule.title')}</h1>
-          <Button
-            type="ghost"
-            onClick={() => setShow(true)}
-            icon={<PlusOutlined />}
-            className={styles.newClassButton}
-          >
-            {t('schedule.newClass')}
-          </Button>
+          {user.type === UserType.school && (
+            <Button
+              type="ghost"
+              onClick={() => setShow(true)}
+              icon={<PlusOutlined />}
+              className={styles.newClassButton}
+            >
+              {t('schedule.newClass')}
+            </Button>
+          )}
         </div>
         <Calendar dateCellRender={dateCellRender} monthCellRender={monthCellRender} className={styles.Calendar} />
       </div>
