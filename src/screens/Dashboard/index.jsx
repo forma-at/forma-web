@@ -6,7 +6,7 @@ import { BankOutlined, LogoutOutlined, SettingOutlined, TableOutlined, TeamOutli
 import { useDispatch, useSelector, userActions, schoolActions, teacherActions } from '../../store';
 import { UserType } from '../../types/User';
 import { LanguageSelector } from '../../components';
-import flogo from '../../assets/images/logomini.png';
+import flogo from '../../assets/images/logo.png';
 import Schedule from './Schedule/Schedule';
 import Schools from './Schools/Schools';
 import Settings from './Settings/Settings';

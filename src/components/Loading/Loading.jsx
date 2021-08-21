@@ -2,7 +2,7 @@ import React from 'react';
 import { Spin } from 'antd';
 import { LoadingOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
-import flogo from '../../assets/images/logomini.png';
+import flogo from '../../assets/images/logo.png';
 import styles from './Loading.module.scss';
 
 const Loading = () => {

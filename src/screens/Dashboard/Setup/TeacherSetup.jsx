@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Select } from 'antd';
 import classes from '../../../scss/AuthBlock.module.scss';
 import mainScreenClasses from '../../../scss/MainScreen.module.scss';
-import flogo from '../../../assets/images/logomini.png';
+import flogo from '../../../assets/images/logo.png';
 import { Button, Form } from '../../../components';
 import { useDispatch, schoolActions, userActions } from '../../../store';
 import SubjectItem from '../Skills/SubjectItem';

@@ -1,7 +1,7 @@
 import React from 'react';
 import { BrowserRouter, Switch, Route, Redirect } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import flogo from '../../assets/images/logomini.png';
+import flogo from '../../assets/images/logo.png';
 import { LanguageSelector } from '../../components';
 import Signin from './Signin';
 import Signup from './Signup';
