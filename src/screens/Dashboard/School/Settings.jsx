@@ -1,21 +1,28 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import SchoolSettings from '../../../components/DashBoard/SchoolPageComponents/SchoolSettings';
-import { useSelector } from '../../../store';
+import { Divider } from 'antd';
+import UpdateProfileForm from './Settings/UpdateProfileForm';
+import UpdatePasswordForm from './Settings/UpdatePasswordForm';
+import UpdateSchoolForm from './Settings/UpdateSchoolForm';
+import DeleteAccountForm from './Settings/DeleteAccountForm';
+import styles from '../../../components/DashBoard/SchoolPageComponents/SchoolPage.module.scss';
 
 const Settings = () => {
   const { t } = useTranslation();
-  const { user } = useSelector((state) => state.user);
 
   return (
     <div>
-      <SchoolSettings
-        firstName={user.firstName}
-        lastName={user.lastName}
-        currentEmail={user.email}
-        schoolName="Metropolia UAS"
-        schoolAddress="Karaportti 11"
-      />
+      <div className={styles.settingsContainer}>
+        <div className={styles.pageTitle}>{t('settings.title')}</div>
+        <Divider className={styles.Divider} />
+        <UpdateProfileForm />
+        <Divider className={styles.Divider} />
+        <UpdatePasswordForm />
+        <Divider className={styles.Divider} />
+        <UpdateSchoolForm />
+        <Divider className={styles.Divider} />
+        <DeleteAccountForm />
+      </div>
     </div>
   );
 };
