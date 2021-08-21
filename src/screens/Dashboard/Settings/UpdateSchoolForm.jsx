@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as yup from 'yup';
-import { useDispatch, useSelector, schoolActions } from '../../../../store';
-import { Alert, Button, Form, Input } from '../../../../components';
-import api from '../../../../api';
-import styles from '../../../../components/DashBoard/SchoolPageComponents/SchoolPage.module.scss';
+import { useDispatch, useSelector, schoolActions } from '../../../store';
+import { Alert, Button, Form, Input } from '../../../components';
+import api from '../../../api';
+import styles from '../../../components/DashBoard/SchoolPageComponents/SchoolPage.module.scss';
 
 const UpdateSchoolForm = () => {
   const { t } = useTranslation();

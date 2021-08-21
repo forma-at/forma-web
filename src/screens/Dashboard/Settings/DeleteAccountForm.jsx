@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as yup from 'yup';
 import { LockOutlined } from '@ant-design/icons';
-import { useDispatch, useSelector, userActions, schoolActions, teacherActions } from '../../../../store';
-import { Alert, Button, Form, Input } from '../../../../components';
-import api from '../../../../api';
-import { UserType } from '../../../../types/User';
-import styles from '../../../../components/DashBoard/SchoolPageComponents/SchoolPage.module.scss';
+import { useDispatch, useSelector, userActions, schoolActions, teacherActions } from '../../../store';
+import { Alert, Button, Form, Input } from '../../../components';
+import api from '../../../api';
+import { UserType } from '../../../types/User';
+import styles from '../../../components/DashBoard/SchoolPageComponents/SchoolPage.module.scss';
 
 const DeleteAccountForm = () => {
   const { t } = useTranslation();

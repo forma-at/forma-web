@@ -14,7 +14,7 @@ import { useDispatch, useSelector, teacherActions, userActions } from '../../../
 import Schedule from './Schedule';
 import Schools from './Schools';
 import Skills from './Skills';
-import Settings from './Settings';
+import Settings from '../Settings/Settings';
 import Setup from './Setup';
 import DropDown from '../../../components/DropDown';
 

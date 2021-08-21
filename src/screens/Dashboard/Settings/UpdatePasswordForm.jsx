@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as yup from 'yup';
 import { LockOutlined } from '@ant-design/icons';
-import { useDispatch, userActions, useSelector } from '../../../../store';
-import { Alert, Button, Form, Input } from '../../../../components';
-import api from '../../../../api';
-import styles from '../../../../components/DashBoard/SchoolPageComponents/SchoolPage.module.scss';
+import { useDispatch, userActions, useSelector } from '../../../store';
+import { Alert, Button, Form, Input } from '../../../components';
+import api from '../../../api';
+import styles from '../../../components/DashBoard/SchoolPageComponents/SchoolPage.module.scss';
 
 const UpdatePasswordForm = () => {
   const { t } = useTranslation();
@@ -31,7 +31,8 @@ const UpdatePasswordForm = () => {
     try {
       const response = await api.updateUserProfile(user.id, currentPassword, { password: newPassword });
       dispatch(userActions.update({ user: response.data.user }));
-      actions.setFieldValue('confirmPassword', '');
+      actions.setFieldValue('currentPassword', '');
+      actions.setFieldTouched('currentPassword', false);
       setAlert({ success: t('settings.success.updatePassword') });
     } catch (err) {
       if (err?.response?.status === 400) {

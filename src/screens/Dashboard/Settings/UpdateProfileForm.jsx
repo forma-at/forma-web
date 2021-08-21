@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as yup from 'yup';
 import { LockOutlined, UserOutlined, MailOutlined, PhoneOutlined } from '@ant-design/icons';
-import { useDispatch, userActions, useSelector } from '../../../../store';
-import { Alert, Button, Form, Input } from '../../../../components';
-import api from '../../../../api';
-import { isName, isPhone } from '../../../../utils/helpers';
-import styles from '../../../../components/DashBoard/SchoolPageComponents/SchoolPage.module.scss';
+import { useDispatch, userActions, useSelector } from '../../../store';
+import { Alert, Button, Form, Input } from '../../../components';
+import api from '../../../api';
+import { isName, isPhone } from '../../../utils/helpers';
+import styles from '../../../components/DashBoard/SchoolPageComponents/SchoolPage.module.scss';
 
 const UpdateProfileForm = () => {
   const { t } = useTranslation();
@@ -35,7 +35,8 @@ const UpdateProfileForm = () => {
       const update = { firstName, lastName, email, phone };
       const response = await api.updateUserProfile(user.id, currentPassword, update);
       dispatch(userActions.update({ user: response.data.user }));
-      actions.setFieldValue('confirmPassword', '');
+      actions.setFieldValue('currentPassword', '');
+      actions.setFieldTouched('currentPassword', false);
       setAlert({ success: t('settings.success.updateProfile') });
     } catch (err) {
       if (err?.response?.status === 400) {
