@@ -46,12 +46,13 @@ const Skills = () => {
           filterOption={filterFunction}
         >
           {mockSubjects.map((subject) => (
-            <Option value={subject}>{t(`subjects.${subject}`)}</Option>
+            <Option key={subject} value={subject}>{t(`subjects.${subject}`)}</Option>
           ))}
         </Select>
         <div className={styles.grid}>
           {subjects.map((subject) => (
             <SubjectItem
+              key={subject}
               title={t(`subjects.${subject}`)}
               color={subjectColors[subject]}
               onDelete={() => onDeleteSubject(subject)}
@@ -69,12 +70,13 @@ const Skills = () => {
             filterOption={filterFunction}
           >
             {mockLanguages.map((language) => (
-              <Option value={language}>{t(`languages.${language}`)}</Option>
+              <Option key={language} value={language}>{t(`languages.${language}`)}</Option>
             ))}
           </Select>
           <div className={styles.grid}>
             {languages.map((language) => (
               <SubjectItem
+                key={language}
                 title={t(`languages.${language}`)}
                 color={languageColors[language]}
                 onDelete={() => onDeleteLanguage(language)}

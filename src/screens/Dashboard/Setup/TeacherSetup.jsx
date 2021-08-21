@@ -40,7 +40,7 @@ const TeacherSetup = () => {
 
   const listOfAllSubjects = subjectsFull.map((subjectsList) => {
     return (
-      <Option value={subjectsList.id}>{t(`subjects.${subjectsList.id}`)}</Option>
+      <Option key={subjectsList.id} value={subjectsList.id}>{t(`subjects.${subjectsList.id}`)}</Option>
     );
   });
 
@@ -54,6 +54,7 @@ const TeacherSetup = () => {
   const listOfNewSubjects = subjects.map((subject) => {
     return (
       <SubjectItem
+        key={subject}
         title={t(`subjects.${subject}`)}
         color={getCurrentColorS(subject)}
         onDelete={() => setSubjects((prevState) => prevState.filter((s) => s !== subject))}
@@ -68,7 +69,7 @@ const TeacherSetup = () => {
 
   const listOfAllLangs = langsFull.map((langsList) => {
     return (
-      <Option value={langsList.id}>{t(`languages.${langsList.id}`)}</Option>
+      <Option key={langsList.id} value={langsList.id}>{t(`languages.${langsList.id}`)}</Option>
     );
   });
 
@@ -82,6 +83,7 @@ const TeacherSetup = () => {
   const listOfNewLangs = langs.map((lang) => {
     return (
       <SubjectItem
+        key={lang}
         title={t(`languages.${lang}`)}
         color={getCurrentColorL(lang)}
         onDelete={() => setSubjects((prevState) => prevState.filter((l) => l !== lang))}
