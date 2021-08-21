@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Select, Input } from 'antd';
+import { Select } from 'antd';
 import classes from '../../../scss/AuthBlock.module.scss';
 import mainScreenClasses from '../../../scss/MainScreen.module.scss';
 import flogo from '../../../assets/images/logomini.png';
@@ -11,7 +11,6 @@ import SubjectBlock from '../../../components/DashBoard/TeacherPageComponents/Su
 const Setup = () => {
   const { t } = useTranslation();
   const { Option } = Select;
-  const { TextArea } = Input;
   const dispatch = useDispatch();
   const subjectsFull = [
     { id: 'physics', color: '#D8DEFF' },

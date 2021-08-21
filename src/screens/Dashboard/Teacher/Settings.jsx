@@ -1,10 +1,8 @@
 import React from 'react';
-import { useTranslation } from 'react-i18next';
 import TeacherSettings from '../../../components/DashBoard/TeacherPageComponents/TeacherSettings';
 import { useSelector } from '../../../store';
 
 const Settings = () => {
-  const { t } = useTranslation();
   const { user } = useSelector((state) => state.user);
 
   return (

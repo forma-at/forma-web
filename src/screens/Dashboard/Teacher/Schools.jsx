@@ -1,10 +1,8 @@
 import React from 'react';
-import { useTranslation } from 'react-i18next';
 import SchoolSearchContainer from '../../../components/DashBoard/TeacherPageComponents/SchoolSearchContainer';
 import SchoolDetails from '../../../components/DashBoard/TeacherPageComponents/SchoolDetails';
 
 const Schools = () => {
-  const { t } = useTranslation();
 
   return (
     <div>

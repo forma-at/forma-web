@@ -1,11 +1,9 @@
 import React from 'react';
-import { useTranslation } from 'react-i18next';
 import TeacherApproved from '../../../components/DashBoard/SchoolPageComponents/TeacherApproved';
 import TeacherContainer from '../../../components/DashBoard/SchoolPageComponents/TeacherContainer';
 import TeacherForApprove from '../../../components/DashBoard/SchoolPageComponents/TeacherForApprove';
 
 const Teachers = () => {
-  const { t } = useTranslation();
 
   return (
     <div>
