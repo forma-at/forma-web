@@ -15,7 +15,7 @@ const Settings = () => {
 
   return (
     <div className={styles.settingsContainer}>
-      <div className={styles.pageTitle}>{t('settings.title')}</div>
+      <h1 className={styles.pageTitle}>{t('settings.title')}</h1>
       <Divider className={styles.Divider} />
       <div className={styles.verticalFormBlock}>
         <UpdateProfileForm />

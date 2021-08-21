@@ -11,7 +11,7 @@ import classes from '../../../scss/App.module.scss';
 import mainScreenClasses from '../../../scss/MainScreen.module.scss';
 import flogo from '../../../assets/images/logomini.png';
 import { useDispatch, useSelector, teacherActions, userActions } from '../../../store';
-import Schedule from './Schedule';
+import Schedule from '../Schedule/Schedule';
 import Schools from './Schools';
 import Skills from './Skills';
 import Settings from '../Settings/Settings';
@@ -20,10 +20,10 @@ import DropDown from '../../../components/DropDown';
 
 const Teacher = () => {
   const { t } = useTranslation();
-  const { Header, Sider } = Layout;
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.user);
   const { isSetupFinished } = useSelector((state) => state.teacher);
+  const { Header, Sider } = Layout;
 
   const logout = () => {
     dispatch(userActions.reset());
