@@ -14,15 +14,15 @@ const Signin = () => {
   const dispatch = useDispatch();
   const [alert, setAlert] = useState({});
 
-  const initialValues = { email: '', password: '', rememberMe: true };
+  const signinInitialValues = { email: '', password: '', rememberMe: true };
 
-  const validationSchema = yup.object({
-    email: yup.string().required(t('auth.required.email')),
-    password: yup.string().required(t('auth.required.password')),
+  const signinValidationSchema = yup.object({
+    email: yup.string().required(t('form.email.required')),
+    password: yup.string().required(t('form.password.required')),
     rememberMe: yup.boolean(),
   });
 
-  const onSubmit = async ({ email, password, rememberMe }) => {
+  const signinOnSubmit = async ({ email, password, rememberMe }) => {
     try {
       const response = await api.authenticate(email, password);
       const { token } = response.data;
@@ -40,24 +40,29 @@ const Signin = () => {
     <AuthBlock>
       <div className={classes.authElementsBlock}>
         <h1 className={classes.primaryText}>{t('auth.signin')}</h1>
-        <Form name="signin" initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
+        <Form
+          name="signin"
+          initialValues={signinInitialValues}
+          validationSchema={signinValidationSchema}
+          onSubmit={signinOnSubmit}
+        >
           <Alert error={alert.error} showIcon />
           <Input
             name="email"
-            placeholder={t('auth.field.email')}
+            placeholder={t('form.email.field')}
             autoComplete="email"
             prefix={<UserOutlined className="site-form-item-icon" />}
           />
           <Input
             name="password"
             type="password"
-            placeholder={t('auth.field.password')}
+            placeholder={t('form.password.field')}
             autoComplete="current-password"
             prefix={<LockOutlined className="site-form-item-icon" />}
           />
           <Checkbox
             name="rememberMe"
-            title={t('auth.field.rememberMe')}
+            title={t('auth.rememberMe')}
             className={classes.secondaryTextAuth}
           />
           <Button type="primary" title={t('auth.signin')} />

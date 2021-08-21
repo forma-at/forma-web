@@ -12,16 +12,16 @@ const PasswordForgot = () => {
   const { t } = useTranslation();
   const [alert, setAlert] = useState({});
 
-  const initialValues = { email: '' };
+  const passwordForgotInitialValues = { email: '' };
 
-  const validationSchema = yup.object({
-    email: yup.string().email(t('auth.error.invalidEmail')).required(t('auth.required.email')),
+  const passwordForgotValidationSchema = yup.object({
+    email: yup.string().email(t('form.email.invalid')).required(t('form.email.required')),
   });
 
-  const onSubmit = async ({ email }) => {
+  const passwordForgotOnSubmit = async ({ email }) => {
     try {
       await api.forgotPassword(email);
-      setAlert({ success: t('auth.success.resetLinkSent') });
+      setAlert({ success: t('auth.success.forgotPassword') });
     } catch (err) {
       setAlert({ error: t('general.error.unexpected') });
     }
@@ -31,11 +31,16 @@ const PasswordForgot = () => {
     <AuthBlock>
       <div className={classes.authElementsBlock}>
         <h1 className={classes.primaryText}>{t('auth.forgotPassword')}</h1>
-        <Form name="forgotPwd" initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
+        <Form
+          name="passwordForgot"
+          initialValues={passwordForgotInitialValues}
+          validationSchema={passwordForgotValidationSchema}
+          onSubmit={passwordForgotOnSubmit}
+        >
           <Alert error={alert.error} success={alert.success} showIcon />
           <Input
             name="email"
-            placeholder={t('auth.field.email')}
+            placeholder={t('form.email.field')}
             autoComplete="email"
             prefix={<UserOutlined className="site-form-item-icon" />}
           />

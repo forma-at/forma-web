@@ -14,26 +14,26 @@ const PasswordReset = () => {
   const location = useLocation();
   const [alert, setAlert] = useState({});
 
-  const initialValues = { password: '', confirm: '' };
+  const passwordResetInitialValues = { password: '', confirm: '' };
 
-  const validationSchema = yup.object({
-    password: yup.string().required(t('auth.required.password')),
-    confirm: yup.string().test('passwords-match', t('auth.error.passwordMismatch'), (value, context) => (
+  const passwordResetValidationSchema = yup.object({
+    newPassword: yup.string().required(t('form.password.required')),
+    confirmPassword: yup.string().test('passwords-match', t('form.confirmPassword.mismatch'), (value, context) => (
       value === context.parent.password
     )),
   });
 
-  const onSubmit = async ({ password }) => {
+  const passwordResetOnSubmit = async ({ newPassword }) => {
     try {
       const { userId, code } = queryString.parse(location.search);
       if (!userId || !code) return setAlert({ error: t('auth.error.resetCodeInvalid') });
-      await api.resetPassword(userId, code, password);
+      await api.resetPassword(userId, code, newPassword);
       setAlert({ success: t('auth.success.resetPassword') });
     } catch (err) {
       if (err?.response?.status === 404) {
         setAlert({ error: t('auth.error.resetCodeInvalid') });
       } else if (err?.response?.status === 400) {
-        setAlert({ error: t('auth.error.passwordWeak') });
+        setAlert({ error: t('form.newPassword.tooWeak') });
       } else {
         setAlert({ error: t('general.error.unexpected') });
       }
@@ -45,19 +45,24 @@ const PasswordReset = () => {
       <div className={classes.authElementsBlock}>
         <h1 className={classes.primaryText}>{t('auth.resetPassword')}</h1>
         <p className={classes.alertSecondary}>{t('auth.resetPasswordInfo')}</p>
-        <Form name="resetPwd" initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
+        <Form
+          name="passwordReset"
+          initialValues={passwordResetInitialValues}
+          validationSchema={passwordResetValidationSchema}
+          onSubmit={passwordResetOnSubmit}
+        >
           <Alert error={alert.error} success={alert.success} showIcon />
           <Input
-            name="password"
+            name="newPassword"
             type="password"
-            placeholder={t('auth.field.newPassword')}
+            placeholder={t('form.newPassword.field')}
             autoComplete="new-password"
             prefix={<LockOutlined className="site-form-item-icon" />}
           />
           <Input
-            name="confirm"
+            name="confirmPassword"
             type="password"
-            placeholder={t('auth.field.confirmPassword')}
+            placeholder={t('form.confirmPassword.field')}
             autoComplete="new-password"
             prefix={<LockOutlined className="site-form-item-icon" />}
           />
