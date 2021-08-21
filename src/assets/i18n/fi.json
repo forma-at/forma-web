@@ -44,8 +44,6 @@
     "school.schedule": "Lukujärjestys",
     "school.teachers": "Opettajat",
     "teacher.schedule": "Lukujärjestys",
-    "teacher.skills": "Minun Taidot",
-    "teacher.langs": "Minun Kielet",
     "teacher.schools": "Koulut",
     "account.school": "Koulun Käyttäjä",
     "account.teacher": "Opettajan Käyttäjä"
@@ -158,6 +156,11 @@
     "title": "Koulut",
     "searchTitle": "Löydä koulusi ja liity",
     "search": "Hae"
+  },
+  "skills": {
+    "title": "Osaaminen",
+    "subjects": "Minun taidot",
+    "languages": "Minun kielet"
   },
   "settings": {
     "title": "Settings",

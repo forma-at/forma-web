@@ -1,11 +1,11 @@
+import React from 'react';
 import { Button } from 'antd';
 import { CloseOutlined } from '@ant-design/icons';
 import styles from '../../../scss/TeacherPage.module.scss';
 
-const SubjectBlock = ({ title, blockColor, onDelete }) => {
-
+const SubjectItem = ({ title, color, onDelete }) => {
   return (
-    <div className={styles.SubjectBlock} style={{ backgroundColor: blockColor }}>
+    <div className={styles.SubjectBlock} style={{ backgroundColor: color }}>
       {title}
       <Button
         className={styles.deleteButton}
@@ -19,4 +19,4 @@ const SubjectBlock = ({ title, blockColor, onDelete }) => {
   );
 };
 
-export default SubjectBlock;
+export default SubjectItem;

@@ -44,8 +44,6 @@
     "school.schedule": "Schedule",
     "school.teachers": "Teachers",
     "teacher.schedule": "Schedule",
-    "teacher.skills": "My Skills",
-    "teacher.langs": "My Languages",
     "teacher.schools": "My Schools",
     "account.school": "School account",
     "account.teacher": "Teacher account"
@@ -158,6 +156,11 @@
     "title": "Schools",
     "searchTitle": "Search schools to join",
     "search": "Search"
+  },
+  "skills": {
+    "title": "Skills",
+    "subjects": "My subjects",
+    "languages": "My languages"
   },
   "settings": {
     "title": "Settings",

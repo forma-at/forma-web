@@ -6,7 +6,7 @@ import mainScreenClasses from '../../../scss/MainScreen.module.scss';
 import flogo from '../../../assets/images/logomini.png';
 import { Button, Form } from '../../../components';
 import { useDispatch, schoolActions, userActions } from '../../../store';
-import SubjectBlock from '../../../components/DashBoard/TeacherPageComponents/SubjectBlock';
+import SubjectItem from '../Skills/SubjectItem';
 
 const Setup = () => {
   const { t } = useTranslation();
@@ -53,9 +53,9 @@ const Setup = () => {
 
   const listOfNewSubjects = subjects.map((subject) => {
     return (
-      <SubjectBlock
+      <SubjectItem
         title={t(`subjects.${subject}`)}
-        blockColor={getCurrentColorS(subject)}
+        color={getCurrentColorS(subject)}
         onDelete={() => setSubjects((prevState) => prevState.filter((s) => s !== subject))}
       />
     );
@@ -81,9 +81,9 @@ const Setup = () => {
 
   const listOfNewLangs = langs.map((lang) => {
     return (
-      <SubjectBlock
+      <SubjectItem
         title={t(`langs.${lang}`)}
-        blockColor={getCurrentColorL(lang)}
+        color={getCurrentColorL(lang)}
         onDelete={() => setSubjects((prevState) => prevState.filter((l) => l !== lang))}
       />
     );
