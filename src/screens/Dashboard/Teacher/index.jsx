@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Layout, Menu } from 'antd';
+import { Layout } from 'antd';
 import { BrowserRouter, Redirect, Route, Switch, Link } from 'react-router-dom';
 import {
   TableOutlined,
@@ -47,28 +47,28 @@ const Teacher = () => {
                     {t('dashboard.account.teacher')}
                   </div>
                 </div>
-                <Menu defaultSelectedKeys={['1']} mode="inline" className={mainScreenClasses.menuGroup}>
+                <nav className={mainScreenClasses.menuGroup}>
                   <Link to="/schedule" className={mainScreenClasses.menuItem}>
                     <TableOutlined className={mainScreenClasses.smallIcon} />
                     {t('dashboard.teacher.schedule')}
                   </Link>
-                  <Link to="/skills" className={mainScreenClasses.menuItem} key="9">
+                  <Link to="/skills" className={mainScreenClasses.menuItem}>
                     <SettingOutlined className={mainScreenClasses.smallIcon} />
                     {t('dashboard.teacher.skills')}
                   </Link>
-                  <Link to="/schools" className={mainScreenClasses.menuItem} key="9">
+                  <Link to="/schools" className={mainScreenClasses.menuItem}>
                     <SettingOutlined className={mainScreenClasses.smallIcon} />
                     {t('dashboard.teacher.schools')}
                   </Link>
-                  <Link to="/settings" className={mainScreenClasses.menuItem} key="9">
+                  <Link to="/settings" className={mainScreenClasses.menuItem}>
                     <SettingOutlined className={mainScreenClasses.smallIcon} />
                     {t('dashboard.settings')}
                   </Link>
-                  <div className={mainScreenClasses.menuItem} key="4" onClick={logout}>
+                  <div className={mainScreenClasses.menuItem} onClick={logout}>
                     <LogoutOutlined className={mainScreenClasses.smallIcon} />
                     {t('dashboard.logout')}
                   </div>
-                </Menu>
+                </nav>
               </div>
             </Sider>
             <Layout className={mainScreenClasses.MainContent}>

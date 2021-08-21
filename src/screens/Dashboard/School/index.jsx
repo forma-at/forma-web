@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { BrowserRouter, Redirect, Route, Switch, Link } from 'react-router-dom';
-import { Layout, Menu } from 'antd';
+import { Layout } from 'antd';
 import { TeamOutlined,
   TableOutlined,
   SettingOutlined,
@@ -46,24 +46,24 @@ const School = () => {
                     {t('dashboard.account.school')}
                   </div>
                 </div>
-                <Menu defaultSelectedKeys={['1']} mode="inline" className={mainScreenClasses.menuGroup}>
+                <nav className={mainScreenClasses.menuGroup}>
                   <Link to="/schedule" className={mainScreenClasses.menuItem}>
                     <TableOutlined className={mainScreenClasses.smallIcon} />
                     {t('dashboard.school.schedule')}
                   </Link>
-                  <Link to="/teachers" className={mainScreenClasses.menuItem} key="9">
+                  <Link to="/teachers" className={mainScreenClasses.menuItem}>
                     <TeamOutlined className={mainScreenClasses.smallIcon} />
                     {t('dashboard.school.teachers')}
                   </Link>
-                  <Link to="/settings" className={mainScreenClasses.menuItem} key="9">
+                  <Link to="/settings" className={mainScreenClasses.menuItem}>
                     <SettingOutlined className={mainScreenClasses.smallIcon} />
                     {t('dashboard.settings')}
                   </Link>
-                  <div className={mainScreenClasses.menuItem} key="4" onClick={logout}>
+                  <div className={mainScreenClasses.menuItem} onClick={logout}>
                     <LogoutOutlined className={mainScreenClasses.smallIcon} />
                     {t('dashboard.logout')}
                   </div>
-                </Menu>
+                </nav>
               </div>
             </Sider>
             <Layout className={mainScreenClasses.MainContent}>
