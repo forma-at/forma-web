@@ -90,7 +90,7 @@ const Skills = ({ children }) => {
         <Select
           showSearch
           style={{ width: 200, margin: 25 }}
-          placeholder={t('auth.field.subjects')}
+          placeholder={t('form.teacher.subjects.field')}
           optionFilterProp="children"
           onChange={onChangeSubjects}
           filterOption={(input, option) => option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0}
@@ -105,7 +105,7 @@ const Skills = ({ children }) => {
           <Select
             showSearch
             style={{ width: 200, margin: 25 }}
-            placeholder={t('auth.field.langs')}
+            placeholder={t('form.teacher.languages.field')}
             optionFilterProp="children"
             onChange={onChangeLangs}
             filterOption={(input, option) => option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0}

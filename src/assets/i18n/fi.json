@@ -5,50 +5,28 @@
     "lang": "Kieli",
     "fi": "Suomi",
     "en": "English",
+    "school": "Koulu",
+    "teacher": "Opettaja",
     "greetings": "Tervetuloa Forman nettisivulle",
     "back": "Takaisin",
     "error.unexpected": "Odottamaton virhe on tapahtunut",
-    "phonenumber": "Puhelin Numero",
+    "phonenumber": "",
     "cancel": "Kumoa",
     "updateButton": "Päivitä"
   },
   "auth": {
     "signin": "Kirjaudu",
     "signup": "Rekisteröidy",
+    "rememberMe": "Muista minut",
+    "createAccount": "Luo uusi tili",
     "forgotPassword": "Unohditko salanasi",
     "resetPassword": "Vaihda salasanasi",
-    "createAccount": "Luo Uusi Tili",
     "forgotPasswordInfo": "Lähetämme sinulle linkin sähköpostitse. Napsauttamalla linkkiä voit luoda uuden salasanan.",
     "resetPasswordInfo": "Hienoa! Nyt voit luoda uuden salasanasi!",
-    "teachersignup": "Täytä opettajan tarvittavat tiedot",
-    "schoolsignup": "Täytä koulun tarvittavat tiedot",
-    "field.email": "Sähköposti",
-    "field.firstName": "Etunimi",
-    "field.description": "Koulun kuvaus, kuten korvauskäytäntö",
-    "field.lastName": "Sukunimi",
-    "field.password": "Salasana",
-    "field.currPassword": "Nykyinen Salasanasi",
-    "field.newPassword": "Uusi salasanasi",
-    "field.confirmPassword": "Syötä uusiksi",
-    "field.rememberMe": "Muista minut",
-    "field.teacher": "Opettaja",
-    "field.school": "Koulu",
-    "field.subjects": "Valitse omat aineet",
-    "field.langs": "Valitse omat kielet",
-    "required.email": "Sähköposti vaaditaan",
-    "required.firstName": "Etunimi vaaditaan",
-    "required.lastName": "Sukunimi Vaaditaan",
-    "required.password": "Salasana vaaditaan",
-    "required.type": "Tilityyppi vaaditaan",
-    "error.passwordMismatch": "Salasanojen on vastattava toisiaan",
     "error.signinFailed": "Sähköposti tai salasana on virheellinen.",
-    "error.invalidEmail": "Virheellinen sähköposti",
-    "error.emailInUse": "Sähköposti on jo käytössä",
-    "error.passwordWeak": "Heikko Salasana",
     "error.signupFailed": "Tilisi luominen epäonnistui.",
     "error.resetCodeInvalid": "Palautuskoodi on virheellinen tai vanhentunut.",
-    "error.name": "Nimessä voi käyttää kirjamia ja (. - ') ",
-    "success.resetLinkSent": "Olemme lähettäneet sinulle sähköpostin sisältävän palautuslinkin!",
+    "success.forgotPassword": "Olemme lähettäneet sinulle sähköpostin sisältävän palautuslinkin!",
     "success.resetPassword": "Olemme vaihtaneet salasanasi!"
   },
   "dashboard": {
@@ -72,7 +50,10 @@
     "schoolSearch": "Löydä koulusi ja liity",
     "schoolName": "Koulun nimi",
     "schoolAddress": "Koulun osoite",
+    "schoolDescription": "Koulun kuvaus, kuten korvauskäytäntö",
     "updateSchool": "Päivitä koulun tiedot",
+    "schoolsignup": "Täytä koulun tarvittavat tiedot",
+    "teachersignup": "Täytä opettajan tarvittavat tiedot",
     "school.schedule": "Lukujärjestys",
     "school.teachers": "Opettajat",
     "teacher.schedule": "Lukujärjestys",
@@ -97,6 +78,105 @@
     "teachers.current": "Työskentelevät opettajat",
     "teachers.pending": "Odottavat pyynnöt",
     "teachers.remove": "Poista"
+  },
+  "form": {
+    "firstName": {
+      "field": "Etunimi",
+      "required": "Etunimi vaaditaan.",
+      "invalid": "TODO"
+    },
+    "lastName": {
+      "field": "Sukunimi",
+      "required": "Sukunimi vaaditaan.",
+      "invalid": "TODO"
+    },
+    "email": {
+      "field": "Sähköposti",
+      "required": "Sähköposti vaaditaan.",
+      "invalid": "Virheellinen sähköposti.",
+      "inUse": "Sähköposti on jo käytössä."
+    },
+    "phone": {
+      "field": "Puhelin numero",
+      "invalid": "TODO"
+    },
+    "password": {
+      "field": "Salasana",
+      "required": "Salasana vaaditaan."
+    },
+    "newPassword": {
+      "field": "Uusi salasanasi",
+      "required": "Uusi salasanasi vaaditaan.",
+      "tooWeak": "Heikko salasana."
+    },
+    "confirmPassword": {
+      "field": "Syötä uusiksi",
+      "mismatch": "Salasanojen on vastattava toisiaan."
+    },
+    "currentPassword": {
+      "field": "Nykyinen salasanasi",
+      "required": "Nykyinen salasanasi vaaditaan.",
+      "incorrect": "Salasana on virheellinen."
+    },
+    "type": {
+      "field": "Tilityyppi",
+      "required": "Tilityyppi vaaditaan."
+    },
+    "school": {
+      "name": {
+        "field": "Koulun nimi",
+        "required": "Koulun nimi vaaditaan."
+      },
+      "street": {
+        "field": "Koulun katu",
+        "required": "Koulun katu vaaditaan."
+      },
+      "zip": {
+        "field": "Koulun postinumero",
+        "required": "Koulun postinumero vaaditaan."
+      },
+      "city": {
+        "field": "Koulun kaupunki",
+        "required": "Koulun kaupunki vaaditaan."
+      },
+      "state": {
+        "field": "TODO",
+        "required": "TODO"
+      },
+      "country": {
+        "field": "Koulun maa",
+        "required": "Koulun maa vaaditaan."
+      },
+      "description": {
+        "field": "Kuvaus"
+      }
+    },
+    "teacher": {
+      "subjects": {
+        "field": "Valitse omat aineet"
+      },
+      "languages": {
+        "field": "Valitse omat kielet"
+      }
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "button.updateProfile": "TODO",
+    "button.updatePassword": "TODO",
+    "button.updateSchool": "TODO",
+    "button.updateTeacher": "TODO",
+    "button.deleteAccount": "TODO",
+    "error.updateProfile": "TODO",
+    "error.updatePassword": "TODO",
+    "error.updateSchool": "TODO",
+    "error.updateTeacher": "TODO",
+    "error.deleteAccount": "TODO",
+    "success.updateProfile": "TODO",
+    "success.updatePassword": "TODO",
+    "success.updateSchool": "TODO",
+    "success.updateTeacher": "TODO",
+    "success.deleteAccount": "TODO"
   },
   "subjects": {
     "math": "Matematiika",

@@ -5,50 +5,28 @@
     "lang": "Language",
     "fi": "Suomi",
     "en": "English",
+    "school": "School",
+    "teacher": "Teacher",
     "greetings": "Welcome to Forma website",
     "back": "Go back",
-    "error.unexpected": "An unexpected error has occured.",
-    "phonenumber": "Phone Number",
+    "continue": "Continue",
     "cancel": "Cancel",
-    "updateButton": "Update"
+    "updateButton": "Update",
+    "error.unexpected": "An unexpected error has occured."
   },
   "auth": {
-    "signin": "Sign In",
-    "signup": "Sign Up",
+    "signin": "Sign in",
+    "signup": "Sign up",
+    "rememberMe": "Remember me",
+    "createAccount": "Create a new account",
     "forgotPassword": "Forgot password",
     "resetPassword": "Reset password",
-    "createAccount": "Create a new account",
     "forgotPasswordInfo": "We will send you an email with the link to create your new password.",
     "resetPasswordInfo": "Great! Now you can create your new password.",
-    "teachersignup": "Fill required details for Teacher",
-    "schoolsignup": "Fill required details for School",
-    "field.email": "Email",
-    "field.firstName": "First name",
-    "field.description": "The description of the school, such as the substitution policy",
-    "field.lastName": "Last name",
-    "field.password": "Password",
-    "field.currPassword": "Current Password",
-    "field.newPassword": "New password",
-    "field.confirmPassword": "Confirm password",
-    "field.rememberMe": "Remember me",
-    "field.teacher": "Teacher",
-    "field.school": "School",
-    "field.subjects": "Choose your subjects",
-    "field.langs": "Choose your languages",
-    "required.email": "The email is required.",
-    "required.firstName": "The first name is required.",
-    "required.lastName": "The last name is required.",
-    "required.password": "The password is required.",
-    "required.type": "The account type is required.",
-    "error.passwordMismatch": "The passwords must match.",
     "error.signinFailed": "The email or password is invalid.",
-    "error.invalidEmail": "The email is invalid.",
-    "error.emailInUse": "This email is already in use.",
-    "error.passwordWeak": "The password is too weak.",
     "error.signupFailed": "Failed to create your account.",
     "error.resetCodeInvalid": "The reset code is invalid or expired.",
-    "error.name": "Name can include letters and (. - ') ",
-    "success.resetLinkSent": "We have sent you an email with the reset link!",
+    "success.forgotPassword": "We have sent you an email with the reset link!",
     "success.resetPassword": "We have reset your password!"
   },
   "dashboard": {
@@ -72,7 +50,10 @@
     "schoolSearch": "Search schools to join",
     "schoolName": "School's name",
     "schoolAddress": "School's address",
+    "schoolDescription": "The description of the school, such as the substitution policy",
     "updateSchool": "Update school details",
+    "schoolsignup": "Fill required details for school",
+    "teachersignup": "Fill required details for teacher",
     "school.schedule": "Schedule",
     "school.teachers": "Teachers",
     "teacher.schedule": "Schedule",
@@ -97,7 +78,105 @@
     "teachers.current": "Currently working teachers",
     "teachers.pending": "Pending requests",
     "teachers.remove": "Remove"
-
+  },
+  "form": {
+    "firstName": {
+      "field": "First name",
+      "required": "The first name is required.",
+      "invalid": "The first name is invalid (allowed: a-z . - ')."
+    },
+    "lastName": {
+      "field": "Last name",
+      "required": "The last name is required.",
+      "invalid": "The last name is invalid (allowed: a-z . - ')."
+    },
+    "email": {
+      "field": "Email address",
+      "required": "The email address is required.",
+      "invalid": "The email address is invalid.",
+      "inUse": "The email address is already in use."
+    },
+    "phone": {
+      "field": "Phone number",
+      "invalid": "The phone number is invalid (format +358505550642)."
+    },
+    "password": {
+      "field": "Password",
+      "required": "The password is required."
+    },
+    "newPassword": {
+      "field": "New password",
+      "required": "The new password is required.",
+      "tooWeak": "The new password is too weak."
+    },
+    "confirmPassword": {
+      "field": "Confirm password",
+      "mismatch": "The passwords must match."
+    },
+    "currentPassword": {
+      "field": "Current password",
+      "required": "The current pasword is required.",
+      "incorrect": "The password is incorrect."
+    },
+    "type": {
+      "field": "Account type",
+      "required": "The account type is required."
+    },
+    "school": {
+      "name": {
+        "field": "Name",
+        "required": "The school's name is required."
+      },
+      "street": {
+        "field": "Street",
+        "required": "The school's street is required."
+      },
+      "zip": {
+        "field": "Postal code",
+        "required": "The school's postal code is required."
+      },
+      "city": {
+        "field": "City",
+        "required": "The school's city is required."
+      },
+      "state": {
+        "field": "State",
+        "required": "The school's state is required."
+      },
+      "country": {
+        "field": "Country",
+        "required": "The school's country is required."
+      },
+      "description": {
+        "field": "Description"
+      }
+    },
+    "teacher": {
+      "subjects": {
+        "field": "Choose subjects"
+      },
+      "languages": {
+        "field": "Choose languages"
+      }
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "button.updateProfile": "Update profile",
+    "button.updatePassword": "Update password",
+    "button.updateSchool": "Update school",
+    "button.updateTeacher": "Update teacher",
+    "button.deleteAccount": "Delete account",
+    "error.updateProfile": "Failed to update your profile.",
+    "error.updatePassword": "Failed to update your password.",
+    "error.updateSchool": "Failed to update school details.",
+    "error.updateTeacher": "Failed to update teacher details.",
+    "error.deleteAccount": "Failed to delete account.",
+    "success.updateProfile": "Profile updated successfully!",
+    "success.updatePassword": "Password changed successfully!",
+    "success.updateSchool": "School details updated successfully!",
+    "success.updateTeacher": "Teacher details updated successfully!",
+    "success.deleteAccount": "Account deleted successfully!"
   },
   "subjects": {
     "math": "Mathematics",

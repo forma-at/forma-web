@@ -61,7 +61,7 @@ const NewClass = () => {
           <div className={classes.textSecondary}>
             {t('dashboard.newClass.description')}
           </div>
-          <TextArea className={classes.textField} placeholder={t('auth.field.description')} />
+          <TextArea className={classes.textField} placeholder={t('dashboard.schoolDescription')} />
           <Form><Button type="primary" title="Create a New Class" /></Form>
         </div>
       </div>

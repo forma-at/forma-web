@@ -24,7 +24,7 @@ const Setup = () => {
         <div className={classes.authElementsBlock}>
           <div>
             <img className={mainScreenClasses.f_mini_logo} src={flogo} alt="Forma Logo" />
-            <p className={classes.primaryText}>{t('auth.schoolsignup')}</p>{' '}
+            <p className={classes.primaryText}>{t('dashboard.schoolsignup')}</p>{' '}
           </div>
           <div>
             <Form>
@@ -38,11 +38,11 @@ const Setup = () => {
                   <Option value="ESPOO">Espoo</Option>
                   <Option value="VANTAA">Vantaa</Option>
                 </Select>
-                <Input style={{ margin: '20px', width: '100%' }} placeholder={t('general.phonenumber')} />
-                <TextArea rows={18} style={{ margin: '20px' }} placeholder={t('auth.field.description')} />
+                <Input style={{ margin: '20px', width: '100%' }} placeholder={t('form.phone.field')} />
+                <TextArea rows={18} style={{ margin: '20px' }} placeholder={t('dashboard.schoolDescription')} />
               </div>
               <div>
-                <Button type="primary" title={t('auth.signup')} />
+                <Button type="primary" title={t('general.continue')} />
                 <Button type="ghost" title={t('general.cancel')} onClick={logout} />
               </div>
             </Form>

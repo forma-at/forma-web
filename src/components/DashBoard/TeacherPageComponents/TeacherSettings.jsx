@@ -56,7 +56,7 @@ const TeacherSettings = ({ firstName, lastName, currentEmail, props }) => {
               <Input
                 name="old password"
                 type="password"
-                placeholder={t('auth.field.currPassword')}
+                placeholder={t('form.currentPassword.field')}
                 autoComplete="new-password"
                 prefix={<LockOutlined className="site-form-item-icon" />}
               />
@@ -65,7 +65,7 @@ const TeacherSettings = ({ firstName, lastName, currentEmail, props }) => {
               <Input
                 name="new password"
                 type="password"
-                placeholder={t('auth.field.password')}
+                placeholder={t('form.newPassword.field')}
                 autoComplete="new-password"
                 prefix={<LockOutlined className="site-form-item-icon" />}
               />
@@ -74,7 +74,7 @@ const TeacherSettings = ({ firstName, lastName, currentEmail, props }) => {
               <Input
                 name="confirm"
                 type="password"
-                placeholder={t('auth.field.confirmPassword')}
+                placeholder={t('form.confirmPassword.field')}
                 autoComplete="new-password"
                 prefix={<LockOutlined className="site-form-item-icon" />}
               />

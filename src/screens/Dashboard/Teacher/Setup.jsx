@@ -102,13 +102,13 @@ const Setup = () => {
         <div className={classes.authElementsBlock}>
           <div>
             <img className={mainScreenClasses.f_mini_logo} src={flogo} alt="Forma Logo" />
-            <p className={classes.primaryText}>{t('auth.teachersignup')} </p>{' '}
+            <p className={classes.primaryText}>{t('dashboard.teachersignup')} </p>{' '}
           </div>
           <Form>
             <Select
               showSearch
               style={{ width: 200, margin: 25 }}
-              placeholder={t('auth.field.subjects')}
+              placeholder={t('form.teacher.subjects.field')}
               optionFilterProp="children"
               onChange={onChangeSubjects}
               filterOption={(input, option) => option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0}
@@ -121,7 +121,7 @@ const Setup = () => {
             <Select
               showSearch
               style={{ width: 200, margin: 25 }}
-              placeholder={t('auth.field.langs')}
+              placeholder={t('form.teacher.languages.field')}
               optionFilterProp="children"
               onChange={onChangeLangs}
               filterOption={(input, option) => option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0}
@@ -131,7 +131,7 @@ const Setup = () => {
             <div className={classes.grid}>
               {listOfNewLangs}
             </div>
-            <Button type="primary" title={t('auth.signup')} />
+            <Button type="primary" title={t('general.continue')} />
             <Button type="ghost" title={t('general.cancel')} onClick={logout} />
           </Form>
         </div>
