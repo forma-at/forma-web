@@ -53,6 +53,7 @@ const UpdatePasswordForm = () => {
       onSubmit={updatePasswordOnSubmit}
       className={styles.inputForm}
     >
+      <h3>{t('settings.updatePassword')}</h3>
       <Alert error={alert.error} success={alert.success} showIcon />
       <Input
         name="newPassword"
@@ -75,7 +76,7 @@ const UpdatePasswordForm = () => {
         autoComplete="current-password"
         prefix={<LockOutlined className="site-form-item-icon" />}
       />
-      <Button type="primary" title={t('settings.button.updatePassword')} />
+      <Button type="primary" title={t('settings.updatePassword')} />
     </Form>
   );
 };

@@ -55,6 +55,7 @@ const UpdateSchoolForm = () => {
       onSubmit={updateSchoolOnSubmit}
       className={styles.inputForm}
     >
+      <h3>{t('settings.updateSchool')}</h3>
       <Alert error={alert.error} success={alert.success} showIcon />
       <Input
         name="name"
@@ -80,7 +81,7 @@ const UpdateSchoolForm = () => {
         name="description"
         placeholder={t('form.school.description.field')}
       />
-      <Button type="primary" title={t('settings.button.updateSchool')} />
+      <Button type="primary" title={t('settings.updateSchool')} />
     </Form>
   );
 };

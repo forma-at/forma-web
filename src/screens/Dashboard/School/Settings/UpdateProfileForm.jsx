@@ -57,6 +57,7 @@ const UpdateProfileForm = () => {
       onSubmit={updateProfileOnSubmit}
       className={styles.inputForm}
     >
+      <h3>{t('settings.updateProfile')}</h3>
       <Alert error={alert.error} success={alert.success} showIcon />
       <Input
         name="firstName"
@@ -89,7 +90,7 @@ const UpdateProfileForm = () => {
         autoComplete="current-password"
         prefix={<LockOutlined className="site-form-item-icon" />}
       />
-      <Button type="primary" title={t('settings.button.updateProfile')} />
+      <Button type="primary" title={t('settings.updateProfile')} />
     </Form>
   );
 };

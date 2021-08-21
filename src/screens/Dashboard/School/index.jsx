@@ -13,7 +13,7 @@ import { useDispatch, useSelector, schoolActions, userActions } from '../../../s
 import flogo from '../../../assets/images/logomini.png';
 import Schedule from './Schedule';
 import Teachers from './Teachers';
-import Settings from './Settings';
+import Settings from './Settings/Settings';
 import Setup from './Setup';
 import DropDown from '../../../components/DropDown';
 

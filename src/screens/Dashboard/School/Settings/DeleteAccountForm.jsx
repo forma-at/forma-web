@@ -46,6 +46,7 @@ const DeleteAccountForm = () => {
       onSubmit={deleteAccountOnSubmit}
       className={styles.inputForm}
     >
+      <h3>{t('settings.deleteAccount')}</h3>
       <Alert error={alert.error} success={alert.success} showIcon />
       <Input
         name="currentPassword"
@@ -54,7 +55,7 @@ const DeleteAccountForm = () => {
         autoComplete="current-password"
         prefix={<LockOutlined className="site-form-item-icon" />}
       />
-      <Button type="primary" title={t('settings.button.deleteAccount')} />
+      <Button type="danger" title={t('settings.deleteAccount')} />
     </Form>
   );
 };
