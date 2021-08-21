@@ -32,6 +32,24 @@
   }
 }
 
+.mainblockWhite {
+  display: flex;
+  width: 688px;
+  background: #ffffff;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  border-radius: 30px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.authElementsBlock2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
 .formaWelcome {
   height: 560px;
   width: 392px;

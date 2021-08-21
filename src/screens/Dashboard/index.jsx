@@ -12,8 +12,8 @@ import Settings from './Settings/Settings';
 import Setup from './Setup/Setup';
 import Skills from './Skills/Skills';
 import Teachers from './Teachers/Teachers';
-import classes from '../../scss/App.module.scss';
-import mainScreenClasses from '../../scss/MainScreen.module.scss';
+import styles from '../../scss/App.module.scss';
+import mainScreenStyles from '../../scss/MainScreen.module.scss';
 
 const Dashboard = () => {
   const { t } = useTranslation();
@@ -27,64 +27,64 @@ const Dashboard = () => {
   };
 
   return (
-    <div className={classes.container}>
+    <div className={styles.container}>
       <BrowserRouter>
         {isSetupFinished ? (
-          <Layout className={mainScreenClasses.wholeLayout}>
-            <Layout.Sider className={mainScreenClasses.Sider}>
-              <div className={mainScreenClasses.leftMenu}>
-                <div className={mainScreenClasses.dropdownBox}><LanguageSelector /></div>
-                <BankOutlined className={mainScreenClasses.schoolIcon} />
-                <div className={mainScreenClasses.leftMenuTextArea}>
-                  <div className={mainScreenClasses.leftMenuTextPrime}>
+          <Layout className={mainScreenStyles.wholeLayout}>
+            <Layout.Sider className={mainScreenStyles.Sider}>
+              <div className={mainScreenStyles.leftMenu}>
+                <div className={mainScreenStyles.dropdownBox}><LanguageSelector /></div>
+                <BankOutlined className={mainScreenStyles.schoolIcon} />
+                <div className={mainScreenStyles.leftMenuTextArea}>
+                  <div className={mainScreenStyles.leftMenuTextPrime}>
                     {user.firstName} {user.lastName}
                   </div>
-                  <div className={mainScreenClasses.leftMenuTextSecondary}>
+                  <div className={mainScreenStyles.leftMenuTextSecondary}>
                     {isSchoolAccount && t('sidebar.schoolAccount')}
                     {isTeacherAccount && t('sidebar.teacherAccount')}
                   </div>
                 </div>
-                <nav className={mainScreenClasses.menuGroup}>
-                  <Link to="/schedule" className={mainScreenClasses.menuItem}>
-                    <TableOutlined className={mainScreenClasses.smallIcon} />
+                <nav className={mainScreenStyles.menuGroup}>
+                  <Link to="/schedule" className={mainScreenStyles.menuItem}>
+                    <TableOutlined className={mainScreenStyles.smallIcon} />
                     {t('sidebar.schedule')}
                   </Link>
                   {isSchoolAccount && (
-                    <Link to="/teachers" className={mainScreenClasses.menuItem}>
-                      <TeamOutlined className={mainScreenClasses.smallIcon} />
+                    <Link to="/teachers" className={mainScreenStyles.menuItem}>
+                      <TeamOutlined className={mainScreenStyles.smallIcon} />
                       {t('sidebar.teachers')}
                     </Link>
                   )}
                   {isTeacherAccount && (
-                    <Link to="/skills" className={mainScreenClasses.menuItem}>
-                      <SettingOutlined className={mainScreenClasses.smallIcon} />
+                    <Link to="/skills" className={mainScreenStyles.menuItem}>
+                      <SettingOutlined className={mainScreenStyles.smallIcon} />
                       {t('sidebar.skills')}
                     </Link>
                   )}
                   {isTeacherAccount && (
-                    <Link to="/schools" className={mainScreenClasses.menuItem}>
-                      <SettingOutlined className={mainScreenClasses.smallIcon} />
+                    <Link to="/schools" className={mainScreenStyles.menuItem}>
+                      <SettingOutlined className={mainScreenStyles.smallIcon} />
                       {t('sidebar.schools')}
                     </Link>
                   )}
-                  <Link to="/settings" className={mainScreenClasses.menuItem}>
-                    <SettingOutlined className={mainScreenClasses.smallIcon} />
+                  <Link to="/settings" className={mainScreenStyles.menuItem}>
+                    <SettingOutlined className={mainScreenStyles.smallIcon} />
                     {t('sidebar.settings')}
                   </Link>
-                  <div className={mainScreenClasses.menuItem} onClick={logout}>
-                    <LogoutOutlined className={mainScreenClasses.smallIcon} />
+                  <div className={mainScreenStyles.menuItem} onClick={logout}>
+                    <LogoutOutlined className={mainScreenStyles.smallIcon} />
                     {t('sidebar.logout')}
                   </div>
                 </nav>
               </div>
             </Layout.Sider>
-            <Layout className={mainScreenClasses.MainContent}>
-              <Layout.Header className={mainScreenClasses.Header}>
-                <div className={mainScreenClasses.Header}>
+            <Layout className={mainScreenStyles.MainContent}>
+              <Layout.Header className={mainScreenStyles.Header}>
+                <div className={mainScreenStyles.Header}>
                   <Link to="/schedule">
-                    <img className={mainScreenClasses.f_mini_logo} src={flogo} alt={t('general.logo')} />
+                    <img className={mainScreenStyles.f_mini_logo} src={flogo} alt={t('general.logo')} />
                   </Link>
-                  <div className={mainScreenClasses.headerText}>{t('general.forma')}</div>
+                  <div className={mainScreenStyles.headerText}>{t('general.forma')}</div>
                 </div>
               </Layout.Header>
               {isSchoolAccount && (
