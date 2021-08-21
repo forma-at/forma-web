@@ -35,7 +35,6 @@ const userSlice = createSlice({
     login: (state, action: PayloadAction<{ token: string; rememberMe: boolean; }>) => {
       if (action.payload.rememberMe) storage.set(storage.BEARER_TOKEN, action.payload.token);
       state.token = action.payload.token;
-      state.isLoggedIn = true;
     },
     update: (state, action: PayloadAction<{ user: User; school: School; teacher: Teacher; }>) => {
       state.user = action.payload.user;
