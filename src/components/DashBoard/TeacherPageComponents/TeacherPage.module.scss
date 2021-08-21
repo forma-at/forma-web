@@ -51,7 +51,7 @@ $orangePressed: rgb(209, 94, 55);
 .inputForm {
   display: flex;
   flex-direction: column;
-  justify-content: start;
+  justify-content: flex-start;
   padding: 15px;
 }
 
@@ -72,7 +72,7 @@ $orangePressed: rgb(209, 94, 55);
   min-height: 150px;
   overflow-y: scroll;
   width: 100%;
-  
+
 
 }
 
@@ -92,7 +92,7 @@ $orangePressed: rgb(209, 94, 55);
   grid-template-columns: auto auto auto auto;
   grid-gap: auto 120px;
   margin-bottom: 3px;
-  
+
 }
 
 .deleteButtonConatiner {
@@ -124,7 +124,7 @@ $orangePressed: rgb(209, 94, 55);
   font-weight: normal;
   font-size: 23px;
   display: flex;
-  justify-content: start;
+  justify-content: flex-start;
   text-indent: 1px;
   padding: 15px 20px 15px 15px;
   color: $grey;
@@ -150,7 +150,7 @@ $orangePressed: rgb(209, 94, 55);
   font-weight: normal;
   font-size: 15px;
   display: flex;
-  justify-content: start;
+  justify-content: flex-start;
   color: $grey;
   padding-bottom: 5px;
 }
@@ -161,7 +161,7 @@ $orangePressed: rgb(209, 94, 55);
   font-weight: normal;
   font-size: 15px;
   display: flex;
-  justify-content: start;
+  justify-content: flex-start;
   color: $black;
   padding-bottom: 5px;
   width: 100px;
@@ -175,7 +175,7 @@ $orangePressed: rgb(209, 94, 55);
   font-size: 15px;
   text-decoration-line: underline;
   display: flex;
-  justify-content: start;
+  justify-content: flex-start;
   color: $light;
 
   &:hover, &:active, &:focus {
