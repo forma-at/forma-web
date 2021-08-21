@@ -16,7 +16,7 @@
   border-radius: 30px;
 }
 
-.mainblockWhite {
+.authElementsBlock {
   display: flex;
   width: 688px;
   background: #ffffff;
@@ -24,7 +24,12 @@
   border-radius: 30px;
   flex-direction: column;
   align-items: center;
-  justify-content: space-around;
+  padding: 50px 0;
+  justify-content: flex-start;
+
+  form {
+    flex-grow: 1;
+  }
 }
 
 .formaWelcome {
@@ -55,13 +60,6 @@
   width: 150px;
   height: 150px;
   border-radius: 30px;
-}
-
-.authElementsBlock {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
 }
 
 .primaryText {

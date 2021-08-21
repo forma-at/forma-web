@@ -6,8 +6,7 @@ import * as yup from 'yup';
 import queryString from 'query-string';
 import api from '../../api';
 import { Form, Input, Button, Alert } from '../../components';
-import AuthBlock from '../../components/AuthBlock';
-import classes from '../../scss/AuthBlock.module.scss';
+import styles from '../../scss/AuthBlock.module.scss';
 
 const PasswordReset = () => {
   const { t } = useTranslation();
@@ -41,36 +40,34 @@ const PasswordReset = () => {
   };
 
   return (
-    <AuthBlock>
-      <div className={classes.authElementsBlock}>
-        <h1 className={classes.primaryText}>{t('auth.resetPassword')}</h1>
-        <p className={classes.alertSecondary}>{t('auth.resetPasswordInfo')}</p>
-        <Form
-          name="passwordReset"
-          initialValues={passwordResetInitialValues}
-          validationSchema={passwordResetValidationSchema}
-          onSubmit={passwordResetOnSubmit}
-        >
-          <Alert error={alert.error} success={alert.success} showIcon />
-          <Input
-            name="newPassword"
-            type="password"
-            placeholder={t('form.newPassword.field')}
-            autoComplete="new-password"
-            prefix={<LockOutlined className="site-form-item-icon" />}
-          />
-          <Input
-            name="confirmPassword"
-            type="password"
-            placeholder={t('form.confirmPassword.field')}
-            autoComplete="new-password"
-            prefix={<LockOutlined className="site-form-item-icon" />}
-          />
-          <Button type="primary" title={t('auth.resetPassword')} />
-        </Form>
-      </div>
-      <Link to="/signin" className={classes.secondaryTextAuthButton}>{t('auth.back')}</Link>
-    </AuthBlock>
+    <div className={styles.authElementsBlock}>
+      <h1 className={styles.primaryText}>{t('auth.resetPassword')}</h1>
+      <p className={styles.alertSecondary}>{t('auth.resetPasswordInfo')}</p>
+      <Form
+        name="passwordReset"
+        initialValues={passwordResetInitialValues}
+        validationSchema={passwordResetValidationSchema}
+        onSubmit={passwordResetOnSubmit}
+      >
+        <Alert error={alert.error} success={alert.success} showIcon />
+        <Input
+          name="newPassword"
+          type="password"
+          placeholder={t('form.newPassword.field')}
+          autoComplete="new-password"
+          prefix={<LockOutlined className="site-form-item-icon" />}
+        />
+        <Input
+          name="confirmPassword"
+          type="password"
+          placeholder={t('form.confirmPassword.field')}
+          autoComplete="new-password"
+          prefix={<LockOutlined className="site-form-item-icon" />}
+        />
+        <Button type="primary" title={t('auth.resetPassword')} />
+      </Form>
+      <Link to="/signin" className={styles.secondaryTextAuthButton}>{t('auth.back')}</Link>
+    </div>
   );
 };
 

@@ -6,8 +6,7 @@ import * as yup from 'yup';
 import api from '../../api';
 import { useDispatch, userActions } from '../../store';
 import { Form, Input, Checkbox, Button, Alert } from '../../components';
-import AuthBlock from '../../components/AuthBlock';
-import classes from '../../scss/AuthBlock.module.scss';
+import styles from '../../scss/AuthBlock.module.scss';
 
 const Signin = () => {
   const { t } = useTranslation();
@@ -37,42 +36,40 @@ const Signin = () => {
   };
 
   return (
-    <AuthBlock>
-      <div className={classes.authElementsBlock}>
-        <h1 className={classes.primaryText}>{t('auth.signin')}</h1>
-        <Form
-          name="signin"
-          initialValues={signinInitialValues}
-          validationSchema={signinValidationSchema}
-          onSubmit={signinOnSubmit}
-        >
-          <Alert error={alert.error} showIcon />
-          <Input
-            name="email"
-            placeholder={t('form.email.field')}
-            autoComplete="email"
-            prefix={<UserOutlined className="site-form-item-icon" />}
-          />
-          <Input
-            name="password"
-            type="password"
-            placeholder={t('form.password.field')}
-            autoComplete="current-password"
-            prefix={<LockOutlined className="site-form-item-icon" />}
-          />
-          <Checkbox
-            name="rememberMe"
-            title={t('auth.rememberMe')}
-            className={classes.secondaryTextAuth}
-          />
-          <Button type="primary" title={t('auth.signin')} />
-          <Link to="/password/forgot" className={classes.secondaryTextAuthButton}>
-            {t('auth.forgotPassword')}
-          </Link>
-        </Form>
-      </div>
-      <Link to="/signup" className={classes.secondaryTextAuthButton}>{t('auth.createAccount')}</Link>
-    </AuthBlock>
+    <div className={styles.authElementsBlock}>
+      <h1 className={styles.primaryText}>{t('auth.signin')}</h1>
+      <Form
+        name="signin"
+        initialValues={signinInitialValues}
+        validationSchema={signinValidationSchema}
+        onSubmit={signinOnSubmit}
+      >
+        <Alert error={alert.error} showIcon />
+        <Input
+          name="email"
+          placeholder={t('form.email.field')}
+          autoComplete="email"
+          prefix={<UserOutlined className="site-form-item-icon" />}
+        />
+        <Input
+          name="password"
+          type="password"
+          placeholder={t('form.password.field')}
+          autoComplete="current-password"
+          prefix={<LockOutlined className="site-form-item-icon" />}
+        />
+        <Checkbox
+          name="rememberMe"
+          title={t('auth.rememberMe')}
+          className={styles.secondaryTextAuth}
+        />
+        <Button type="primary" title={t('auth.signin')} />
+        <Link to="/password/forgot" className={styles.secondaryTextAuthButton}>
+          {t('auth.forgotPassword')}
+        </Link>
+      </Form>
+      <Link to="/signup" className={styles.secondaryTextAuthButton}>{t('auth.createAccount')}</Link>
+    </div>
   );
 };
 

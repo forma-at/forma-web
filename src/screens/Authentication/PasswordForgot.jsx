@@ -5,8 +5,7 @@ import { UserOutlined } from '@ant-design/icons';
 import * as yup from 'yup';
 import api from '../../api';
 import { Form, Input, Button, Alert } from '../../components';
-import classes from '../../scss/AuthBlock.module.scss';
-import AuthBlock from '../../components/AuthBlock';
+import styles from '../../scss/AuthBlock.module.scss';
 
 const PasswordForgot = () => {
   const { t } = useTranslation();
@@ -28,28 +27,26 @@ const PasswordForgot = () => {
   };
 
   return (
-    <AuthBlock>
-      <div className={classes.authElementsBlock}>
-        <h1 className={classes.primaryText}>{t('auth.forgotPassword')}</h1>
-        <Form
-          name="passwordForgot"
-          initialValues={passwordForgotInitialValues}
-          validationSchema={passwordForgotValidationSchema}
-          onSubmit={passwordForgotOnSubmit}
-        >
-          <Alert error={alert.error} success={alert.success} showIcon />
-          <Input
-            name="email"
-            placeholder={t('form.email.field')}
-            autoComplete="email"
-            prefix={<UserOutlined className="site-form-item-icon" />}
-          />
-          <p className={classes.alertSecondary}>{t('auth.forgotPasswordInfo')}</p>
-          <Button type="primary" title={t('auth.forgotPassword')} />
-        </Form>
-      </div>
-      <Link to="/signin" className={classes.secondaryTextAuthButton}>{t('auth.back')}</Link>
-    </AuthBlock>
+    <div className={styles.authElementsBlock}>
+      <h1 className={styles.primaryText}>{t('auth.forgotPassword')}</h1>
+      <Form
+        name="passwordForgot"
+        initialValues={passwordForgotInitialValues}
+        validationSchema={passwordForgotValidationSchema}
+        onSubmit={passwordForgotOnSubmit}
+      >
+        <Alert error={alert.error} success={alert.success} showIcon />
+        <Input
+          name="email"
+          placeholder={t('form.email.field')}
+          autoComplete="email"
+          prefix={<UserOutlined className="site-form-item-icon" />}
+        />
+        <p className={styles.alertSecondary}>{t('auth.forgotPasswordInfo')}</p>
+        <Button type="primary" title={t('auth.forgotPassword')} />
+      </Form>
+      <Link to="/signin" className={styles.secondaryTextAuthButton}>{t('auth.back')}</Link>
+    </div>
   );
 };
 
