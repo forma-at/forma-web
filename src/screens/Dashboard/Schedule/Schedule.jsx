@@ -5,7 +5,7 @@ import { PlusOutlined } from '@ant-design/icons';
 import { useSelector } from '../../../store';
 import { Modal } from '../../../components';
 import NewClass from './NewClass';
-import styles from '../../../scss/ScheduleData.module.scss';
+import styles from '../../../scss/Schedule.module.scss';
 
 const Schedule = () => {
   const { t } = useTranslation();
@@ -73,7 +73,7 @@ const Schedule = () => {
   return (
     <div>
       <Modal onClose={() => setShow(false)} show={show}><NewClass /></Modal>
-      <div className={styles.DataBox}>
+      <div className={styles.dataBox}>
         <div className={styles.newClassHeader}>
           <h1 className={styles.leftMenuTextPrime}>{t('schedule.title')}</h1>
           {isSchoolAccount && (
@@ -87,7 +87,7 @@ const Schedule = () => {
             </Button>
           )}
         </div>
-        <Calendar dateCellRender={dateCellRender} monthCellRender={monthCellRender} className={styles.Calendar} />
+        <Calendar dateCellRender={dateCellRender} monthCellRender={monthCellRender} className={styles.calendar} />
       </div>
     </div>
   );
