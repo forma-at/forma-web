@@ -5,7 +5,7 @@ import { UserOutlined } from '@ant-design/icons';
 import * as yup from 'yup';
 import api from '../../api';
 import { Form, Input, Button, Alert } from '../../components';
-import styles from '../../scss/AuthBlock.module.scss';
+import styles from '../../scss/Authentication.module.scss';
 
 const PasswordForgot = () => {
   const { t } = useTranslation();
@@ -27,8 +27,9 @@ const PasswordForgot = () => {
   };
 
   return (
-    <div className={styles.authElementsBlock}>
+    <div className={styles.authContent}>
       <h1 className={styles.primaryText}>{t('auth.forgotPassword')}</h1>
+      <p className={styles.information}>{t('auth.forgotPasswordInfo')}</p>
       <Form
         name="passwordForgot"
         initialValues={passwordForgotInitialValues}
@@ -42,10 +43,9 @@ const PasswordForgot = () => {
           autoComplete="email"
           prefix={<UserOutlined className="site-form-item-icon" />}
         />
-        <p className={styles.alertSecondary}>{t('auth.forgotPasswordInfo')}</p>
         <Button type="primary" title={t('auth.forgotPassword')} />
       </Form>
-      <Link to="/signin" className={styles.secondaryTextAuthButton}>{t('auth.back')}</Link>
+      <Link to="/signin" className={styles.textButton}>{t('auth.back')}</Link>
     </div>
   );
 };

@@ -6,7 +6,7 @@ import * as yup from 'yup';
 import queryString from 'query-string';
 import api from '../../api';
 import { Form, Input, Button, Alert } from '../../components';
-import styles from '../../scss/AuthBlock.module.scss';
+import styles from '../../scss/Authentication.module.scss';
 
 const PasswordReset = () => {
   const { t } = useTranslation();
@@ -40,9 +40,9 @@ const PasswordReset = () => {
   };
 
   return (
-    <div className={styles.authElementsBlock}>
+    <div className={styles.authContent}>
       <h1 className={styles.primaryText}>{t('auth.resetPassword')}</h1>
-      <p className={styles.alertSecondary}>{t('auth.resetPasswordInfo')}</p>
+      <p className={styles.information}>{t('auth.resetPasswordInfo')}</p>
       <Form
         name="passwordReset"
         initialValues={passwordResetInitialValues}
@@ -66,7 +66,7 @@ const PasswordReset = () => {
         />
         <Button type="primary" title={t('auth.resetPassword')} />
       </Form>
-      <Link to="/signin" className={styles.secondaryTextAuthButton}>{t('auth.back')}</Link>
+      <Link to="/signin" className={styles.textButton}>{t('auth.back')}</Link>
     </div>
   );
 };

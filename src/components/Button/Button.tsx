@@ -20,9 +20,9 @@ const Button = ({ title, ...props }: ButtonProps) => {
         disabled={isSubmitting}
         {...props}
         className={classNames(
-          styles.Button,
-          props.type === 'primary' && styles.ButtonPrimary,
-          props.type === 'ghost' && styles.ButtonSecondary,
+          styles.button,
+          props.type === 'primary' && styles.buttonPrimary,
+          props.type === 'ghost' && styles.buttonSecondary,
         )}
       >
         {title}

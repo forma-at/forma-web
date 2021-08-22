@@ -5,7 +5,7 @@ $dark: #2d6a65;
 $shadow: #0000003f;
 $white: #ffffff;
 
-.Button {
+.button {
   width: 335px;
   height: 100px;
   font-family: Alata, serif;
@@ -13,7 +13,7 @@ $white: #ffffff;
   text-align: center;
 }
 
-.ButtonPrimary {
+.buttonPrimary {
   border-color: $light;
   background-color: $light;
   box-shadow: 0 4px 4px $shadow;
@@ -24,7 +24,7 @@ $white: #ffffff;
   }
 }
 
-.ButtonSecondary {
+.buttonSecondary {
   color: $shadow;
   border-color: $shadow;
   background-color: $white;

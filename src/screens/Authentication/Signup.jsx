@@ -7,7 +7,7 @@ import api from '../../api';
 import { useDispatch, userActions } from '../../store';
 import { Form, Input, Button, Radio, Alert } from '../../components';
 import { isName, isPhone } from '../../utils/helpers';
-import styles from '../../scss/AuthBlock.module.scss';
+import styles from '../../scss/Authentication.module.scss';
 
 const Signup = () => {
   const { t, i18n } = useTranslation();
@@ -54,7 +54,7 @@ const Signup = () => {
   };
 
   return (
-    <div className={styles.authElementsBlock}>
+    <div className={styles.authContent}>
       <h1 className={styles.primaryText}>{t('auth.signup')}</h1>
       <Form
         name="signup"
@@ -110,7 +110,7 @@ const Signup = () => {
         />
         <Button type="primary" title={t('auth.signup')} />
       </Form>
-      <Link to="/signin" className={styles.secondaryTextAuthButton}>{t('auth.back')}</Link>
+      <Link to="/signin" className={styles.textButton}>{t('auth.back')}</Link>
     </div>
   );
 };

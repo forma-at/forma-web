@@ -6,7 +6,7 @@ import * as yup from 'yup';
 import api from '../../api';
 import { useDispatch, userActions } from '../../store';
 import { Form, Input, Checkbox, Button, Alert } from '../../components';
-import styles from '../../scss/AuthBlock.module.scss';
+import styles from '../../scss/Authentication.module.scss';
 
 const Signin = () => {
   const { t } = useTranslation();
@@ -36,7 +36,7 @@ const Signin = () => {
   };
 
   return (
-    <div className={styles.authElementsBlock}>
+    <div className={styles.authContent}>
       <h1 className={styles.primaryText}>{t('auth.signin')}</h1>
       <Form
         name="signin"
@@ -61,14 +61,11 @@ const Signin = () => {
         <Checkbox
           name="rememberMe"
           title={t('auth.rememberMe')}
-          className={styles.secondaryTextAuth}
         />
         <Button type="primary" title={t('auth.signin')} />
-        <Link to="/password/forgot" className={styles.secondaryTextAuthButton}>
-          {t('auth.forgotPassword')}
-        </Link>
+        <Link to="/password/forgot" className={styles.textButton}>{t('auth.forgotPassword')}</Link>
       </Form>
-      <Link to="/signup" className={styles.secondaryTextAuthButton}>{t('auth.createAccount')}</Link>
+      <Link to="/signup" className={styles.textButton}>{t('auth.createAccount')}</Link>
     </div>
   );
 };

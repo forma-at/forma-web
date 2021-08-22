@@ -6,17 +6,17 @@ import Signin from './Signin';
 import Signup from './Signup';
 import PasswordForgot from './PasswordForgot';
 import PasswordReset from './PasswordReset';
-import styles from '../../scss/AuthBlock.module.scss';
+import styles from '../../scss/Authentication.module.scss';
 
 const Authentication = () => {
   const { t } = useTranslation();
   return (
-    <div className={styles.page}>
-      <div className={styles.mainblockBlue}>
-        <div className={styles.formaWelcome}>
-          <LanguageSelector className={styles.langDropMargin} />
-          <p className={styles.welcomeTxt}>{t('auth.greetings')}</p>
+    <div className={styles.authPage}>
+      <div className={styles.authContainer}>
+        <div className={styles.authSidebar}>
+          <LanguageSelector className={styles.languageSelector} />
           <Logo large />
+          <p className={styles.welcomeText}>{t('auth.greetings')}</p>
         </div>
         <BrowserRouter>
           <Switch>
