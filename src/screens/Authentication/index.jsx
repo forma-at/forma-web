@@ -1,8 +1,7 @@
 import React from 'react';
 import { BrowserRouter, Switch, Route, Redirect } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import flogo from '../../assets/images/logo.png';
-import { LanguageSelector } from '../../components';
+import { LanguageSelector, Logo } from '../../components';
 import Signin from './Signin';
 import Signup from './Signup';
 import PasswordForgot from './PasswordForgot';
@@ -16,8 +15,8 @@ const Authentication = () => {
       <div className={styles.mainblockBlue}>
         <div className={styles.formaWelcome}>
           <LanguageSelector className={styles.langDropMargin} />
-          <img className={styles.flogo} src={flogo} alt={t('general.logo')} />
           <p className={styles.welcomeTxt}>{t('auth.greetings')}</p>
+          <Logo large />
         </div>
         <BrowserRouter>
           <Switch>

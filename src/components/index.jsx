@@ -5,5 +5,6 @@ export { default as Form } from './Form/Form';
 export { default as Input } from './Input/Input';
 export { default as LanguageSelector } from './LanguageSelector/LanguageSelector';
 export { default as Loading } from './Loading/Loading';
+export { default as Logo } from './Logo/Logo';
 export { default as Modal } from './Modal/Modal';
 export { default as Radio } from './Radio/Radio';

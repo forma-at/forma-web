@@ -4,8 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Layout } from 'antd';
 import { BankOutlined, LogoutOutlined, SettingOutlined, TableOutlined, TeamOutlined } from '@ant-design/icons';
 import { useDispatch, useSelector, userActions, schoolActions, teacherActions } from '../../store';
-import { LanguageSelector } from '../../components';
-import flogo from '../../assets/images/logo.png';
+import { LanguageSelector, Logo } from '../../components';
 import Schedule from './Schedule/Schedule';
 import Schools from './Schools/Schools';
 import Settings from './Settings/Settings';
@@ -82,7 +81,7 @@ const Dashboard = () => {
               <Layout.Header className={mainScreenStyles.Header}>
                 <div className={mainScreenStyles.Header}>
                   <Link to="/schedule">
-                    <img className={mainScreenStyles.f_mini_logo} src={flogo} alt={t('general.logo')} />
+                    <Logo small />
                   </Link>
                   <div className={mainScreenStyles.headerText}>{t('general.forma')}</div>
                 </div>
