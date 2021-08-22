@@ -5,7 +5,6 @@ import { LockOutlined } from '@ant-design/icons';
 import { useDispatch, useSelector, userActions, schoolActions, teacherActions } from '../../../store';
 import { Alert, Button, Form, Input } from '../../../components';
 import api from '../../../api';
-import styles from '../../../scss/SchoolPage.module.scss';
 
 const DeleteAccountForm = () => {
   const { t } = useTranslation();
@@ -43,7 +42,6 @@ const DeleteAccountForm = () => {
       initialValues={deleteAccountInitialValues}
       validationSchema={deleteAccountValidationSchema}
       onSubmit={deleteAccountOnSubmit}
-      className={styles.inputForm}
     >
       <h3>{t('settings.deleteAccount')}</h3>
       <Alert error={alert.error} success={alert.success} showIcon />

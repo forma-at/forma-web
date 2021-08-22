@@ -5,7 +5,6 @@ import api from '../api';
 import { Loading } from '../components';
 import Authentication from './Authentication';
 import Dashboard from './Dashboard';
-import styles from '../scss/App.module.scss';
 
 const App = () => {
   const dispatch = useDispatch();
@@ -30,12 +29,13 @@ const App = () => {
       });
   }, [token]);
 
-  if (loading) return <Loading />;
-  return (
-    <div className={styles.app}>
-      {isLoggedIn ? <Dashboard /> : <Authentication />}
-    </div>
-  );
+  if (loading) {
+    return <Loading />;
+  } else if (isLoggedIn) {
+    return <Dashboard />;
+  } else {
+    return <Authentication />;
+  }
 };
 
 export default App;

@@ -5,7 +5,6 @@ import { LockOutlined } from '@ant-design/icons';
 import { useDispatch, userActions, useSelector } from '../../../store';
 import { Alert, Button, Form, Input } from '../../../components';
 import api from '../../../api';
-import styles from '../../../scss/SchoolPage.module.scss';
 
 const UpdatePasswordForm = () => {
   const { t } = useTranslation();
@@ -52,7 +51,6 @@ const UpdatePasswordForm = () => {
       initialValues={updatePasswordInitialValues}
       validationSchema={updatePasswordValidationSchema}
       onSubmit={updatePasswordOnSubmit}
-      className={styles.inputForm}
     >
       <h3>{t('settings.updatePassword')}</h3>
       <Alert error={alert.error} success={alert.success} showIcon />

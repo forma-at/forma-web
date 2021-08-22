@@ -5,7 +5,7 @@ import { subjectColors, languageColors } from '../../../assets/colors/colors';
 import SubjectItem from './SubjectItem';
 import mockSubjects from '../../../mock/subjects.json';
 import mockLanguages from '../../../mock/languages.json';
-import styles from '../../../scss/TeacherPage.module.scss';
+import styles from '../../../scss/Skills.module.scss';
 
 const Skills = () => {
   const { t } = useTranslation();
@@ -34,56 +34,52 @@ const Skills = () => {
   };
 
   return (
-    <div>
-      <div className={styles.skillsBlock}>
-        <div className={styles.pageTitle}>{t('skills.subjects')}</div>
-        <Select
-          showSearch
-          style={{ width: 200, margin: 25 }}
-          placeholder={t('form.teacher.subjects.field')}
-          optionFilterProp="children"
-          onChange={onSelectSubject}
-          filterOption={filterFunction}
-        >
-          {mockSubjects.map((subject) => (
-            <Option key={subject} value={subject}>{t(`subjects.${subject}`)}</Option>
-          ))}
-        </Select>
-        <div className={styles.grid}>
-          {subjects.map((subject) => (
-            <SubjectItem
-              key={subject}
-              title={t(`subjects.${subject}`)}
-              color={subjectColors[subject]}
-              onDelete={() => onDeleteSubject(subject)}
-            />
-          ))}
-        </div>
-        <div className={styles.skillsBlock}>
-          <div className={styles.pageTitle}>{t('skills.languages')}</div>
-          <Select
-            showSearch
-            style={{ width: 200, margin: 25 }}
-            placeholder={t('form.teacher.languages.field')}
-            optionFilterProp="children"
-            onChange={onSelectLanguage}
-            filterOption={filterFunction}
-          >
-            {mockLanguages.map((language) => (
-              <Option key={language} value={language}>{t(`languages.${language}`)}</Option>
-            ))}
-          </Select>
-          <div className={styles.grid}>
-            {languages.map((language) => (
-              <SubjectItem
-                key={language}
-                title={t(`languages.${language}`)}
-                color={languageColors[language]}
-                onDelete={() => onDeleteLanguage(language)}
-              />
-            ))}
-          </div>
-        </div>
+    <div className={styles.skillsPage}>
+      <div className={styles.primaryText}>{t('skills.subjects')}</div>
+      <Select
+        showSearch
+        style={{ width: 200, margin: 25 }}
+        placeholder={t('form.teacher.subjects.field')}
+        optionFilterProp="children"
+        onChange={onSelectSubject}
+        filterOption={filterFunction}
+      >
+        {mockSubjects.map((subject) => (
+          <Option key={subject} value={subject}>{t(`subjects.${subject}`)}</Option>
+        ))}
+      </Select>
+      <div className={styles.subjectList}>
+        {subjects.map((subject) => (
+          <SubjectItem
+            key={subject}
+            title={t(`subjects.${subject}`)}
+            color={subjectColors[subject]}
+            onDelete={() => onDeleteSubject(subject)}
+          />
+        ))}
+      </div>
+      <div className={styles.primaryText}>{t('skills.languages')}</div>
+      <Select
+        showSearch
+        style={{ width: 200, margin: 25 }}
+        placeholder={t('form.teacher.languages.field')}
+        optionFilterProp="children"
+        onChange={onSelectLanguage}
+        filterOption={filterFunction}
+      >
+        {mockLanguages.map((language) => (
+          <Option key={language} value={language}>{t(`languages.${language}`)}</Option>
+        ))}
+      </Select>
+      <div className={styles.subjectList}>
+        {languages.map((language) => (
+          <SubjectItem
+            key={language}
+            title={t(`languages.${language}`)}
+            color={languageColors[language]}
+            onDelete={() => onDeleteLanguage(language)}
+          />
+        ))}
       </div>
     </div>
   );

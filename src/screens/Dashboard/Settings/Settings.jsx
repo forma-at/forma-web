@@ -6,28 +6,28 @@ import UpdateProfileForm from './UpdateProfileForm';
 import UpdatePasswordForm from './UpdatePasswordForm';
 import UpdateSchoolForm from './UpdateSchoolForm';
 import DeleteAccountForm from './DeleteAccountForm';
-import styles from '../../../scss/SchoolPage.module.scss';
+import styles from '../../../scss/Settings.module.scss';
 
 const Settings = () => {
   const { t } = useTranslation();
   const { isSchoolAccount } = useSelector((state) => state.user);
 
   return (
-    <div className={styles.settingsContainer}>
+    <div className={styles.settingsPage}>
       <h1 className={styles.pageTitle}>{t('settings.title')}</h1>
-      <Divider className={styles.Divider} />
+      <Divider className={styles.divider} />
       <div className={styles.verticalFormBlock}>
         <UpdateProfileForm />
-        <Divider type="vertical" className={styles.Divider} />
+        <Divider type="vertical" className={styles.divider} />
         <UpdatePasswordForm />
       </div>
       {isSchoolAccount && (
         <>
-          <Divider className={styles.Divider} />
+          <Divider className={styles.divider} />
           <UpdateSchoolForm />
         </>
       )}
-      <Divider className={styles.Divider} />
+      <Divider className={styles.divider} />
       <DeleteAccountForm />
     </div>
   );

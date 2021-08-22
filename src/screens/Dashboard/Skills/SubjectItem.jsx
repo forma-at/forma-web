@@ -1,11 +1,11 @@
 import React from 'react';
 import { Button } from 'antd';
 import { CloseOutlined } from '@ant-design/icons';
-import styles from '../../../scss/TeacherPage.module.scss';
+import styles from '../../../scss/Skills.module.scss';
 
 const SubjectItem = ({ title, color, onDelete }) => {
   return (
-    <div className={styles.SubjectBlock} style={{ backgroundColor: color }}>
+    <div className={styles.subjectItem} style={{ backgroundColor: color }}>
       {title}
       <Button
         className={styles.deleteButton}

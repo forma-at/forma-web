@@ -2,25 +2,25 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Input } from 'antd';
 import TeacherItem from './TeacherItem';
-import styles from '../../../scss/SchoolPage.module.scss';
+import styles from '../../../scss/Teachers.module.scss';
 
 const TeacherList = ({ teachers, active, pending }) => {
   const { t } = useTranslation();
   return (
-    <div className={styles.forApproveBlock}>
+    <div className={styles.teacherBlock}>
       {active && (
-        <div className={styles.descriptiveTextContent}>
-          <div className={styles.descriptiveText}>
+        <div className={styles.descriptionContainer}>
+          <div className={styles.descriptionText}>
             {t('teachers.accepted')}
           </div>
-          <div className={styles.descriptiveText}>
+          <div className={styles.descriptionText}>
             {t('teachers.remove')}
           </div>
         </div>
       )}
       {pending && (
-        <div className={styles.descriptiveTextContentShow}>
-          <div className={styles.descriptiveText}>
+        <div className={styles.descriptionContainer}>
+          <div className={styles.descriptionText}>
             {t('teachers.pending')}
           </div>
         </div>
@@ -31,7 +31,7 @@ const TeacherList = ({ teachers, active, pending }) => {
         allowClear
         size="large"
       />
-      <div className={styles.scrollableList}>
+      <div className={styles.teacherList}>
         {teachers.map((teacher) => (
           <TeacherItem key={teacher.id} teacher={teacher} />
         ))}

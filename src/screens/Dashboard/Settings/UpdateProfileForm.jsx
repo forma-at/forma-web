@@ -6,7 +6,6 @@ import { useDispatch, userActions, useSelector } from '../../../store';
 import { Alert, Button, Form, Input } from '../../../components';
 import api from '../../../api';
 import { isName, isPhone } from '../../../utils/helpers';
-import styles from '../../../scss/SchoolPage.module.scss';
 
 const UpdateProfileForm = () => {
   const { t } = useTranslation();
@@ -56,7 +55,6 @@ const UpdateProfileForm = () => {
       initialValues={updateProfileInitialValues}
       validationSchema={updateProfileValidationSchema}
       onSubmit={updateProfileOnSubmit}
-      className={styles.inputForm}
     >
       <h3>{t('settings.updateProfile')}</h3>
       <Alert error={alert.error} success={alert.success} showIcon />

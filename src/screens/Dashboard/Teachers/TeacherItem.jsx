@@ -3,14 +3,14 @@ import { Button } from 'antd';
 import { CloseOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import { MembershipStatus } from '../../../types/Membership';
-import styles from '../../../scss/SchoolPage.module.scss';
+import styles from '../../../scss/Teachers.module.scss';
 
 const TeacherItem = ({ teacher }) => {
   const { t } = useTranslation();
   return (
-    <div className={styles.teacherContainer}>
-      <div className={styles.primaryText}>{teacher.firstName} {teacher.lastName}</div>
-      <div className={styles.primaryText}>{teacher.email}</div>
+    <div className={styles.teacherItem}>
+      <div className={styles.teacherDetails}>{teacher.firstName} {teacher.lastName}</div>
+      <div className={styles.teacherDetails}>{teacher.email}</div>
       {teacher.status === MembershipStatus.active && (
         <div className={styles.deleteButtonConatiner}>
           <Button className={styles.deleteButton} type="primary" shape="circle" size="large" icon={<CloseOutlined />} />

@@ -4,7 +4,6 @@ import * as yup from 'yup';
 import { useDispatch, useSelector, schoolActions } from '../../../store';
 import { Alert, Button, Form, Input } from '../../../components';
 import api from '../../../api';
-import styles from '../../../scss/SchoolPage.module.scss';
 
 const UpdateSchoolForm = () => {
   const { t } = useTranslation();
@@ -53,7 +52,6 @@ const UpdateSchoolForm = () => {
       initialValues={updateSchoolInitialValues}
       validationSchema={updateSchoolValidationSchema}
       onSubmit={updateSchoolOnSubmit}
-      className={styles.inputForm}
     >
       <h3>{t('settings.updateSchool')}</h3>
       <Alert error={alert.error} success={alert.success} showIcon />

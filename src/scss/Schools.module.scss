@@ -1,0 +1,90 @@
+$white: #ffffff;
+$grey: #8a8a8a;
+$black: #393939;
+$darkerThanDarkest: #2d6a65;
+
+.schoolsPage {
+  display: flex;
+  flex-direction: column;
+  max-height: 800px;
+  min-height: 150px;
+  width: 120vh;
+  margin: 40px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.searchContainer {
+  width: 100%;
+  text-align: left;
+}
+
+.searchTitle {
+  margin: 0;
+  padding-bottom: 8px;
+  font-family: Alata, sans-serif;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 15px;
+  color: $darkerThanDarkest;
+}
+
+.searchBar {
+  border-color: $white !important;
+  margin-bottom: 10px;
+  transition: all 0s !important;
+}
+
+.schoolList {
+  width: 100%;
+  overflow-y: auto;
+}
+
+.schoolItem {
+  width: 100%;
+  background-color: $white;
+  display: grid;
+  grid-template-columns: auto auto auto auto;
+  grid-gap: 0 120px;
+  margin-bottom: 3px;
+}
+
+.schoolDetails {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Alata, sans-serif;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 15px;
+  color: $black;
+  margin: 15px;
+  width: 150px;
+  overflow: hidden;
+}
+
+.schoolStatus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+}
+
+.deleteButtonConatiner {
+  display: flex;
+  justify-content: center;
+}
+
+.deleteButton {
+  font-size: 15px;
+  color: $white;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  border-color: $grey;
+  background-color: $grey;
+
+  &:hover, &:active, &:focus {
+    background-color: $black;
+    border-color: $black;
+  }
+}

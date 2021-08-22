@@ -7,7 +7,7 @@ import { useDispatch, userActions, teacherActions } from '../../../store';
 import SubjectItem from '../Skills/SubjectItem';
 import mockSubjects from '../../../mock/subjects.json';
 import mockLanguages from '../../../mock/languages.json';
-import styles from '../../../scss/AuthBlock.module.scss';
+import styles from '../../../scss/Setup.module.scss';
 
 const SetupTeacherForm = () => {
   const { t } = useTranslation();
@@ -55,7 +55,7 @@ const SetupTeacherForm = () => {
           <Option key={subject} value={subject}>{t(`subjects.${subject}`)}</Option>
         ))}
       </Select>
-      <div className={styles.grid}>
+      <div className={styles.subjectList}>
         {subjects.map((subject) => (
           <SubjectItem
             key={subject}
@@ -77,7 +77,7 @@ const SetupTeacherForm = () => {
           <Option key={language} value={language}>{t(`languages.${language}`)}</Option>
         ))}
       </Select>
-      <div className={styles.grid}>
+      <div className={styles.subjectList}>
         {languages.map((language) => (
           <SubjectItem
             key={language}

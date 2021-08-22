@@ -1,0 +1,127 @@
+$white: #ffffff;
+$darkerThanDarkest: #2d6a65;
+$grey: #8a8a8a;
+$black: #393939;
+$green: #a2e96a;
+$greenPressed: #6fa148;
+$orange: #fcb778;
+$orangePressed: rgb(209, 94, 55);
+
+.teachersPage {
+  display: flex;
+  flex-direction: column;
+  max-height: 800px;
+  min-height: 150px;
+  width: 120vh;
+  margin: 40px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.descriptionContainer {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  padding-bottom: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.descriptionText {
+  font-family: Alata, sans-serif;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 15px;
+  color: $darkerThanDarkest;
+}
+
+.searchBar {
+  border-color: $white !important;
+  margin-bottom: 5px;
+  transition: all 0s !important;
+}
+
+.teacherBlock {
+  width: 100%;
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: column;
+}
+
+.teacherList {
+  width: 100%;
+  overflow-y: auto;
+}
+
+.teacherItem {
+  background-color: $white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: row;
+  padding-bottom: 5px;
+}
+
+.teacherDetails {
+  font-family: Alata, sans-serif;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 15px;
+  color: $black;
+  padding: 15px;
+}
+
+.deleteButtonConatiner {
+  display: flex;
+  justify-content: space-between;
+  min-width: 205px;
+}
+
+.deleteButton {
+  font-size: 15px;
+  color: $white;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  margin-left: 150px;
+  border-color: $grey;
+  background-color: $grey;
+
+  &:hover, &:active, &:focus {
+    background-color: $black;
+    border-color: $black;
+  }
+}
+
+.approveButton {
+  font-family: Inter, sans-serif;
+  font-style: normal;
+  font-weight: bold;
+  font-size: 15px;
+  color: $white;
+  border-color: $green;
+  background-color: $green;
+
+  &:hover, &:active, &:focus {
+    background-color: $greenPressed;
+    border-color: $greenPressed;
+  }
+}
+
+.rejectButton {
+  font-family: Inter, sans-serif;
+  font-style: normal;
+  font-weight: bold;
+  font-size: 15px;
+  color: $white;
+  padding-left: 15px;
+  margin: 15px;
+  border-color: $orange;
+  background-color: $orange;
+
+  &:hover, &:active, &:focus {
+    background-color: $orangePressed;
+    border-color: $orangePressed;
+  }
+}
