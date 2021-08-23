@@ -5,22 +5,19 @@ import storage from '../utils/storage';
 import translationEN from '../assets/i18n/en.json';
 import translationFI from '../assets/i18n/fi.json';
 
-export const resources = {
-  en: { common: translationEN },
-  fi: { common: translationFI },
-};
-
-export const supportedLanguages = Object.keys(resources);
-
 i18n
   .use(initReactI18next)
   .use(LanguageDetector)
   .init({
+    supportedLngs: ['en', 'fi'],
     fallbackLng: 'en',
     interpolation: {
       escapeValue: false,
     },
-    resources,
+    resources: {
+      en: { common: translationEN },
+      fi: { common: translationFI },
+    },
     defaultNS: 'common',
     detection: {
       order: ['localStorage', 'navigator'],

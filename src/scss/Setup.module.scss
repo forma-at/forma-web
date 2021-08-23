@@ -1,0 +1,47 @@
+.setupPage {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.5)), url("../assets/images/backgroundGrey.jpg");
+}
+
+.setupContainer {
+  display: flex;
+  width: 688px;
+  background: #ffffff;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  border-radius: 30px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.setupContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+
+  form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.subjectList {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  margin: 5px;
+}
+
+.primaryText {
+  font-family: Alata, sans-serif;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 30px;
+  color: #8a8a8a;
+}

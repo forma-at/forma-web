@@ -1,0 +1,61 @@
+$white: #ffffff;
+$grey: #8a8a8a;
+$black: #393939;
+
+.skillsPage {
+  width: 120vh;
+  background-color: $white;
+  border-radius: 10px;
+  max-height: 800px;
+  min-height: 150px;
+  margin: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.primaryText {
+  font-family: Alata, sans-serif;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 23px;
+  display: flex;
+  justify-content: flex-start;
+  text-indent: 1px;
+  padding: 15px 20px 15px 15px;
+  color: $grey;
+}
+
+.subjectList {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(160px, 1fr));
+  margin: 5px;
+}
+
+.subjectItem {
+  width: 150px;
+  height: 39px;
+  font-family: Alata, sans-serif;
+  font-style: normal;
+  font-weight: normal;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 15px;
+  padding: 10px;
+  border-radius: 15px;
+}
+
+.deleteButton {
+  font-size: 15px;
+  color: $white;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  border-color: $grey;
+  background-color: $grey;
+
+  &:hover, &:active, &:focus {
+    background-color: $black;
+    border-color: $black;
+  }
+}

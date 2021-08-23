@@ -1,0 +1,146 @@
+$white: #ffffff;
+$light: #55b79f;
+$dark: #49a38c;
+$highlight: #90f2e1;
+$darkerThanDarkest: #2d6a65;
+$grey: #8a8a8a;
+$lightgrey: #bababa;
+
+.dashboard {
+  display: flex;
+  flex-direction: row;
+  width: 100vw;
+  height: 100vh;
+}
+
+.dashboardContainer {
+  overflow: hidden;
+  max-height: 100vh;
+}
+
+.dashboardContent {
+  background-image: url("../assets/images/backgroundGreen.jpg");
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dashboardHeader {
+  background: none;
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  justify-content: flex-start;
+}
+
+.headerText {
+  width: 68px;
+  height: 50px;
+  font-family: Alata, sans-serif;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 23px;
+  line-height: 150%;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  text-indent: 1px;
+  color: $darkerThanDarkest;
+}
+
+.dashboardSidebar {
+  height: 100vh;
+  display: flex;
+  justify-content: flex-start;
+  flex-direction: column;
+  background-color: $white;
+}
+
+.languageSelector {
+  padding-top: 15px;
+}
+
+.accountIcon {
+  width: 100%;
+  padding-top: 100px;
+  font-size: 80px;
+  color: $grey;
+}
+
+.userName {
+  font-family: Lato, sans-serif;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 25px;
+  line-height: 130%; // or 32px
+  align-items: center;
+  text-align: center;
+  text-indent: 1px;
+  color: $grey;
+}
+
+.accountType {
+  font-family: Lato, sans-serif;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 20px;
+  line-height: 150%; // or 30px
+  text-align: center;
+  text-indent: 1px;
+  color: $lightgrey;
+  padding-top: 30px;
+}
+
+.navigation {
+  padding-top: 60px;
+}
+
+.navigationIcon {
+  padding-right: 15px;
+}
+
+.navigationItem {
+  display: flex;
+  justify-content: flex-start;
+  flex-direction: row;
+  align-items: center;
+  padding-left: 24px;
+  height: 40px;
+  line-height: 40px;
+  background-color: $white !important;
+  font-family: Lato, sans-serif;
+  font-style: normal;
+  font-weight: bold;
+  font-size: 20px;
+  color: $grey !important;
+
+  &:hover {
+    background-color: $highlight !important;
+    color: $grey !important;
+    cursor: pointer;
+  }
+
+  &:active {
+    background-color: $highlight !important;
+    color: $white !important;
+  }
+
+  &:focus {
+    background-color: #49a38c;
+    border-color: #49a38c;
+  }
+
+  &::selection {
+    background-color: $highlight !important;
+    color: $white;
+  }
+
+  &::after {
+    border-right: 3px solid $dark !important;
+    transform: scaleY(0.0001);
+    opacity: 0;
+    transition: transform 0.15s cubic-bezier(0.215, 0.61, 0.355, 1), opacity 0.15s cubic-bezier(0.215, 0.61, 0.355, 1);
+    content: "";
+  }
+}

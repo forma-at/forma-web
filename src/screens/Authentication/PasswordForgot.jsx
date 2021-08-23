@@ -5,50 +5,48 @@ import { UserOutlined } from '@ant-design/icons';
 import * as yup from 'yup';
 import api from '../../api';
 import { Form, Input, Button, Alert } from '../../components';
-import classes from '../../scss/AuthBlock.module.scss';
-import AuthBlock from '../../components/AuthBlock';
+import styles from '../../scss/Authentication.module.scss';
 
 const PasswordForgot = () => {
   const { t } = useTranslation();
-  const [error, setError] = useState(null);
-  const [success, setSuccess] = useState(null);
+  const [alert, setAlert] = useState({});
 
-  const initialValues = { email: '' };
+  const passwordForgotInitialValues = { email: '' };
 
-  const validationSchema = yup.object({
-    email: yup.string().email(t('auth.error.invalidEmail')).required(t('auth.required.email')),
+  const passwordForgotValidationSchema = yup.object({
+    email: yup.string().email(t('form.email.invalid')).required(t('form.email.required')),
   });
 
-  const onSubmit = async ({ email }) => {
+  const passwordForgotOnSubmit = async ({ email }) => {
     try {
       await api.forgotPassword(email);
-      if (error) setError(null);
-      setSuccess(t('auth.success.resetLinkSent'));
+      setAlert({ success: t('auth.success.forgotPassword') });
     } catch (err) {
-      if (success) setSuccess(null);
-      setError(t('general.error.unexpected'));
+      setAlert({ error: t('general.error.unexpected') });
     }
   };
 
   return (
-    <AuthBlock>
-      <div className={classes.authElementsBlock}>
-        <h1 className={classes.primaryText}>{t('auth.forgotPassword')}</h1>
-        <Form name="forgotPwd" initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
-          <Alert shown={!!error} message={error} type="error" showIcon />
-          <Alert shown={!!success} message={success} type="success" showIcon />
-          <Input
-            name="email"
-            placeholder={t('auth.field.email')}
-            autoComplete="email"
-            prefix={<UserOutlined className="site-form-item-icon" />}
-          />
-          <p className={classes.alertSecondary}>{t('auth.forgotPasswordInfo')}</p>
-          <Button type="primary" title={t('auth.forgotPassword')} />
-        </Form>
-      </div>
-      <Link to="/signin" className={classes.secondaryTextAuthButton}>{t('general.back')}</Link>
-    </AuthBlock>
+    <div className={styles.authContent}>
+      <h1 className={styles.primaryText}>{t('auth.forgotPassword')}</h1>
+      <p className={styles.information}>{t('auth.forgotPasswordInfo')}</p>
+      <Form
+        name="passwordForgot"
+        initialValues={passwordForgotInitialValues}
+        validationSchema={passwordForgotValidationSchema}
+        onSubmit={passwordForgotOnSubmit}
+      >
+        <Alert error={alert.error} success={alert.success} showIcon />
+        <Input
+          name="email"
+          placeholder={t('form.email.field')}
+          autoComplete="email"
+          prefix={<UserOutlined className="site-form-item-icon" />}
+        />
+        <Button type="primary" title={t('auth.forgotPassword')} />
+      </Form>
+      <Link to="/signin" className={styles.textButton}>{t('auth.back')}</Link>
+    </div>
   );
 };
 

@@ -6,68 +6,67 @@ import * as yup from 'yup';
 import api from '../../api';
 import { useDispatch, userActions } from '../../store';
 import { Form, Input, Checkbox, Button, Alert } from '../../components';
-import AuthBlock from '../../components/AuthBlock';
-import classes from '../../scss/AuthBlock.module.scss';
+import styles from '../../scss/Authentication.module.scss';
 
 const Signin = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
-  const [error, setError] = useState(null);
+  const [alert, setAlert] = useState({});
 
-  const initialValues = { email: '', password: '', rememberMe: true };
+  const signinInitialValues = { email: '', password: '', rememberMe: true };
 
-  const validationSchema = yup.object({
-    email: yup.string().required(t('auth.required.email')),
-    password: yup.string().required(t('auth.required.password')),
+  const signinValidationSchema = yup.object({
+    email: yup.string().required(t('form.email.required')),
+    password: yup.string().required(t('form.password.required')),
     rememberMe: yup.boolean(),
   });
 
-  const onSubmit = async ({ email, password, rememberMe }) => {
+  const signinOnSubmit = async ({ email, password, rememberMe }) => {
     try {
       const response = await api.authenticate(email, password);
       const { token } = response.data;
       dispatch(userActions.login({ token, rememberMe }));
     } catch (err) {
       if (err?.response?.status === 400) {
-        setError(t('auth.error.signinFailed'));
+        setAlert({ error: t('auth.error.signinFailed') });
       } else {
-        setError(t('general.error.unexpected'));
+        setAlert({ error: t('general.error.unexpected') });
       }
     }
   };
 
   return (
-    <AuthBlock>
-      <div className={classes.authElementsBlock}>
-        <h1 className={classes.primaryText}>{t('auth.signin')}</h1>
-        <Form name="signin" initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
-          <Alert shown={!!error} message={error} type="error" showIcon />
-          <Input
-            name="email"
-            placeholder={t('auth.field.email')}
-            autoComplete="email"
-            prefix={<UserOutlined className="site-form-item-icon" />}
-          />
-          <Input
-            name="password"
-            type="password"
-            placeholder={t('auth.field.password')}
-            autoComplete="current-password"
-            prefix={<LockOutlined className="site-form-item-icon" />}
-          />
-          <Checkbox
-            name="rememberMe"
-            title={t('auth.field.rememberMe')}
-            className={classes.secondaryTextAuth}
-          />
-          <Button type="primary" title={t('auth.signin')} />
-          <Link to="/password/forgot" className={classes.secondaryTextAuthButton}>
-            {t('auth.forgotPassword')}
-          </Link>
-        </Form>
-      </div>
-      <Link to="/signup" className={classes.secondaryTextAuthButton}>{t('auth.createAccount')}</Link>
-    </AuthBlock>
+    <div className={styles.authContent}>
+      <h1 className={styles.primaryText}>{t('auth.signin')}</h1>
+      <Form
+        name="signin"
+        initialValues={signinInitialValues}
+        validationSchema={signinValidationSchema}
+        onSubmit={signinOnSubmit}
+      >
+        <Alert error={alert.error} showIcon />
+        <Input
+          name="email"
+          placeholder={t('form.email.field')}
+          autoComplete="email"
+          prefix={<UserOutlined className="site-form-item-icon" />}
+        />
+        <Input
+          name="password"
+          type="password"
+          placeholder={t('form.password.field')}
+          autoComplete="current-password"
+          prefix={<LockOutlined className="site-form-item-icon" />}
+        />
+        <Checkbox
+          name="rememberMe"
+          title={t('auth.rememberMe')}
+        />
+        <Button type="primary" title={t('auth.signin')} />
+        <Link to="/password/forgot" className={styles.textButton}>{t('auth.forgotPassword')}</Link>
+      </Form>
+      <Link to="/signup" className={styles.textButton}>{t('auth.createAccount')}</Link>
+    </div>
   );
 };
 

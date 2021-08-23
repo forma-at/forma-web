@@ -2,27 +2,22 @@ import React, { useEffect, useState } from 'react';
 import { useSelector, useDispatch, userActions, schoolActions, teacherActions } from '../store';
 import { UserType } from '../types/User';
 import api from '../api';
-import FormaLoading from '../components/FormaLoading';
-import DetectLanguage from '../components/DetectLanguage';
+import { Loading } from '../components';
 import Authentication from './Authentication';
-import School from './Dashboard/School';
-import Teacher from './Dashboard/Teacher';
-import styles from '../scss/App.module.scss';
+import Dashboard from './Dashboard';
 
 const App = () => {
   const dispatch = useDispatch();
   const { token, isLoggedIn } = useSelector((state) => state.user);
-  const { isSchoolAccount } = useSelector((state) => state.school);
-  const { isTeacherAccount } = useSelector((state) => state.teacher);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     api.getSelfData()
       .then((res) => {
         const { user, school, teacher } = res.data;
-        dispatch(userActions.update({ user }));
-        if (user.type === UserType.school) dispatch(schoolActions.init({ school }));
-        if (user.type === UserType.teacher) dispatch(teacherActions.init({ teacher }));
+        dispatch(userActions.update({ user, school, teacher }));
+        if (user.type === UserType.school) dispatch(schoolActions.update({ school }));
+        if (user.type === UserType.teacher) dispatch(teacherActions.update({ teacher }));
       })
       .catch(() => {
         dispatch(userActions.reset());
@@ -34,16 +29,13 @@ const App = () => {
       });
   }, [token]);
 
-  if (loading) return <FormaLoading />;
-  return (
-    <div className={styles.app}>
-      <DetectLanguage>
-        {!isLoggedIn && <Authentication />}
-        {isLoggedIn && isSchoolAccount && <School />}
-        {isLoggedIn && isTeacherAccount && <Teacher />}
-      </DetectLanguage>
-    </div>
-  );
+  if (loading) {
+    return <Loading />;
+  } else if (isLoggedIn) {
+    return <Dashboard />;
+  } else {
+    return <Authentication />;
+  }
 };
 
 export default App;

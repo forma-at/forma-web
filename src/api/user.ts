@@ -49,10 +49,10 @@ export const getUser = (userId: string) => {
 };
 
 export const createUser = (
-  type: string, email: string, firstName: string, lastName: string, password: string, language: string,
+  type: string, firstName: string, lastName: string, email: string, phone: string, password: string, language: string,
 ) => {
   return apiClient(false).put<OkResponseWithToken>('/user', {
-    type, email, firstName, lastName, password, language,
+    type, firstName, lastName, email, phone, password, language,
   });
 };
 
@@ -69,7 +69,7 @@ export const verifyUser = (userId: string, code: string) => {
 };
 
 export const updateUserProfile = (userId: string, currentPassword: string, update: {
-  email?: string, phone?: string, firstName?: string, lastName?: string, password?: string
+  firstName?: string, lastName?: string, email?: string, phone?: string, password?: string
 }) => {
   return apiClient(true).post<OkResponseWithUser>(`/user/${userId}/profile`, {
     currentPassword,

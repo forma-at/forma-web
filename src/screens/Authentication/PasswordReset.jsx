@@ -6,70 +6,68 @@ import * as yup from 'yup';
 import queryString from 'query-string';
 import api from '../../api';
 import { Form, Input, Button, Alert } from '../../components';
-import AuthBlock from '../../components/AuthBlock';
-import classes from '../../scss/AuthBlock.module.scss';
+import styles from '../../scss/Authentication.module.scss';
 
 const PasswordReset = () => {
   const { t } = useTranslation();
   const location = useLocation();
-  const [error, setError] = useState(null);
-  const [success, setSuccess] = useState(null);
+  const [alert, setAlert] = useState({});
 
-  const initialValues = { password: '', confirm: '' };
+  const passwordResetInitialValues = { password: '', confirm: '' };
 
-  const validationSchema = yup.object({
-    password: yup.string().required(t('auth.required.password')),
-    confirm: yup.string().test('passwords-match', t('auth.error.passwordMismatch'), (value, context) => (
+  const passwordResetValidationSchema = yup.object({
+    newPassword: yup.string().required(t('form.password.required')),
+    confirmPassword: yup.string().test('passwords-match', t('form.confirmPassword.mismatch'), (value, context) => (
       value === context.parent.password
     )),
   });
 
-  const onSubmit = async ({ password }) => {
+  const passwordResetOnSubmit = async ({ newPassword }) => {
     try {
       const { userId, code } = queryString.parse(location.search);
-      if (!userId || !code) return setError(t('auth.error.resetCodeInvalid'));
-      await api.resetPassword(userId, code, password);
-      if (error) setError(null);
-      setSuccess(t('auth.success.resetPassword'));
+      if (!userId || !code) return setAlert({ error: t('auth.error.resetCodeInvalid') });
+      await api.resetPassword(userId, code, newPassword);
+      setAlert({ success: t('auth.success.resetPassword') });
     } catch (err) {
-      if (success) setSuccess(null);
       if (err?.response?.status === 404) {
-        setError(t('auth.error.resetCodeInvalid'));
+        setAlert({ error: t('auth.error.resetCodeInvalid') });
       } else if (err?.response?.status === 400) {
-        setError(t('auth.error.passwordWeak'));
+        setAlert({ error: t('form.newPassword.tooWeak') });
       } else {
-        setError(t('general.error.unexpected'));
+        setAlert({ error: t('general.error.unexpected') });
       }
     }
   };
 
   return (
-    <AuthBlock>
-      <div className={classes.authElementsBlock}>
-        <h1 className={classes.primaryText}>{t('auth.resetPassword')}</h1>
-        <p className={classes.alertSecondary}>{t('auth.resetPasswordInfo')}</p>
-        <Form name="resetPwd" initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
-          <Alert shown={!!error} message={error} type="error" showIcon />
-          <Alert shown={!!success} message={success} type="success" showIcon />
-          <Input
-            name="password"
-            type="password"
-            placeholder={t('auth.field.newPassword')}
-            autoComplete="new-password"
-            prefix={<LockOutlined className="site-form-item-icon" />}
-          />
-          <Input
-            name="confirm"
-            type="password"
-            placeholder={t('auth.field.confirmPassword')}
-            autoComplete="new-password"
-            prefix={<LockOutlined className="site-form-item-icon" />}
-          />
-          <Button type="primary" title={t('auth.resetPassword')} />
-        </Form>
-      </div>
-      <Link to="/signin" className={classes.secondaryTextAuthButton}>{t('general.back')}</Link>
-    </AuthBlock>
+    <div className={styles.authContent}>
+      <h1 className={styles.primaryText}>{t('auth.resetPassword')}</h1>
+      <p className={styles.information}>{t('auth.resetPasswordInfo')}</p>
+      <Form
+        name="passwordReset"
+        initialValues={passwordResetInitialValues}
+        validationSchema={passwordResetValidationSchema}
+        onSubmit={passwordResetOnSubmit}
+      >
+        <Alert error={alert.error} success={alert.success} showIcon />
+        <Input
+          name="newPassword"
+          type="password"
+          placeholder={t('form.newPassword.field')}
+          autoComplete="new-password"
+          prefix={<LockOutlined className="site-form-item-icon" />}
+        />
+        <Input
+          name="confirmPassword"
+          type="password"
+          placeholder={t('form.confirmPassword.field')}
+          autoComplete="new-password"
+          prefix={<LockOutlined className="site-form-item-icon" />}
+        />
+        <Button type="primary" title={t('auth.resetPassword')} />
+      </Form>
+      <Link to="/signin" className={styles.textButton}>{t('auth.back')}</Link>
+    </div>
   );
 };
 

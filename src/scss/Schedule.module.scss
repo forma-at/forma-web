@@ -1,0 +1,142 @@
+$white: #ffffff;
+$light: #55b79f;
+$darkest: #459b87;
+$dark: #49a38c;
+$highlight: #90f2e1;
+$darkerThanDarkest: #2d6a65;
+$grey: #8a8a8a;
+$lightgrey: #bababa;
+
+.calendar {
+  font-family: Alata, sans-serif;
+  font-style: normal;
+  font-weight: normal;
+  color: $grey;
+  padding: 30px;
+  border-radius: 30px;
+}
+
+.dataBox {
+  margin: 30px;
+  background-color: $white;
+  border-radius: 30px;
+}
+
+.newClassHeader {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  padding: 30px;
+  justify-content: space-between;
+}
+
+.leftMenuTextPrime {
+  font-family: Lato, sans-serif;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 25px;
+  line-height: 130%; // or 32px
+  display: flex;
+  align-items: center;
+  text-align: center;
+  text-indent: 1px;
+  color: $grey;
+}
+
+.newClassButton {
+  color: #ffffff;
+  font-family: Alata, serif;
+  border-color: $dark;
+  background-color: $dark;
+
+  &:hover, &:active, &:focus {
+    background-color: $darkerThanDarkest;
+    border-color: $darkerThanDarkest;
+    color: #ffffff;
+  }
+}
+
+.mainBlock {
+  min-width: 376px;
+  max-width: 100%;
+  background-color: $white;
+  border-radius: 30px;
+}
+
+.textPrimary {
+  font-family: Alata, sans-serif;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 23px; // or 34px
+  display: flex;
+  justify-content: flex-start;
+  text-indent: 1px;
+  padding: 15px 20px 15px 15px;
+  color: $grey;
+}
+
+.rowElement {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  padding: 10px;
+}
+
+.columnElement {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.textSecondary {
+  font-family: Alata, sans-serif;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 15px;
+  line-height: 150%; // identical to box height, or 22px
+  display: flex;
+  align-items: center;
+  text-indent: 1px;
+  padding-left: 15px;
+  padding-bottom: 15px;
+  color: $grey;
+}
+
+.select {
+  margin-bottom: 15px;
+  padding-left: 15px;
+  color: $lightgrey;
+  font-family: Alata, sans-serif;
+  font-style: normal;
+  font-weight: normal;
+}
+
+.selectTime {
+  height: 50px;
+  margin: 15px;
+}
+
+.divider {
+  min-width: 60%;
+  display: flex;
+  align-items: center;
+  max-width: 80%;
+  padding-left: 15px;
+  margin: 0;
+}
+
+.calendarSmall {
+  width: 300px;
+  border: 1px solid #f0f0f0;
+  border-radius: 5px;
+  margin: 15px;
+}
+
+.textField {
+  margin: 15px;
+  width: auto;
+  color: $lightgrey;
+  font-family: Alata, sans-serif;
+  font-style: normal;
+  font-weight: normal;
+}

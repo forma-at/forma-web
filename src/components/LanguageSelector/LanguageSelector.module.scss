@@ -1,0 +1,16 @@
+.languageSelector {
+  color: #49a38c;
+  text-align: center;
+
+  &:hover {
+    color: #2d6a65;
+  }
+
+  &:active {
+    color: #2d6a65;
+  }
+
+  &:focus {
+    color: #49a38c;
+  }
+}

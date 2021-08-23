@@ -1,106 +1,117 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { UserOutlined, LockOutlined } from '@ant-design/icons';
+import { UserOutlined, LockOutlined, PhoneOutlined } from '@ant-design/icons';
 import { Link } from 'react-router-dom';
 import * as yup from 'yup';
 import api from '../../api';
 import { useDispatch, userActions } from '../../store';
 import { Form, Input, Button, Radio, Alert } from '../../components';
-import AuthBlock from '../../components/AuthBlock';
-import classes from '../../scss/AuthBlock.module.scss';
+import { isName, isPhone } from '../../utils/helpers';
+import styles from '../../scss/Authentication.module.scss';
 
 const Signup = () => {
   const { t, i18n } = useTranslation();
   const dispatch = useDispatch();
-  const [error, setError] = useState(null);
+  const [alert, setAlert] = useState({});
 
-  const initialValues = {
-    email: '',
+  const signupInitialValues = {
     firstName: '',
     lastName: '',
+    email: '',
+    phone: '',
     password: '',
     confirm: '',
     type: 'teacher',
   };
 
-  const validationSchema = yup.object({
-    email: yup.string().email(t('auth.error.invalidEmail')).required(t('auth.required.email')),
-    firstName: yup.string().matches(/^[a-zA-Z\.\-']+$/gi, t('auth.error.name')).required(t('auth.required.firstName')),
-    lastName: yup.string().matches(/^[a-zA-Z\.\-']+$/gi, t('auth.error.name')).required(t('auth.required.lastName')),
-    password: yup.string().required(t('auth.required.password')),
-    confirm: yup.string().test('passwords-match', t('auth.error.passwordMismatch'), (value, context) => (
-      value === context.parent.password
+  const signupValidationSchema = yup.object({
+    firstName: yup.string().test('is-name', t('form.firstName.invalid'), isName).required(t('form.firstName.required')),
+    lastName: yup.string().test('is-name', t('form.lastName.invalid'), isName).required(t('form.lastName.required')),
+    email: yup.string().email(t('form.email.invalid')).required(t('form.email.required')),
+    phone: yup.string().test('is-phone', t('form.phone.invalid'), isPhone),
+    newPassword: yup.string().required(t('form.newPassword.required')),
+    confirmPassword: yup.string().test('passwords-match', t('form.confirmPassword.mismatch'), (value, context) => (
+      value === context.parent.newPassword
     )),
-    type: yup.string().required(t('auth.required.type')),
+    type: yup.string().required(t('form.type.required')),
   });
 
-  const onSubmit = async ({ email, firstName, lastName, password, type }, actions) => {
+  const signupOnSubmit = async ({ firstName, lastName, email, phone, newPassword, type }, actions) => {
     try {
-      const response = await api.createUser(type, email, firstName, lastName, password, i18n.language);
+      const response = await api.createUser(type, firstName, lastName, email, phone, newPassword, i18n.language);
       const { token } = response.data;
       dispatch(userActions.login({ token, rememberMe: true }));
     } catch (err) {
       if (err?.response?.status === 400) {
         const { details } = err.response.data;
-        if ('email' in details) actions.setFieldError('email', t('auth.error.emailInUse'));
-        if ('password' in details) actions.setFieldError('password', t('auth.error.passwordWeak'));
-        setError(t('auth.error.signupFailed'));
+        if ('email' in details) actions.setFieldError('email', t('form.email.inUse'));
+        if ('password' in details) actions.setFieldError('newPassword', t('form.newPassword.tooWeak'));
+        setAlert({ error: t('auth.error.signupFailed') });
       } else {
-        setError(t('general.error.unexpected'));
+        setAlert({ error: t('general.error.unexpected') });
       }
     }
   };
 
   return (
-    <AuthBlock>
-      <div className={classes.authElementsBlock}>
-        <h1 className={classes.primaryText}>{t('auth.signup')}</h1>
-        <Form name="signup" initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
-          <Alert shown={!!error} message={error} type="error" showIcon />
-          <Input
-            name="email"
-            placeholder={t('auth.field.email')}
-            autoComplete="email"
-            prefix={<UserOutlined className="site-form-item-icon" />}
-          />
-          <Input
-            name="firstName"
-            placeholder={t('auth.field.firstName')}
-            autoComplete="given-name"
-            prefix={<UserOutlined className="site-form-item-icon" />}
-          />
-          <Input
-            name="lastName"
-            placeholder={t('auth.field.lastName')}
-            autoComplete="family-name"
-            prefix={<UserOutlined className="site-form-item-icon" />}
-          />
-          <Input
-            name="password"
-            type="password"
-            placeholder={t('auth.field.password')}
-            autoComplete="new-password"
-            prefix={<LockOutlined className="site-form-item-icon" />}
-          />
-          <Input
-            name="confirm"
-            type="password"
-            placeholder={t('auth.field.confirmPassword')}
-            autoComplete="new-password"
-            prefix={<LockOutlined className="site-form-item-icon" />}
-          />
-          <Radio
-            name="type"
-            options={[
-              { label: t('auth.field.teacher'), value: 'teacher' },
-              { label: t('auth.field.school'), value: 'school' },
-            ]}
-          />
-          <Button type="primary" title={t('auth.signup')} />
-        </Form>
-      </div>
-      <Link to="/signin" className={classes.secondaryTextAuthButton}>{t('general.back')}</Link>
-    </AuthBlock>
+    <div className={styles.authContent}>
+      <h1 className={styles.primaryText}>{t('auth.signup')}</h1>
+      <Form
+        name="signup"
+        initialValues={signupInitialValues}
+        validationSchema={signupValidationSchema}
+        onSubmit={signupOnSubmit}
+      >
+        <Alert error={alert.error} showIcon />
+        <Input
+          name="firstName"
+          placeholder={t('form.firstName.field')}
+          autoComplete="given-name"
+          prefix={<UserOutlined className="site-form-item-icon" />}
+        />
+        <Input
+          name="lastName"
+          placeholder={t('form.lastName.field')}
+          autoComplete="family-name"
+          prefix={<UserOutlined className="site-form-item-icon" />}
+        />
+        <Input
+          name="email"
+          placeholder={t('form.email.field')}
+          autoComplete="email"
+          prefix={<UserOutlined className="site-form-item-icon" />}
+        />
+        <Input
+          name="phone"
+          placeholder={t('form.phone.field')}
+          autoComplete="tel"
+          prefix={<PhoneOutlined className="site-form-item-icon" />}
+        />
+        <Input
+          name="newPassword"
+          type="password"
+          placeholder={t('form.newPassword.field')}
+          autoComplete="new-password"
+          prefix={<LockOutlined className="site-form-item-icon" />}
+        />
+        <Input
+          name="confirmPassword"
+          type="password"
+          placeholder={t('form.confirmPassword.field')}
+          autoComplete="new-password"
+          prefix={<LockOutlined className="site-form-item-icon" />}
+        />
+        <Radio
+          name="type"
+          options={[
+            { label: t('auth.schoolType'), value: 'school' },
+            { label: t('auth.teacherType'), value: 'teacher' },
+          ]}
+        />
+        <Button type="primary" title={t('auth.signup')} />
+      </Form>
+      <Link to="/signin" className={styles.textButton}>{t('auth.back')}</Link>
+    </div>
   );
 };
 
