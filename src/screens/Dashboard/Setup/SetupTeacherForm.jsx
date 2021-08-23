@@ -29,7 +29,7 @@ const SetupTeacherForm = () => {
   };
 
   const onDeleteLanguage = (language) => {
-    setSubjects((prevState) => prevState.filter((l) => l !== language));
+    setLanguages((prevState) => prevState.filter((l) => l !== language));
   };
 
   const filterFunction = (inputValue, option) => {
