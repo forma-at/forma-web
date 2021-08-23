@@ -1,7 +1,7 @@
 {
   "general": {
     "forma": "Forma",
-    "logo": "TODO",
+    "logo": "Forman logo",
     "loading": "Ladataan",
     "languages": {
       "language": "Kieli",
@@ -16,12 +16,12 @@
     "firstName": {
       "field": "Etunimi",
       "required": "Etunimi vaaditaan.",
-      "invalid": "TODO"
+      "invalid": "Etunimi on kirjoitettu väärin (sallittu vain: a-z . - ')."
     },
     "lastName": {
       "field": "Sukunimi",
       "required": "Sukunimi vaaditaan.",
-      "invalid": "TODO"
+      "invalid": "Sukunimi on kirjoitettu väärin (sallittu vain: a-z . - ')."
     },
     "email": {
       "field": "Sähköposti",
@@ -31,7 +31,7 @@
     },
     "phone": {
       "field": "Puhelin numero",
-      "invalid": "TODO"
+      "invalid": "Käytä muotoa (+358505550642)."
     },
     "password": {
       "field": "Salasana",
@@ -73,8 +73,8 @@
         "required": "Koulun kaupunki vaaditaan."
       },
       "state": {
-        "field": "TODO",
-        "required": "TODO"
+        "field": "Paikkakunta",
+        "required": "Koulun paikkakunta vaaditaan."
       },
       "country": {
         "field": "Koulun maa",
@@ -120,7 +120,7 @@
     "title": "Setup",
     "schoolSetup": "Täytä koulun tarvittavat tiedot",
     "teacherSetup": "Täytä opettajan tarvittavat tiedot",
-    "continue": "TODO",
+    "continue": "Jatka",
     "cancel": "Kumoa"
   },
   "sidebar": {
@@ -169,21 +169,21 @@
   },
   "settings": {
     "title": "Settings",
-    "updateProfile": "TODO",
-    "updatePassword": "TODO",
-    "updateSchool": "TODO",
-    "deleteAccount": "TODO",
+    "updateProfile": "Päivitä profiili",
+    "updatePassword": "Päivitä salasana",
+    "updateSchool": "Päivitä koulun tiedot",
+    "deleteAccount": "Poista käyttäjä",
     "error": {
-      "updateProfile": "TODO",
-      "updatePassword": "TODO",
-      "updateSchool": "TODO",
-      "deleteAccount": "TODO"
+      "updateProfile": "Profiilin päivittäminen epäonnistui.",
+      "updatePassword": "Salasanan päivittäminen epäonnistui.",
+      "updateSchool": "Koulun tietojen päivittäminen epäonnistui.",
+      "deleteAccount": "Poistaminen epäonnistui."
     },
     "success": {
-      "updateProfile": "TODO",
-      "updatePassword": "TODO",
-      "updateSchool": "TODO",
-      "deleteAccount": "TODO"
+      "updateProfile": "Profiilin päivittäminen onnistui!",
+      "updatePassword": "Salasanan päivittäminen onnistui!",
+      "updateSchool": "Koulun tietojen päivittäminen onnistui!",
+      "deleteAccount": "Käyttäjä poistettu!"
     }
   },
   "subjects": {
