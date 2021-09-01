@@ -29,6 +29,7 @@
     flex-direction: column;
     justify-content: flex-start;
     padding: 20px;
+    text-align: center;
 
     input {
       width: 100%;
@@ -38,13 +39,6 @@
       resize: none;
     }
   }
-}
-
-.subjectList {
-  display: grid;
-  width: 100%;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  margin: 5px;
 }
 
 .primaryText {
