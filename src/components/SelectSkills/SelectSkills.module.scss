@@ -1,0 +1,49 @@
+// SelectSkills component styles
+
+$white: #ffffff;
+$grey: #8a8a8a;
+$black: #393939;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.selector {
+  width: 200px;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(160px, 1fr));
+  margin: 5px 5px 25px 5px;
+}
+
+.item {
+  width: 150px;
+  height: 39px;
+  font-family: Alata, sans-serif;
+  font-style: normal;
+  font-weight: normal;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 15px;
+  padding: 10px;
+  border-radius: 15px;
+}
+
+.deleteButton {
+  font-size: 15px;
+  color: $white;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  border-color: $grey;
+  background-color: $grey;
+
+  &:hover, &:active, &:focus {
+    background-color: $black;
+    border-color: $black;
+  }
+}
