@@ -1,4 +1,6 @@
-export const subjectColors = {
+export const subjectColors: {
+  [key: string]: string;
+} = {
   physics: '#D8DEFF',
   math: '#FFEBD9',
   pe: '#F0D1FF',
@@ -8,7 +10,9 @@ export const subjectColors = {
   history: '#B9FFF3',
 };
 
-export const languageColors = {
+export const languageColors: {
+  [key: string]: string;
+} = {
   finnish: '#D8DEFF',
   english: '#FFEBD9',
   swedish: '#F0D1FF',
