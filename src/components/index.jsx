@@ -8,3 +8,4 @@ export { default as Loading } from './Loading/Loading';
 export { default as Logo } from './Logo/Logo';
 export { default as Modal } from './Modal/Modal';
 export { default as Radio } from './Radio/Radio';
+export { default as TextArea } from './TextArea/TextArea';
