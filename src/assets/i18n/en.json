@@ -58,27 +58,27 @@
     "school": {
       "name": {
         "field": "Name",
-        "required": "The school's name is required."
+        "required": "The name is required."
       },
       "street": {
         "field": "Street",
-        "required": "The school's street is required."
+        "required": "The street is required."
       },
       "zip": {
         "field": "Postal code",
-        "required": "The school's postal code is required."
+        "required": "The postal code is required."
       },
       "city": {
         "field": "City",
-        "required": "The school's city is required."
+        "required": "The city is required."
       },
       "state": {
         "field": "State",
-        "required": "The school's state is required."
+        "required": "The state is required."
       },
       "country": {
         "field": "Country",
-        "required": "The school's country is required."
+        "required": "The country is required."
       },
       "description": {
         "field": "Description"
@@ -86,10 +86,12 @@
     },
     "teacher": {
       "subjects": {
-        "field": "Choose subjects"
+        "field": "Choose subjects",
+        "required": "Please choose at least one subject."
       },
       "languages": {
-        "field": "Choose languages"
+        "field": "Choose languages",
+        "required": "Please choose at least one language."
       }
     }
   },
@@ -121,7 +123,11 @@
     "schoolSetup": "Fill required details for school",
     "teacherSetup": "Fill required details for teacher",
     "continue": "Continue",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "error": {
+      "schoolSetup": "Failed to set up school account.",
+      "teacherSetup": "Failed to set up teacher account."
+    }
   },
   "sidebar": {
     "schedule": "Schedule",

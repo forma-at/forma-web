@@ -57,28 +57,28 @@
     },
     "school": {
       "name": {
-        "field": "Koulun nimi",
-        "required": "Koulun nimi vaaditaan."
+        "field": "Nimi",
+        "required": "Nimi vaaditaan."
       },
       "street": {
-        "field": "Koulun katu",
-        "required": "Koulun katu vaaditaan."
+        "field": "Katu",
+        "required": "Katu vaaditaan."
       },
       "zip": {
-        "field": "Koulun postinumero",
-        "required": "Koulun postinumero vaaditaan."
+        "field": "Postinumero",
+        "required": "Postinumero vaaditaan."
       },
       "city": {
-        "field": "Koulun kaupunki",
-        "required": "Koulun kaupunki vaaditaan."
+        "field": "Kaupunki",
+        "required": "Kaupunki vaaditaan."
       },
       "state": {
         "field": "Paikkakunta",
-        "required": "Koulun paikkakunta vaaditaan."
+        "required": "Paikkakunta vaaditaan."
       },
       "country": {
-        "field": "Koulun maa",
-        "required": "Koulun maa vaaditaan."
+        "field": "Maa",
+        "required": "Maa vaaditaan."
       },
       "description": {
         "field": "Kuvaus"
@@ -86,10 +86,12 @@
     },
     "teacher": {
       "subjects": {
-        "field": "Valitse omat aineet"
+        "field": "Valitse omat aineet",
+        "required": "TODO"
       },
       "languages": {
-        "field": "Valitse omat kielet"
+        "field": "Valitse omat kielet",
+        "required": "TODO"
       }
     }
   },
@@ -121,7 +123,11 @@
     "schoolSetup": "Täytä koulun tarvittavat tiedot",
     "teacherSetup": "Täytä opettajan tarvittavat tiedot",
     "continue": "Jatka",
-    "cancel": "Kumoa"
+    "cancel": "Kumoa",
+    "error": {
+      "schoolSetup": "TODO",
+      "teacherSetup": "TODO"
+    }
   },
   "sidebar": {
     "schedule": "Lukujärjestys",
