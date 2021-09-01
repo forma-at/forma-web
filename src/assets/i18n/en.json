@@ -87,11 +87,13 @@
     "teacher": {
       "subjects": {
         "field": "Choose subjects",
-        "required": "Please choose at least one subject."
+        "required": "Please choose at least one subject.",
+        "invalid": "One or more subjects are invalid."
       },
       "languages": {
         "field": "Choose languages",
-        "required": "Please choose at least one language."
+        "required": "Please choose at least one language.",
+        "invalid": "One or more languages are invalid."
       }
     }
   },
@@ -193,19 +195,42 @@
     }
   },
   "subjects": {
-    "math": "Mathematics",
+    "mathematics": "Mathematics",
     "physics": "Physics",
-    "pe": "Physical Eductaion",
-    "health": "Health",
-    "chem": "Chemistry",
+    "informationTechnology": "Information Technology",
+    "biology": "Biology",
+    "ethics": "Ethics",
+    "history": "History",
+    "chemistry": "Chemistry",
+    "art": "Art",
+    "geography": "Geography",
+    "handicraft": "Handicraft",
+    "physicalEducation": "Physical Education",
+    "music": "Music",
     "religion": "Religion",
-    "history": "History"
+    "finnishLanguage": "Finnish Language",
+    "russianLanguage": "Russian Language",
+    "englishLanguage": "English Language",
+    "finnishForForeigners": "Finnish for Foreigners",
+    "spanishLanguage": "Spanish Language",
+    "swedishLanguage": "Swedish Language",
+    "socialStudies": "Social Studies",
+    "healthEducation": "Health Education",
+    "domesticScience": "Domestic Science",
+    "studentGuidance": "Student Guidance"
   },
   "languages": {
-    "finnish": "Finnish",
     "english": "English",
+    "finnish": "Finnish",
     "swedish": "Swedish",
     "french": "French",
-    "spanish": "Spanish"
+    "spanish": "Spanish",
+    "german": "German",
+    "chinese": "Chinese",
+    "estonian": "Estonian",
+    "dutch": "Dutch",
+    "norwegian": "Norwegian",
+    "ukranian": "Ukrainian",
+    "hungarian": "Hungarian"
   }
 }

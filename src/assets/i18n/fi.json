@@ -87,11 +87,13 @@
     "teacher": {
       "subjects": {
         "field": "Valitse omat aineet",
-        "required": "TODO"
+        "required": "TODO",
+        "invalid": "TODO"
       },
       "languages": {
         "field": "Valitse omat kielet",
-        "required": "TODO"
+        "required": "TODO",
+        "invalid": "TODO"
       }
     }
   },
@@ -193,19 +195,42 @@
     }
   },
   "subjects": {
-    "math": "Matematiika",
+    "mathematics": "Matematiika",
     "physics": "Fysiikka",
-    "pe": "Liikunta",
-    "health": "Terveystieto",
-    "chem": "Kemia",
+    "informationTechnology": "TODO",
+    "biology": "TODO",
+    "ethics": "TODO",
+    "history": "Historia",
+    "chemistry": "TODO",
+    "art": "TODO",
+    "geography": "TODO",
+    "handicraft": "TODO",
+    "physicalEducation": "Liikunta",
+    "music": "TODO",
     "religion": "Uskonto",
-    "history": "Historia"
+    "finnishLanguage": "TODO",
+    "russianLanguage": "TODO",
+    "englishLanguage": "TODO",
+    "finnishForForeigners": "TODO",
+    "spanishLanguage": "TODO",
+    "swedishLanguage": "TODO",
+    "socialStudies": "TODO",
+    "healthEducation": "Terveystieto",
+    "domesticScience": "TODO",
+    "studentGuidance": "TODO"
   },
   "languages": {
-    "finnish": "Suomi",
     "english": "Englanti",
+    "finnish": "Suomi",
     "swedish": "Ruotsi",
     "french": "Ranska",
-    "spanish": "Espanja"
+    "spanish": "Espanja",
+    "german": "TODO",
+    "chinese": "TODO",
+    "estonian": "TODO",
+    "dutch": "TODO",
+    "norwegian": "TODO",
+    "ukranian": "TODO",
+    "hungarian": "Unkaria"
   }
 }
