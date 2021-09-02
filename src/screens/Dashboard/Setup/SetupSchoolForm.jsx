@@ -2,13 +2,12 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as yup from 'yup';
 import api from '../../../api';
+import { useDispatch, userActions, membershipsActions } from '../../../store';
 import { Alert, Button, Form, Input, TextArea } from '../../../components';
-import { useDispatch, useSelector, schoolActions, userActions } from '../../../store';
 
 const SetupSchoolForm = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
-  const { user } = useSelector((state) => state.user);
   const [alert, setAlert] = useState({});
 
   const schoolSetupInitialValues = {
@@ -35,8 +34,7 @@ const SetupSchoolForm = () => {
     try {
       const address = { street, zip, city, state, country };
       const response = await api.createSchool(name, address, description);
-      dispatch(schoolActions.update({ school: response.data.school }));
-      dispatch(userActions.update({ user, school: response.data.school }));
+      dispatch(userActions.updateSchool({ school: response.data.school }));
     } catch (err) {
       if (err?.response?.status === 400) {
         setAlert({ error: t('setup.error.schoolSetup') });
@@ -48,7 +46,7 @@ const SetupSchoolForm = () => {
 
   const logout = () => {
     dispatch(userActions.reset());
-    dispatch(schoolActions.reset());
+    dispatch(membershipsActions.reset());
   };
 
   return (

@@ -1,4 +1,3 @@
 export * from './store';
-export { schoolActions } from './school';
-export { teacherActions } from './teacher';
+export { membershipsActions } from './memberships';
 export { userActions } from './user';

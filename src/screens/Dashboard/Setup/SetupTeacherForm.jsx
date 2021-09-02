@@ -2,13 +2,12 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as yup from 'yup';
 import api from '../../../api';
+import { useDispatch, userActions, membershipsActions } from '../../../store';
 import { Alert, Button, Form, SelectSkills } from '../../../components';
-import { useDispatch, useSelector, teacherActions, userActions } from '../../../store';
 
 const SetupTeacherForm = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
-  const { user } = useSelector((state) => state.user);
   const [alert, setAlert] = useState({});
 
   const teacherSetupInitialValues = {
@@ -24,8 +23,7 @@ const SetupTeacherForm = () => {
   const teacherSetupOnSubmit = async ({ subjects, languages }, actions) => {
     try {
       const response = await api.createTeacher(subjects, languages);
-      dispatch(teacherActions.update({ teacher: response.data.teacher }));
-      dispatch(userActions.update({ user, teacher: response.data.teacher }));
+      dispatch(userActions.updateTeacher({ teacher: response.data.teacher }));
     } catch (err) {
       if (err?.response?.status === 400) {
         const { details } = err.response.data;
@@ -40,7 +38,7 @@ const SetupTeacherForm = () => {
 
   const logout = () => {
     dispatch(userActions.reset());
-    dispatch(teacherActions.reset());
+    dispatch(membershipsActions.reset());
   };
 
   return (

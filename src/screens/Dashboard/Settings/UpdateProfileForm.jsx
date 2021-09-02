@@ -33,7 +33,7 @@ const UpdateProfileForm = () => {
     try {
       const update = { firstName, lastName, email, phone };
       const response = await api.updateUserProfile(user.id, currentPassword, update);
-      dispatch(userActions.update({ user: response.data.user }));
+      dispatch(userActions.updateUser({ user: response.data.user }));
       actions.setFieldValue('currentPassword', '');
       actions.setFieldTouched('currentPassword', false);
       setAlert({ success: t('settings.success.updateProfile') });

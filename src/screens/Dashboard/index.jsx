@@ -11,7 +11,7 @@ import {
   SettingOutlined,
   LogoutOutlined,
 } from '@ant-design/icons';
-import { useDispatch, useSelector, userActions, schoolActions, teacherActions } from '../../store';
+import { useDispatch, useSelector, userActions } from '../../store';
 import { LanguageSelector, Logo } from '../../components';
 import Schedule from './Schedule/Schedule';
 import Schools from './Schools/Schools';
@@ -28,8 +28,6 @@ const Dashboard = () => {
 
   const logout = () => {
     dispatch(userActions.reset());
-    dispatch(schoolActions.reset());
-    dispatch(teacherActions.reset());
   };
 
   return (
