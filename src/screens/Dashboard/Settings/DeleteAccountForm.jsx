@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as yup from 'yup';
 import { LockOutlined } from '@ant-design/icons';
-import { useDispatch, useSelector, userActions } from '../../../store';
-import { Alert, Button, Form, Input } from '../../../components';
 import api from '../../../api';
+import { useDispatch, useSelector, userActions, membershipsActions } from '../../../store';
+import { Alert, Button, Form, Input } from '../../../components';
 
 const DeleteAccountForm = () => {
   const { t } = useTranslation();
@@ -24,6 +24,7 @@ const DeleteAccountForm = () => {
     try {
       await api.deleteUser(user.id, currentPassword);
       dispatch(userActions.reset());
+      dispatch(membershipsActions.reset());
     } catch (err) {
       if (err?.response?.status === 400) {
         actions.setFieldError('currentPassword', t('form.currentPassword.incorrect'));

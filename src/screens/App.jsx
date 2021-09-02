@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useSelector, useDispatch, userActions } from '../store';
+import { useSelector, useDispatch, userActions, membershipsActions } from '../store';
 import api from '../api';
 import { Loading } from '../components';
 import Authentication from './Authentication';
@@ -18,6 +18,7 @@ const App = () => {
       })
       .catch(() => {
         dispatch(userActions.reset());
+        dispatch(membershipsActions.reset());
       })
       .finally(() => {
         setLoading(false);

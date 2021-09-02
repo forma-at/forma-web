@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as yup from 'yup';
 import { LockOutlined, UserOutlined, MailOutlined, PhoneOutlined } from '@ant-design/icons';
+import api from '../../../api';
 import { useDispatch, userActions, useSelector } from '../../../store';
 import { Alert, Button, Form, Input } from '../../../components';
-import api from '../../../api';
 import { isName, isPhone } from '../../../utils/helpers';
 
 const UpdateProfileForm = () => {
