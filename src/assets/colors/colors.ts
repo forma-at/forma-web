@@ -22,7 +22,7 @@ export const subjectColors: {
   swedishLanguage: '#EEEEEE',
   socialStudies: '#EEEEEE',
   healthEducation: '#F3F4B0',
-  domesticScience: '#EEEEEE',
+  homeEconomics: '#EEEEEE',
   studentGuidance: '#EEEEEE',
 };
 

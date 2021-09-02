@@ -87,13 +87,13 @@
     "teacher": {
       "subjects": {
         "field": "Valitse omat aineet",
-        "required": "TODO",
-        "invalid": "TODO"
+        "required": "Valitse ainakin yksi aine.",
+        "invalid": "Yksi tai useampi aine on virheellinen."
       },
       "languages": {
         "field": "Valitse omat kielet",
-        "required": "TODO",
-        "invalid": "TODO"
+        "required": "Valitse ainakin yksi kieli.",
+        "invalid": "Yksi tai useampi kieli on virheellinen."
       }
     }
   },
@@ -127,8 +127,8 @@
     "continue": "Jatka",
     "cancel": "Kumoa",
     "error": {
-      "schoolSetup": "TODO",
-      "teacherSetup": "TODO"
+      "schoolSetup": "Koulu käyttäjän luominen epäonnistui.",
+      "teacherSetup": "Opettaja käyttäjän luominen epäonnistui."
     }
   },
   "sidebar": {
@@ -197,26 +197,26 @@
   "subjects": {
     "mathematics": "Matematiika",
     "physics": "Fysiikka",
-    "informationTechnology": "TODO",
-    "biology": "TODO",
-    "ethics": "TODO",
+    "informationTechnology": "Tietotekniikka",
+    "biology": "Biologia",
+    "ethics": "Elämänkatsomustieto",
     "history": "Historia",
-    "chemistry": "TODO",
-    "art": "TODO",
-    "geography": "TODO",
-    "handicraft": "TODO",
+    "chemistry": "Kemia",
+    "art": "Kuvaamataito",
+    "geography": "Maantieto",
+    "handicraft": "Käsityö",
     "physicalEducation": "Liikunta",
-    "music": "TODO",
+    "music": "Musiikki",
     "religion": "Uskonto",
-    "finnishLanguage": "TODO",
-    "russianLanguage": "TODO",
-    "englishLanguage": "TODO",
-    "finnishForForeigners": "TODO",
-    "spanishLanguage": "TODO",
-    "swedishLanguage": "TODO",
-    "socialStudies": "TODO",
+    "finnishLanguage": "Suomen kieli",
+    "russianLanguage": "Venäjän kieli",
+    "englishLanguage": "Englannin kieli",
+    "finnishForForeigners": "Suomea ulkomaalaisille",
+    "spanishLanguage": "Espanjan kieli",
+    "swedishLanguage": "Ruotsin kieli",
+    "socialStudies": "Yhteiskuntaoppi",
     "healthEducation": "Terveystieto",
-    "domesticScience": "TODO",
+    "homeEconomics": "Kotitalous",
     "studentGuidance": "TODO"
   },
   "languages": {
@@ -225,12 +225,12 @@
     "swedish": "Ruotsi",
     "french": "Ranska",
     "spanish": "Espanja",
-    "german": "TODO",
-    "chinese": "TODO",
-    "estonian": "TODO",
-    "dutch": "TODO",
-    "norwegian": "TODO",
-    "ukranian": "TODO",
+    "german": "Saksa",
+    "chinese": "Kiina",
+    "estonian": "Eesti",
+    "dutch": "Hollanni",
+    "norwegian": "Norja",
+    "ukranian": "Ukraina",
     "hungarian": "Unkaria"
   }
 }
