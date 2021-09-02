@@ -173,7 +173,14 @@
   "skills": {
     "title": "Skills",
     "subjects": "My subjects",
-    "languages": "My languages"
+    "languages": "My languages",
+    "update": "Update skills",
+    "error": {
+      "update": "Failed to update your skills."
+    },
+    "success": {
+      "update": "Skills updated successfully!"
+    }
   },
   "settings": {
     "title": "Settings",

@@ -173,7 +173,14 @@
   "skills": {
     "title": "Osaaminen",
     "subjects": "Minun taidot",
-    "languages": "Minun kielet"
+    "languages": "Minun kielet",
+    "update": "TODO",
+    "error": {
+      "update": "TODO"
+    },
+    "success": {
+      "update": "TODO"
+    }
   },
   "settings": {
     "title": "Settings",
