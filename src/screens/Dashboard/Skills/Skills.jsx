@@ -3,13 +3,13 @@ import { useTranslation } from 'react-i18next';
 import * as yup from 'yup';
 import api from '../../../api';
 import { Alert, Button, Form, SelectSkills } from '../../../components';
-import { useDispatch, useSelector, teacherActions } from '../../../store';
+import { useDispatch, useSelector, userActions } from '../../../store';
 import styles from '../../../scss/Skills.module.scss';
 
 const Skills = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
-  const { teacher } = useSelector((state) => state.teacher);
+  const { teacher } = useSelector((state) => state.user);
   const [alert, setAlert] = useState({});
 
   const updateTeacherInitialValues = {
@@ -25,7 +25,7 @@ const Skills = () => {
   const updateTeacherOnSubmit = async ({ subjects, languages }, actions) => {
     try {
       const response = await api.updateTeacher(teacher.id, { subjects, languages });
-      dispatch(teacherActions.update({ teacher: response.data.teacher }));
+      dispatch(userActions.updateTeacher({ teacher: response.data.teacher }));
       setAlert({ success: t('skills.success.update') });
     } catch (err) {
       if (err?.response?.status === 400) {
