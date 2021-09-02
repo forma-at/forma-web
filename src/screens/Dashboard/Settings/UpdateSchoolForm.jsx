@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as yup from 'yup';
-import { useDispatch, useSelector, schoolActions } from '../../../store';
+import { useDispatch, useSelector, userActions } from '../../../store';
 import { Alert, Button, Form, Input } from '../../../components';
 import api from '../../../api';
 
 const UpdateSchoolForm = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
-  const { school } = useSelector((state) => state.school);
+  const { school } = useSelector((state) => state.user);
   const [alert, setAlert] = useState({});
 
   const updateSchoolInitialValues = {
@@ -35,7 +35,7 @@ const UpdateSchoolForm = () => {
     try {
       const address = { street, zip, city, state, country };
       const response = await api.updateSchool(school.id, { name, address, description });
-      dispatch(schoolActions.update({ school: response.data.school }));
+      dispatch(userActions.updateSchool({ school: response.data.school }));
       setAlert({ success: t('settings.success.updateSchool') });
     } catch (err) {
       if (err?.response?.status === 400) {

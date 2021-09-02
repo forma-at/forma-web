@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useSelector, useDispatch, userActions, schoolActions, teacherActions } from '../store';
-import { UserType } from '../types/User';
+import { useSelector, useDispatch, userActions } from '../store';
 import api from '../api';
 import { Loading } from '../components';
 import Authentication from './Authentication';
@@ -15,14 +14,10 @@ const App = () => {
     api.getSelfData()
       .then((res) => {
         const { user, school, teacher } = res.data;
-        dispatch(userActions.update({ user, school, teacher }));
-        if (user.type === UserType.school) dispatch(schoolActions.update({ school }));
-        if (user.type === UserType.teacher) dispatch(teacherActions.update({ teacher }));
+        dispatch(userActions.init({ user, school, teacher }));
       })
       .catch(() => {
         dispatch(userActions.reset());
-        dispatch(schoolActions.reset());
-        dispatch(teacherActions.reset());
       })
       .finally(() => {
         setLoading(false);

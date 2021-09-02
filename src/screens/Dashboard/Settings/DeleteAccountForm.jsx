@@ -2,14 +2,14 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as yup from 'yup';
 import { LockOutlined } from '@ant-design/icons';
-import { useDispatch, useSelector, userActions, schoolActions, teacherActions } from '../../../store';
+import { useDispatch, useSelector, userActions } from '../../../store';
 import { Alert, Button, Form, Input } from '../../../components';
 import api from '../../../api';
 
 const DeleteAccountForm = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
-  const { user, isSchoolAccount, isTeacherAccount } = useSelector((state) => state.user);
+  const { user } = useSelector((state) => state.user);
   const [alert, setAlert] = useState({});
 
   const deleteAccountInitialValues = {
@@ -23,8 +23,6 @@ const DeleteAccountForm = () => {
   const deleteAccountOnSubmit = async ({ currentPassword }, actions) => {
     try {
       await api.deleteUser(user.id, currentPassword);
-      if (isSchoolAccount) dispatch(schoolActions.reset());
-      if (isTeacherAccount) dispatch(teacherActions.reset());
       dispatch(userActions.reset());
     } catch (err) {
       if (err?.response?.status === 400) {

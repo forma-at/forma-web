@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Select, Input } from 'antd';
 import { Button, Form } from '../../../components';
-import { useDispatch, schoolActions, userActions } from '../../../store';
+import { useDispatch, userActions } from '../../../store';
 
 const SetupSchoolForm = () => {
   const { t } = useTranslation();
@@ -12,7 +12,6 @@ const SetupSchoolForm = () => {
 
   const logout = () => {
     dispatch(userActions.reset());
-    dispatch(schoolActions.reset());
   };
 
   return (
