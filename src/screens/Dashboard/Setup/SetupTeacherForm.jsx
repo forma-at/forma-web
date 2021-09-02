@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Select } from 'antd';
 import { subjectColors, languageColors } from '../../../assets/colors/colors';
 import { Button, Form } from '../../../components';
-import { useDispatch, userActions, teacherActions } from '../../../store';
+import { useDispatch, userActions } from '../../../store';
 import SubjectItem from '../Skills/SubjectItem';
 import mockSubjects from '../../../mock/subjects.json';
 import mockLanguages from '../../../mock/languages.json';
@@ -38,7 +38,6 @@ const SetupTeacherForm = () => {
 
   const logout = () => {
     dispatch(userActions.reset());
-    dispatch(teacherActions.reset());
   };
 
   return (

@@ -1,13 +1,9 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { TypedUseSelectorHook, useDispatch as reduxUseDispatch, useSelector as reduxUseSelector } from 'react-redux';
-import { schoolReducer } from './school';
-import { teacherReducer } from './teacher';
 import { userReducer } from './user';
 
 export const store = configureStore({
   reducer: {
-    school: schoolReducer,
-    teacher: teacherReducer,
     user: userReducer,
   },
 });

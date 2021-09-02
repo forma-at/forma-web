@@ -29,7 +29,7 @@ const UpdatePasswordForm = () => {
   const updatePasswordOnSubmit = async ({ newPassword, confirmPassword, currentPassword }, actions) => {
     try {
       const response = await api.updateUserProfile(user.id, currentPassword, { password: newPassword });
-      dispatch(userActions.update({ user: response.data.user }));
+      dispatch(userActions.updateUser({ user: response.data.user }));
       actions.setFieldValue('currentPassword', '');
       actions.setFieldTouched('currentPassword', false);
       setAlert({ success: t('settings.success.updatePassword') });
