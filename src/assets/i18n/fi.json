@@ -114,7 +114,7 @@
       "signinFailed": "Sähköposti tai salasana on virheellinen.",
       "signupFailed": "Tilisi luominen epäonnistui.",
       "resetCodeInvalid": "Palautuskoodi on virheellinen tai vanhentunut."
-},
+    },
     "success": {
       "forgotPassword": "Olemme lähettäneet sinulle sähköpostin sisältävän palautuslinkin!",
       "resetPassword": "Olemme vaihtaneet salasanasi!"
