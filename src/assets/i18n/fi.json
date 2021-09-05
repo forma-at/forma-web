@@ -57,28 +57,28 @@
     },
     "school": {
       "name": {
-        "field": "Koulun nimi",
-        "required": "Koulun nimi vaaditaan."
+        "field": "Nimi",
+        "required": "Nimi vaaditaan."
       },
       "street": {
-        "field": "Koulun katu",
-        "required": "Koulun katu vaaditaan."
+        "field": "Katu",
+        "required": "Katu vaaditaan."
       },
       "zip": {
-        "field": "Koulun postinumero",
-        "required": "Koulun postinumero vaaditaan."
+        "field": "Postinumero",
+        "required": "Postinumero vaaditaan."
       },
       "city": {
-        "field": "Koulun kaupunki",
-        "required": "Koulun kaupunki vaaditaan."
+        "field": "Kaupunki",
+        "required": "Kaupunki vaaditaan."
       },
       "state": {
         "field": "Paikkakunta",
-        "required": "Koulun paikkakunta vaaditaan."
+        "required": "Paikkakunta vaaditaan."
       },
       "country": {
-        "field": "Koulun maa",
-        "required": "Koulun maa vaaditaan."
+        "field": "Maa",
+        "required": "Maa vaaditaan."
       },
       "description": {
         "field": "Kuvaus"
@@ -86,10 +86,14 @@
     },
     "teacher": {
       "subjects": {
-        "field": "Valitse omat aineet"
+        "field": "Valitse omat aineet",
+        "required": "Valitse ainakin yksi aine.",
+        "invalid": "Yksi tai useampi aine on virheellinen."
       },
       "languages": {
-        "field": "Valitse omat kielet"
+        "field": "Valitse omat kielet",
+        "required": "Valitse ainakin yksi kieli.",
+        "invalid": "Yksi tai useampi kieli on virheellinen."
       }
     }
   },
@@ -110,7 +114,7 @@
       "signinFailed": "Sähköposti tai salasana on virheellinen.",
       "signupFailed": "Tilisi luominen epäonnistui.",
       "resetCodeInvalid": "Palautuskoodi on virheellinen tai vanhentunut."
-},
+    },
     "success": {
       "forgotPassword": "Olemme lähettäneet sinulle sähköpostin sisältävän palautuslinkin!",
       "resetPassword": "Olemme vaihtaneet salasanasi!"
@@ -121,7 +125,11 @@
     "schoolSetup": "Täytä koulun tarvittavat tiedot",
     "teacherSetup": "Täytä opettajan tarvittavat tiedot",
     "continue": "Jatka",
-    "cancel": "Kumoa"
+    "cancel": "Kumoa",
+    "error": {
+      "schoolSetup": "Koulu käyttäjän luominen epäonnistui.",
+      "teacherSetup": "Opettaja käyttäjän luominen epäonnistui."
+    }
   },
   "sidebar": {
     "schedule": "Lukujärjestys",
@@ -165,7 +173,14 @@
   "skills": {
     "title": "Osaaminen",
     "subjects": "Minun taidot",
-    "languages": "Minun kielet"
+    "languages": "Minun kielet",
+    "update": "TODO",
+    "error": {
+      "update": "TODO"
+    },
+    "success": {
+      "update": "TODO"
+    }
   },
   "settings": {
     "title": "Settings",
@@ -187,19 +202,42 @@
     }
   },
   "subjects": {
-    "math": "Matematiika",
+    "mathematics": "Matematiika",
     "physics": "Fysiikka",
-    "pe": "Liikunta",
-    "health": "Terveystieto",
-    "chem": "Kemia",
+    "informationTechnology": "Tietotekniikka",
+    "biology": "Biologia",
+    "ethics": "Elämänkatsomustieto",
+    "history": "Historia",
+    "chemistry": "Kemia",
+    "art": "Kuvaamataito",
+    "geography": "Maantieto",
+    "handicraft": "Käsityö",
+    "physicalEducation": "Liikunta",
+    "music": "Musiikki",
     "religion": "Uskonto",
-    "history": "Historia"
+    "finnishLanguage": "Suomen kieli",
+    "russianLanguage": "Venäjän kieli",
+    "englishLanguage": "Englannin kieli",
+    "finnishForForeigners": "Suomea ulkomaalaisille",
+    "spanishLanguage": "Espanjan kieli",
+    "swedishLanguage": "Ruotsin kieli",
+    "socialStudies": "Yhteiskuntaoppi",
+    "healthEducation": "Terveystieto",
+    "homeEconomics": "Kotitalous",
+    "studentGuidance": "TODO"
   },
   "languages": {
-    "finnish": "Suomi",
     "english": "Englanti",
+    "finnish": "Suomi",
     "swedish": "Ruotsi",
     "french": "Ranska",
-    "spanish": "Espanja"
+    "spanish": "Espanja",
+    "german": "Saksa",
+    "chinese": "Kiina",
+    "estonian": "Eesti",
+    "dutch": "Hollanni",
+    "norwegian": "Norja",
+    "ukranian": "Ukraina",
+    "hungarian": "Unkaria"
   }
 }

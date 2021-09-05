@@ -17,6 +17,10 @@ $grey: #8a8a8a;
     flex-direction: column;
     justify-content: flex-start;
     padding: 20px;
+
+    textarea {
+      resize: none;
+    }
   }
 }
 

@@ -1,11 +1,17 @@
 import React from 'react';
 import { Button } from 'antd';
 import { CloseOutlined } from '@ant-design/icons';
-import styles from '../../../scss/Skills.module.scss';
+import styles from './SelectSkills.module.scss';
 
-const SubjectItem = ({ title, color, onDelete }) => {
+interface SkillItemProps {
+  title: string;
+  color: string;
+  onDelete: () => void;
+}
+
+const SkillItem = ({ title, color, onDelete }: SkillItemProps) => {
   return (
-    <div className={styles.subjectItem} style={{ backgroundColor: color }}>
+    <div className={styles.item} style={{ backgroundColor: color }}>
       {title}
       <Button
         className={styles.deleteButton}
@@ -19,4 +25,4 @@ const SubjectItem = ({ title, color, onDelete }) => {
   );
 };
 
-export default SubjectItem;
+export default SkillItem;

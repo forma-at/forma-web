@@ -27,4 +27,6 @@ const Input = ({ name, ...props }: InputProps) => {
   );
 };
 
+Input.Group = AntInput.Group;
+
 export default Input;

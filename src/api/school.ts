@@ -24,7 +24,7 @@ interface OkResponseWithSchoolList extends OkResponse {
 export const createSchool = (name: string, address: Address, description?: string) => {
   return client.put<OkResponseWithSchool>('/school', {
     name,
-    address,
+    ...address,
     description,
   });
 };
@@ -33,7 +33,7 @@ export const getSchool = (schoolId: string) => {
   return client.get<OkResponseWithSchool>(`/school/${schoolId}`);
 };
 
-export const updateSchool = (schoolId: string, update: { name?: string; address?: Address; description?: string }) => {
+export const updateSchool = (schoolId: string, update: { name?: string; description?: string } & Address) => {
   return client.post<OkResponseWithSchool>(`/school/${schoolId}`, { ...update });
 };
 

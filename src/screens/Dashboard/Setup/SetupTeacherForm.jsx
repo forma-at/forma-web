@@ -1,91 +1,64 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Select } from 'antd';
-import { subjectColors, languageColors } from '../../../assets/colors/colors';
-import { Button, Form } from '../../../components';
-import { useDispatch, userActions } from '../../../store';
-import SubjectItem from '../Skills/SubjectItem';
-import mockSubjects from '../../../mock/subjects.json';
-import mockLanguages from '../../../mock/languages.json';
-import styles from '../../../scss/Setup.module.scss';
+import * as yup from 'yup';
+import api from '../../../api';
+import { useDispatch, userActions, membershipsActions } from '../../../store';
+import { Alert, Button, Form, SelectSkills } from '../../../components';
 
 const SetupTeacherForm = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
-  const [subjects, setSubjects] = useState([]);
-  const [languages, setLanguages] = useState([]);
-  const { Option } = Select;
+  const [alert, setAlert] = useState({});
 
-  const onSelectSubject = (value) => {
-    if (!subjects.includes(value)) setSubjects(((prevState) => [...prevState, value]));
+  const teacherSetupInitialValues = {
+    subjects: [],
+    languages: [],
   };
 
-  const onDeleteSubject = (subject) => {
-    setSubjects((prevState) => prevState.filter((s) => s !== subject));
-  };
+  const teacherSetupValidationSchema = yup.object({
+    subjects: yup.array().of(yup.string()).min(1, t('form.teacher.subjects.required')),
+    languages: yup.array().of(yup.string()).min(1, t('form.teacher.languages.required')),
+  });
 
-  const onSelectLanguage = (value) => {
-    if (!languages.includes(value)) setLanguages((prevState) => [...prevState, value]);
-  };
-
-  const onDeleteLanguage = (language) => {
-    setLanguages((prevState) => prevState.filter((l) => l !== language));
-  };
-
-  const filterFunction = (inputValue, option) => {
-    return option.children.toLowerCase().includes(inputValue.toLowerCase());
+  const teacherSetupOnSubmit = async ({ subjects, languages }, actions) => {
+    try {
+      const response = await api.createTeacher(subjects, languages);
+      dispatch(userActions.updateTeacher({ teacher: response.data.teacher }));
+    } catch (err) {
+      if (err?.response?.status === 400) {
+        const { details } = err.response.data;
+        if ('subjects' in details) actions.setFieldError('subjects', t('form.teacher.subjects.invalid'));
+        if ('languages' in details) actions.setFieldError('languages', t('form.teacher.languages.invalid'));
+        setAlert({ error: t('setup.error.teacherSetup') });
+      } else {
+        setAlert({ error: t('general.error.unexpected') });
+      }
+    }
   };
 
   const logout = () => {
     dispatch(userActions.reset());
+    dispatch(membershipsActions.reset());
   };
 
   return (
-    <Form>
-      <Select
-        showSearch
-        style={{ width: 200, margin: 25 }}
+    <Form
+      name="teacherSetup"
+      initialValues={teacherSetupInitialValues}
+      validationSchema={teacherSetupValidationSchema}
+      onSubmit={teacherSetupOnSubmit}
+    >
+      <Alert error={alert.error} showIcon />
+      <SelectSkills
+        name="subjects"
+        type="subjects"
         placeholder={t('form.teacher.subjects.field')}
-        optionFilterProp="children"
-        onChange={onSelectSubject}
-        filterOption={filterFunction}
-      >
-        {mockSubjects.map((subject) => (
-          <Option key={subject} value={subject}>{t(`subjects.${subject}`)}</Option>
-        ))}
-      </Select>
-      <div className={styles.subjectList}>
-        {subjects.map((subject) => (
-          <SubjectItem
-            key={subject}
-            title={t(`subjects.${subject}`)}
-            color={subjectColors[subject]}
-            onDelete={() => onDeleteSubject(subject)}
-          />
-        ))}
-      </div>
-      <Select
-        showSearch
-        style={{ width: 200, margin: 25 }}
+      />
+      <SelectSkills
+        name="languages"
+        type="languages"
         placeholder={t('form.teacher.languages.field')}
-        optionFilterProp="children"
-        onChange={onSelectLanguage}
-        filterOption={filterFunction}
-      >
-        {mockLanguages.map((language) => (
-          <Option key={language} value={language}>{t(`languages.${language}`)}</Option>
-        ))}
-      </Select>
-      <div className={styles.subjectList}>
-        {languages.map((language) => (
-          <SubjectItem
-            key={language}
-            title={t(`languages.${language}`)}
-            color={languageColors[language]}
-            onDelete={() => onDeleteLanguage(language)}
-          />
-        ))}
-      </div>
+      />
       <Button type="primary" title={t('setup.continue')} />
       <Button type="ghost" title={t('setup.cancel')} onClick={logout} />
     </Form>

@@ -58,27 +58,27 @@
     "school": {
       "name": {
         "field": "Name",
-        "required": "The school's name is required."
+        "required": "The name is required."
       },
       "street": {
         "field": "Street",
-        "required": "The school's street is required."
+        "required": "The street is required."
       },
       "zip": {
         "field": "Postal code",
-        "required": "The school's postal code is required."
+        "required": "The postal code is required."
       },
       "city": {
         "field": "City",
-        "required": "The school's city is required."
+        "required": "The city is required."
       },
       "state": {
         "field": "State",
-        "required": "The school's state is required."
+        "required": "The state is required."
       },
       "country": {
         "field": "Country",
-        "required": "The school's country is required."
+        "required": "The country is required."
       },
       "description": {
         "field": "Description"
@@ -86,10 +86,14 @@
     },
     "teacher": {
       "subjects": {
-        "field": "Choose subjects"
+        "field": "Choose subjects",
+        "required": "Please choose at least one subject.",
+        "invalid": "One or more subjects are invalid."
       },
       "languages": {
-        "field": "Choose languages"
+        "field": "Choose languages",
+        "required": "Please choose at least one language.",
+        "invalid": "One or more languages are invalid."
       }
     }
   },
@@ -121,7 +125,11 @@
     "schoolSetup": "Fill required details for school",
     "teacherSetup": "Fill required details for teacher",
     "continue": "Continue",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "error": {
+      "schoolSetup": "Failed to set up school account.",
+      "teacherSetup": "Failed to set up teacher account."
+    }
   },
   "sidebar": {
     "schedule": "Schedule",
@@ -165,7 +173,14 @@
   "skills": {
     "title": "Skills",
     "subjects": "My subjects",
-    "languages": "My languages"
+    "languages": "My languages",
+    "update": "Update skills",
+    "error": {
+      "update": "Failed to update your skills."
+    },
+    "success": {
+      "update": "Skills updated successfully!"
+    }
   },
   "settings": {
     "title": "Settings",
@@ -187,19 +202,42 @@
     }
   },
   "subjects": {
-    "math": "Mathematics",
+    "mathematics": "Mathematics",
     "physics": "Physics",
-    "pe": "Physical Eductaion",
-    "health": "Health",
-    "chem": "Chemistry",
+    "informationTechnology": "Information Technology",
+    "biology": "Biology",
+    "ethics": "Ethics",
+    "history": "History",
+    "chemistry": "Chemistry",
+    "art": "Art",
+    "geography": "Geography",
+    "handicraft": "Handicraft",
+    "physicalEducation": "Physical Education",
+    "music": "Music",
     "religion": "Religion",
-    "history": "History"
+    "finnishLanguage": "Finnish Language",
+    "russianLanguage": "Russian Language",
+    "englishLanguage": "English Language",
+    "finnishForForeigners": "Finnish for Foreigners",
+    "spanishLanguage": "Spanish Language",
+    "swedishLanguage": "Swedish Language",
+    "socialStudies": "Social Studies",
+    "healthEducation": "Health Education",
+    "homeEconomics": "Home Economics",
+    "studentGuidance": "Student Guidance"
   },
   "languages": {
-    "finnish": "Finnish",
     "english": "English",
+    "finnish": "Finnish",
     "swedish": "Swedish",
     "french": "French",
-    "spanish": "Spanish"
+    "spanish": "Spanish",
+    "german": "German",
+    "chinese": "Chinese",
+    "estonian": "Estonian",
+    "dutch": "Dutch",
+    "norwegian": "Norwegian",
+    "ukranian": "Ukrainian",
+    "hungarian": "Hungarian"
   }
 }

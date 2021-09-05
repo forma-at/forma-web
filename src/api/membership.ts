@@ -1,5 +1,5 @@
 import { authenticatedClient as client } from '../utils/apiClient';
-import { Membership } from '../types/Membership';
+import { Membership, MembershipWithTeacherData, MembershipWithSchoolData } from '../types/Membership';
 
 interface OkResponse {
   ok: true;
@@ -9,8 +9,16 @@ interface OkResponseWithMembership extends OkResponse {
   membership: Membership;
 }
 
+interface OkResponseWithMembershipWithTeacherData extends OkResponse {
+  membership: MembershipWithTeacherData;
+}
+
+interface OkResponseWithMembershipWithSchoolData extends OkResponse {
+  membership: MembershipWithSchoolData;
+}
+
 export const createMembership = (schoolId: string) => {
-  return client.put<OkResponseWithMembership>(`/school/${schoolId}`);
+  return client.put<OkResponseWithMembershipWithSchoolData>(`/school/${schoolId}`);
 };
 
 export const getMembership = (schoolId: string, teacherId: string) => {
@@ -18,7 +26,7 @@ export const getMembership = (schoolId: string, teacherId: string) => {
 };
 
 export const updateMembership = (schoolId: string, teacherId: string, status: string) => {
-  return client.post<OkResponseWithMembership>(`/school/${schoolId}/${teacherId}`, {
+  return client.post<OkResponseWithMembershipWithTeacherData>(`/school/${schoolId}/${teacherId}`, {
     status,
   });
 };

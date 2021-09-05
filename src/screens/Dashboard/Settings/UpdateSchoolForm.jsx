@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import * as yup from 'yup';
-import { useDispatch, useSelector, userActions } from '../../../store';
-import { Alert, Button, Form, Input } from '../../../components';
 import api from '../../../api';
+import { useDispatch, useSelector, userActions } from '../../../store';
+import { Alert, Button, Form, Input, TextArea } from '../../../components';
 
 const UpdateSchoolForm = () => {
   const { t } = useTranslation();
@@ -33,8 +33,7 @@ const UpdateSchoolForm = () => {
 
   const updateSchoolOnSubmit = async ({ name, street, zip, city, state, country, description }) => {
     try {
-      const address = { street, zip, city, state, country };
-      const response = await api.updateSchool(school.id, { name, address, description });
+      const response = await api.updateSchool(school.id, { name, street, zip, city, state, country, description });
       dispatch(userActions.updateSchool({ school: response.data.school }));
       setAlert({ success: t('settings.success.updateSchool') });
     } catch (err) {
@@ -75,9 +74,10 @@ const UpdateSchoolForm = () => {
         name="state"
         placeholder={t('form.school.state.field')}
       />
-      <Input
+      <TextArea
         name="description"
         placeholder={t('form.school.description.field')}
+        rows={5}
       />
       <Button type="primary" title={t('settings.updateSchool')} />
     </Form>
