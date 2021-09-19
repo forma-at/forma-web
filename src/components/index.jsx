@@ -10,3 +10,4 @@ export { default as Modal } from './Modal/Modal';
 export { default as Radio } from './Radio/Radio';
 export { default as SelectSkills } from './SelectSkills/SelectSkills';
 export { default as TextArea } from './TextArea/TextArea';
+export { default as Title } from './Title/Title';
