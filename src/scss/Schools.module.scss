@@ -1,90 +1,90 @@
 $white: #ffffff;
+$border: #eeeeee;
 $grey: #8a8a8a;
 $black: #393939;
 $darkerThanDarkest: #2d6a65;
+$statusActive: #a2e96a;
+$statusPending: #b0d0ff;
+$statusRejected: #fcb778;
+$danger: #ff4d4f;
 
 .schoolsPage {
   display: flex;
   flex-direction: column;
-  max-height: 800px;
-  min-height: 150px;
-  width: 120vh;
-  margin: 40px;
-  align-items: center;
-  justify-content: space-between;
+  width: calc(100% - 100px);
+  margin: 50px;
+  padding: 20px 20px 50px 20px;
+  border-radius: 10px;
+  background-color: $white;
+
+  h2 {
+    display: inline;
+    font-size: 16px;
+    font-weight: 500;
+  }
 }
 
-.searchContainer {
-  width: 100%;
-  text-align: left;
-}
-
-.searchTitle {
-  margin: 0;
-  padding-bottom: 8px;
-  font-family: Alata, sans-serif;
-  font-style: normal;
-  font-weight: normal;
-  font-size: 15px;
-  color: $darkerThanDarkest;
-}
-
-.searchBar {
-  border-color: $white !important;
-  margin-bottom: 10px;
-  transition: all 0s !important;
+.schoolListContainer {
+  margin-top: 20px;
 }
 
 .schoolList {
-  width: 100%;
-  overflow-y: auto;
+  margin: 0 25px;
+  border-top: 1px solid $border;
 }
 
 .schoolItem {
-  width: 100%;
-  background-color: $white;
-  display: grid;
-  grid-template-columns: auto auto auto auto;
-  grid-gap: 0 120px;
-  margin-bottom: 3px;
-}
-
-.schoolDetails {
   display: flex;
+  flex-direction: row;
   align-items: center;
-  justify-content: center;
-  font-family: Alata, sans-serif;
-  font-style: normal;
-  font-weight: normal;
-  font-size: 15px;
-  color: $black;
-  margin: 15px;
-  width: 150px;
-  overflow: hidden;
-}
+  padding: 20px;
+  border-bottom: 1px solid $border;
 
-.schoolStatus {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 40px;
-}
+  span {
+    flex-grow: 1;
+    margin: 0;
 
-.deleteButtonConatiner {
-  display: flex;
-  justify-content: center;
-}
-
-.deleteButton {
-  font-size: 15px;
-  color: $white;
-  margin-top: 15px;
-  margin-bottom: 15px;
-  border-color: $grey;
-  background-color: $grey;
-
-  &:hover, &:active, &:focus {
-    background-color: $black;
-    border-color: $black;
+    b:hover {
+      cursor: pointer;
+    }
   }
+
+  button {
+    justify-self: end;
+    margin-left: 20px;
+  }
+}
+
+.schoolViewStatus, .schoolViewOSMLink {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  align-content: center;
+  margin-bottom: 1em;
+
+  p, a {
+    margin: 0;
+    padding-right: 10px;
+  }
+
+  span {
+    padding-top: 2px;
+    align-self: center;
+  }
+}
+
+.statusIconActive {
+  color: $statusActive;
+}
+
+.statusIconPending {
+  color: $statusPending;
+}
+
+.statusIconRejected {
+  color: $statusRejected;
+}
+
+.errorIcon {
+  color: $danger !important;
 }
