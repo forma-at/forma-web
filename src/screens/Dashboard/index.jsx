@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { BrowserRouter, Link, Redirect, Route, Switch } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Layout } from 'antd';
@@ -11,6 +11,7 @@ import {
   SettingOutlined,
   LogoutOutlined,
 } from '@ant-design/icons';
+import api from '../../api';
 import { useDispatch, useSelector, userActions, membershipsActions } from '../../store';
 import { LanguageSelector, Logo } from '../../components';
 import Schedule from './Schedule/Schedule';
@@ -24,7 +25,24 @@ import styles from '../../scss/Dashboard.module.scss';
 const Dashboard = () => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
-  const { user, isSetupFinished, isSchoolAccount, isTeacherAccount } = useSelector((state) => state.user);
+  const { user, school, teacher } = useSelector((state) => state.user);
+  const { isSetupFinished, isSchoolAccount, isTeacherAccount } = useSelector((state) => state.user);
+
+  useEffect(() => {
+    if (isSetupFinished && isSchoolAccount) {
+      api.getSchoolTeachers(school.id).then((response) => {
+        dispatch(membershipsActions.set({ memberships: response.data.teachers }));
+      });
+    }
+  }, [isSetupFinished, isSchoolAccount, school?.id]);
+
+  useEffect(() => {
+    if (isSetupFinished && isTeacherAccount) {
+      api.getTeacherSchools(teacher.id).then((response) => {
+        dispatch(membershipsActions.set({ memberships: response.data.schools }));
+      });
+    }
+  }, [isSetupFinished, isTeacherAccount, teacher?.id]);
 
   const logout = () => {
     dispatch(userActions.reset());
