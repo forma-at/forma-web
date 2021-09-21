@@ -158,12 +158,48 @@
   },
   "teachers": {
     "title": "Opettajat",
-    "accepted": "Työskentelevät opettajat",
-    "pending": "Odottavat pyynnöt",
-    "approve": "Hyväksy",
-    "reject": "Hylkää",
-    "remove": "Poista",
-    "search": "Hae"
+    "headerActive": "TODO",
+    "headerPending": "TODO",
+    "empty": "TODO",
+    "details": "TODO",
+    "actions": {
+      "accept": {
+        "button": "TODO",
+        "title": "TODO",
+        "content": "TODO",
+        "ok": "TODO",
+        "cancel": "TODO",
+        "success": "TODO"
+      },
+      "reject": {
+        "button": "TODO",
+        "title": "TODO",
+        "content": "TODO",
+        "ok": "TODO",
+        "cancel": "TODO",
+        "success": "TODO"
+      },
+      "remove": {
+        "button": "TODO",
+        "title": "TODO",
+        "content": "TODO",
+        "ok": "TODO",
+        "cancel": "TODO",
+        "success": "TODO"
+      }
+    },
+    "view": {
+      "name": "TODO",
+      "status": "TODO",
+      "contact": "TODO",
+      "subjects": "TODO",
+      "languages": "TODO"
+    },
+    "status": {
+      "active": "TODO",
+      "pending": "TODO",
+      "rejected": "TODO"
+    }
   },
   "schools": {
     "title": "Koulut",

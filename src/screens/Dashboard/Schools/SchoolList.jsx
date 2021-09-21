@@ -16,7 +16,7 @@ const SchoolList = ({ schools, viewSchool, leaveSchool }) => {
       cancelText: t(`schools.delete.${school.status}.cancel`),
       content: t(`schools.delete.${school.status}.content`, { name: school.name }),
       icon: <Icon component={ExclamationCircleOutlined} className={styles.errorIcon} />,
-      onOk: async () => leaveSchool(school),
+      onOk: () => leaveSchool(school),
     });
   };
 

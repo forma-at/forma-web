@@ -158,12 +158,48 @@
   },
   "teachers": {
     "title": "Teachers",
-    "accepted": "Currently working teachers",
-    "pending": "Pending requests",
-    "approve": "Approve",
-    "reject": "Reject",
-    "remove": "Remove",
-    "search": "Search"
+    "headerActive": "Active ({{length}})",
+    "headerPending": "Pending requests ({{length}})",
+    "empty": "You do not have any active or pending teachers.",
+    "details": "Details",
+    "actions": {
+      "accept": {
+        "button": "Accept",
+        "title": "Do you want to accept this teacher?",
+        "content": "You are about to accept the application of {{firstName}} {{lastName}}. They will be able to see and reserve classes. Do you wish to continue?",
+        "ok": "Yes, accept",
+        "cancel": "No, go back",
+        "success": "Successfully accepted {{firstName}} {{lastName}}!"
+      },
+      "reject": {
+        "button": "Reject",
+        "title": "Do you want to reject this teacher?",
+        "content": "You are about to reject the application of {{firstName}} {{lastName}}. They will be able to re-apply again in the future. Do you wish to continue?",
+        "ok": "Yes, reject",
+        "cancel": "No, go back",
+        "success": "Successfully rejected {{firstName}} {{lastName}}!"
+      },
+      "remove": {
+        "button": "Remove",
+        "title": "Do you want to remove this teacher?",
+        "content": "You are about to remove {{firstName}} {{lastName}}. They will not be able to see or reserve classes anymore. They will be able to re-apply again in the future. Do you wish to continue?",
+        "ok": "Yes, remove",
+        "cancel": "No, go back",
+        "success": "Successfully removed {{firstName}} {{lastName}}!"
+      }
+    },
+    "view": {
+      "name": "Name",
+      "status": "Membership status",
+      "contact": "Contact",
+      "subjects": "Subjects",
+      "languages": "Languages"
+    },
+    "status": {
+      "active": "Active",
+      "pending": "Pending",
+      "rejected": "Rejected"
+    }
   },
   "schools": {
     "title": "Schools",

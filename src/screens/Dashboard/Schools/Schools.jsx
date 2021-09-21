@@ -41,7 +41,6 @@ const Schools = () => {
       // dispatch(membershipsActions.delete({ membershipId: school.id }));
       message.success(t(`schools.delete.${school.status}.success`, { name: school.name }), 5);
     } catch (error) {
-      console.error(error);
       message.error(t('general.error.unexpected'), 5);
     }
   };
