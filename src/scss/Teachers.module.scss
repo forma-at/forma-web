@@ -26,6 +26,7 @@ $statusPending: #b0d0ff;
     display: inline;
     font-size: 16px;
     font-weight: 500;
+    user-select: none;
   }
 }
 
@@ -49,6 +50,10 @@ $statusPending: #b0d0ff;
       cursor: pointer;
     }
   }
+}
+
+.teacherListSection div {
+  cursor: default !important;
 }
 
 .skill {
