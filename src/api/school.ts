@@ -18,6 +18,8 @@ interface OkResponseWithSchoolList extends OkResponse {
   schools: {
     id: string;
     name: string;
+    address: Address;
+    description?: string;
   }[];
 }
 
