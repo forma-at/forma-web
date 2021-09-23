@@ -14,6 +14,7 @@ const Teachers = () => {
   const dispatch = useDispatch();
   const { school } = useSelector((state) => state.user);
   const { memberships: teachers } = useSelector((state) => state.memberships);
+
   const [viewing, setViewing] = useState(null);
 
   const [teachersActive, setTeachersActive] = useState([]);
@@ -78,7 +79,7 @@ const Teachers = () => {
           <Collapse.Panel
             key="active"
             collapsible={teachersActive.length ? 'header' : 'disabled'}
-            header={<h2>{t('teachers.headerActive', { length: teachersActive.length })}</h2>}
+            header={<h2>{t('teachers.header.active', { length: teachersActive.length })}</h2>}
             className={styles.teacherListSection}
           >
             <TeacherList
@@ -90,7 +91,7 @@ const Teachers = () => {
           <Collapse.Panel
             key="pending"
             collapsible={teachersPending.length ? 'header' : 'disabled'}
-            header={<h2>{t('teachers.headerPending', { length: teachersPending.length })}</h2>}
+            header={<h2>{t('teachers.header.pending', { length: teachersPending.length })}</h2>}
             className={styles.teacherListSection}
           >
             <TeacherList

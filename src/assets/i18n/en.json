@@ -158,8 +158,10 @@
   },
   "teachers": {
     "title": "Teachers",
-    "headerActive": "Active ({{length}})",
-    "headerPending": "Pending requests ({{length}})",
+    "header": {
+      "active": "Active ({{length}})",
+      "pending": "Pending requests ({{length}})"
+    },
     "empty": "You do not have any active or pending teachers.",
     "details": "Details",
     "actions": {

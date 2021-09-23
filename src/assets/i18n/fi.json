@@ -158,8 +158,10 @@
   },
   "teachers": {
     "title": "Opettajat",
-    "headerActive": "TODO",
-    "headerPending": "TODO",
+    "header": {
+      "active": "TODO",
+      "pending": "TODO"
+    },
     "empty": "TODO",
     "details": "TODO",
     "actions": {
