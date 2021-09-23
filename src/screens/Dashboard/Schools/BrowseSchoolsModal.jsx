@@ -19,6 +19,7 @@ const BrowseSchoolsModal = ({ visible, schools, viewSchool, close }) => {
       footer={null}
     >
       <Input
+        autoFocus
         allowClear
         value={search}
         placeholder={t('schools.browse.search')}
