@@ -1,127 +1,156 @@
 $white: #ffffff;
-$darkerThanDarkest: #2d6a65;
-$grey: #8a8a8a;
-$black: #393939;
-$green: #a2e96a;
-$greenPressed: #6fa148;
-$orange: #fcb778;
-$orangePressed: rgb(209, 94, 55);
+$grey: #707070;
+$border: #eeeeee;
+$green: #52c41a;
+$greenLighter: #73d13d;
+$greenDarker: #389e0d;
+$orange: #faad14;
+$orangeLighter: #ffc53d;
+$orangeDarker: #d48806;
+$red: #ff4d4f;
+$redLighter: #ff7875;
+$redDarker: #d9363e;
+$statusActive: #a2e96a;
+$statusPending: #b0d0ff;
 
 .teachersPage {
   display: flex;
   flex-direction: column;
-  max-height: 800px;
-  min-height: 150px;
-  width: 120vh;
-  margin: 40px;
-  align-items: center;
-  justify-content: space-between;
-}
+  width: calc(100% - 100px);
+  margin: 50px;
+  padding: 20px 20px 50px 20px;
+  border-radius: 10px;
+  background-color: $white;
 
-.descriptionContainer {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  padding-bottom: 8px;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.descriptionText {
-  font-family: Alata, sans-serif;
-  font-style: normal;
-  font-weight: normal;
-  font-size: 15px;
-  color: $darkerThanDarkest;
-}
-
-.searchBar {
-  border-color: $white !important;
-  margin-bottom: 5px;
-  transition: all 0s !important;
-}
-
-.teacherBlock {
-  width: 100%;
-  padding: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-direction: column;
+  h2 {
+    display: inline;
+    font-size: 16px;
+    font-weight: 500;
+    user-select: none;
+  }
 }
 
 .teacherList {
-  width: 100%;
-  overflow-y: auto;
+  margin: 0 25px;
+  border-top: 1px solid $border;
 }
 
 .teacherItem {
-  background-color: $white;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
   flex-direction: row;
-  padding-bottom: 5px;
-}
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid $border;
 
-.teacherDetails {
-  font-family: Alata, sans-serif;
-  font-style: normal;
-  font-weight: normal;
-  font-size: 15px;
-  color: $black;
-  padding: 15px;
-}
+  span {
+    flex-grow: 1;
+    margin: 0;
 
-.deleteButtonConatiner {
-  display: flex;
-  justify-content: space-between;
-  min-width: 205px;
-}
-
-.deleteButton {
-  font-size: 15px;
-  color: $white;
-  margin-top: 15px;
-  margin-bottom: 15px;
-  margin-left: 150px;
-  border-color: $grey;
-  background-color: $grey;
-
-  &:hover, &:active, &:focus {
-    background-color: $black;
-    border-color: $black;
+    b:hover {
+      cursor: pointer;
+    }
   }
 }
 
-.approveButton {
-  font-family: Inter, sans-serif;
-  font-style: normal;
-  font-weight: bold;
-  font-size: 15px;
+.teacherListSection div {
+  cursor: default !important;
+}
+
+.skill {
+  color: $grey;
+  margin-bottom: 10px;
+}
+
+.teacherViewStatus {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  align-content: center;
+  margin-bottom: 1em;
+
+  p, a {
+    margin: 0;
+    padding-right: 10px;
+  }
+
+  span {
+    padding-top: 2px;
+    align-self: center;
+  }
+}
+
+.button {
+  justify-self: end;
+  margin-left: 20px;
+}
+
+.successButton {
+  @extend .button;
   color: $white;
   border-color: $green;
   background-color: $green;
-
-  &:hover, &:active, &:focus {
-    background-color: $greenPressed;
-    border-color: $greenPressed;
+  &:hover, &:focus {
+    color: $white;
+    border-color: $greenLighter;
+    background-color: $greenLighter;
+  }
+  &:active {
+    color: $white;
+    border-color: $greenDarker;
+    background-color: $greenDarker;
   }
 }
 
-.rejectButton {
-  font-family: Inter, sans-serif;
-  font-style: normal;
-  font-weight: bold;
-  font-size: 15px;
+.warningButton {
+  @extend .button;
   color: $white;
-  padding-left: 15px;
-  margin: 15px;
   border-color: $orange;
   background-color: $orange;
-
-  &:hover, &:active, &:focus {
-    background-color: $orangePressed;
-    border-color: $orangePressed;
+  &:hover, &:focus {
+    color: $white;
+    border-color: $orangeLighter;
+    background-color: $orangeLighter;
   }
+  &:active {
+    color: $white;
+    border-color: $orangeDarker;
+    background-color: $orangeDarker;
+  }
+}
+
+.dangerButton {
+  @extend .button;
+  color: $white;
+  border-color: $red;
+  background-color: $red;
+  &:hover, &:focus {
+    color: $white;
+    border-color: $redLighter;
+    background-color: $redLighter;
+  }
+  &:active {
+    color: $white;
+    border-color: $redDarker;
+    background-color: $redDarker;
+  }
+}
+
+.successIcon {
+  color: $green !important;
+}
+
+.warningIcon {
+  color: $orange !important;
+}
+
+.dangerIcon {
+  color: $red !important;
+}
+
+.statusIconActive {
+  color: $statusActive;
+}
+
+.statusIconPending {
+  color: $statusPending;
 }

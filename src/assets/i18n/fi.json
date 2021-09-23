@@ -158,17 +158,109 @@
   },
   "teachers": {
     "title": "Opettajat",
-    "accepted": "Työskentelevät opettajat",
-    "pending": "Odottavat pyynnöt",
-    "approve": "Hyväksy",
-    "reject": "Hylkää",
-    "remove": "Poista",
-    "search": "Hae"
+    "header": {
+      "active": "TODO",
+      "pending": "TODO"
+    },
+    "empty": "TODO",
+    "details": "TODO",
+    "actions": {
+      "accept": {
+        "button": "TODO",
+        "title": "TODO",
+        "content": "TODO",
+        "ok": "TODO",
+        "cancel": "TODO",
+        "success": "TODO"
+      },
+      "reject": {
+        "button": "TODO",
+        "title": "TODO",
+        "content": "TODO",
+        "ok": "TODO",
+        "cancel": "TODO",
+        "success": "TODO"
+      },
+      "remove": {
+        "button": "TODO",
+        "title": "TODO",
+        "content": "TODO",
+        "ok": "TODO",
+        "cancel": "TODO",
+        "success": "TODO"
+      }
+    },
+    "view": {
+      "name": "TODO",
+      "status": "TODO",
+      "contact": "TODO",
+      "subjects": "TODO",
+      "languages": "TODO"
+    },
+    "status": {
+      "active": "TODO",
+      "pending": "TODO",
+      "rejected": "TODO"
+    }
   },
   "schools": {
     "title": "Koulut",
-    "searchTitle": "Löydä koulusi ja liity",
-    "search": "Hae"
+    "header": {
+      "active": "TODO",
+      "pending": "TODO",
+      "rejected": "TODO"
+    },
+    "empty": "TODO",
+    "details": "TODO",
+    "apply": {
+      "success": "TODO"
+    },
+    "browse": {
+      "title": "TODO",
+      "search": "TODO",
+      "noMatch": "TODO",
+      "viewButton": "TODO"
+    },
+    "view": {
+      "apply": "TODO",
+      "back": "TODO",
+      "name": "TODO",
+      "status": "TODO",
+      "address": "TODO",
+      "description": "TODO",
+      "openstreetmaps": "TODO"
+    },
+    "status": {
+      "active": "TODO",
+      "pending": "TODO",
+      "rejected": "TODO"
+    },
+    "delete": {
+      "active": {
+        "button": "TODO",
+        "title": "TODO",
+        "content": "TODO",
+        "ok": "TODO",
+        "cancel": "TODO",
+        "success": "TODO"
+      },
+      "pending": {
+        "button": "TODO",
+        "title": "TODO",
+        "content": "TODO",
+        "ok": "TODO",
+        "cancel": "TODO",
+        "success": "TODO"
+      },
+      "rejected": {
+        "button": "TODO",
+        "title": "TODO",
+        "content": "TODO",
+        "ok": "TODO",
+        "cancel": "TODO",
+        "success": "TODO"
+      }
+    }
   },
   "skills": {
     "title": "Osaaminen",

@@ -158,17 +158,109 @@
   },
   "teachers": {
     "title": "Teachers",
-    "accepted": "Currently working teachers",
-    "pending": "Pending requests",
-    "approve": "Approve",
-    "reject": "Reject",
-    "remove": "Remove",
-    "search": "Search"
+    "header": {
+      "active": "Active ({{length}})",
+      "pending": "Pending requests ({{length}})"
+    },
+    "empty": "You do not have any active or pending teachers.",
+    "details": "Details",
+    "actions": {
+      "accept": {
+        "button": "Accept",
+        "title": "Do you want to accept this teacher?",
+        "content": "You are about to accept the application of {{firstName}} {{lastName}}. They will be able to see and reserve classes. Do you wish to continue?",
+        "ok": "Yes, accept",
+        "cancel": "No, go back",
+        "success": "Successfully accepted {{firstName}} {{lastName}}!"
+      },
+      "reject": {
+        "button": "Reject",
+        "title": "Do you want to reject this teacher?",
+        "content": "You are about to reject the application of {{firstName}} {{lastName}}. They will be able to re-apply again in the future. Do you wish to continue?",
+        "ok": "Yes, reject",
+        "cancel": "No, go back",
+        "success": "Successfully rejected {{firstName}} {{lastName}}!"
+      },
+      "remove": {
+        "button": "Remove",
+        "title": "Do you want to remove this teacher?",
+        "content": "You are about to remove {{firstName}} {{lastName}}. They will not be able to see or reserve classes anymore. They will be able to re-apply again in the future. Do you wish to continue?",
+        "ok": "Yes, remove",
+        "cancel": "No, go back",
+        "success": "Successfully removed {{firstName}} {{lastName}}!"
+      }
+    },
+    "view": {
+      "name": "Name",
+      "status": "Membership status",
+      "contact": "Contact",
+      "subjects": "Subjects",
+      "languages": "Languages"
+    },
+    "status": {
+      "active": "Active",
+      "pending": "Pending",
+      "rejected": "Rejected"
+    }
   },
   "schools": {
     "title": "Schools",
-    "searchTitle": "Search schools to join",
-    "search": "Search"
+    "header": {
+      "active": "Active ({{length}})",
+      "pending": "Pending requests ({{length}})",
+      "rejected": "Rejected requests ({{length}})"
+    },
+    "empty": "You have not joined any schools yet.",
+    "details": "Details",
+    "apply": {
+      "success": "Successfully sent an application to {{name}}!"
+    },
+    "browse": {
+      "title": "Browse schools",
+      "search": "Search for schools",
+      "noMatch": "No schools match this search",
+      "viewButton": "View"
+    },
+    "view": {
+      "apply": "Apply",
+      "back": "Back",
+      "name": "Name",
+      "status": "Membership status",
+      "address": "Address",
+      "description": "Description",
+      "openstreetmaps": "Open location in OpenStreetMaps"
+    },
+    "status": {
+      "active": "Active",
+      "pending": "Pending",
+      "rejected": "Rejected"
+    },
+    "delete": {
+      "active": {
+        "button": "Resign",
+        "title": "Are you sure you want to resign?",
+        "content": "You are about to resign from {{name}}. This action cannot be undone. You will be able to re-apply at any time, but you will need to wait to be accepted by the school administrator again. Do you wish to continue?",
+        "ok": "Yes, resign me",
+        "cancel": "No, go back",
+        "success": "Successfully resigned from {{name}}!"
+      },
+      "pending": {
+        "button": "Cancel",
+        "title": "Cancel pending application?",
+        "content": "You are about to cancel your pending application to {{name}}. You will be able to re-apply at any time. Do you wish to continue?",
+        "ok": "Yes, cancel application",
+        "cancel": "No, go back",
+        "success": "Successfully cancelled the application to {{name}}!"
+      },
+      "rejected": {
+        "button": "Delete",
+        "title": "Delete rejected application?",
+        "content": "You are about to delete your rejected application to {{name}}. This application is safe to delete, and you can attempt to re-apply at any time. Do you wish to continue?",
+        "ok": "Yes, delete application",
+        "cancel": "No, go back",
+        "success": "Successfully deleted the application to {{name}}!"
+      }
+    }
   },
   "skills": {
     "title": "Skills",

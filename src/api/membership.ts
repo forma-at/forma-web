@@ -18,19 +18,19 @@ interface OkResponseWithMembershipWithSchoolData extends OkResponse {
 }
 
 export const createMembership = (schoolId: string) => {
-  return client.put<OkResponseWithMembershipWithSchoolData>(`/school/${schoolId}`);
+  return client.put<OkResponseWithMembershipWithSchoolData>(`/school/${schoolId}/membership`);
 };
 
 export const getMembership = (schoolId: string, teacherId: string) => {
-  return client.get<OkResponseWithMembership>(`/school/${schoolId}/${teacherId}`);
+  return client.get<OkResponseWithMembership>(`/school/${schoolId}/membership/${teacherId}`);
 };
 
 export const updateMembership = (schoolId: string, teacherId: string, status: string) => {
-  return client.post<OkResponseWithMembershipWithTeacherData>(`/school/${schoolId}/${teacherId}`, {
+  return client.post<OkResponseWithMembershipWithTeacherData>(`/school/${schoolId}/membership/${teacherId}`, {
     status,
   });
 };
 
 export const deleteMembership = (schoolId: string, teacherId: string) => {
-  return client.delete<OkResponse>(`/school/${schoolId}/${teacherId}`);
+  return client.delete<OkResponse>(`/school/${schoolId}/membership/${teacherId}`);
 };
