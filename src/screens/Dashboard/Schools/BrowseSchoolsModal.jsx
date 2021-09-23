@@ -9,9 +9,10 @@ const BrowseSchoolsModal = ({ visible, schools, viewSchool, close }) => {
 
   const filterFunction = (school) => !search || school.name.toLowerCase().includes(search.toLowerCase());
 
+  if (!visible) return null;
   return (
     <Modal
-      visible={visible}
+      visible={true}
       title={t('schools.browse.title')}
       onCancel={() => close()}
       onOk={() => close()}

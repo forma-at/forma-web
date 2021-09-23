@@ -203,9 +203,11 @@
   },
   "schools": {
     "title": "Schools",
-    "headerActive": "Active ({{length}})",
-    "headerPending": "Pending requests ({{length}})",
-    "headerRejected": "Rejected requests ({{length}})",
+    "header": {
+      "active": "Active ({{length}})",
+      "pending": "Pending requests ({{length}})",
+      "rejected": "Rejected requests ({{length}})"
+    },
     "empty": "You have not joined any schools yet.",
     "details": "Details",
     "apply": {

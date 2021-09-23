@@ -21,6 +21,7 @@ $danger: #ff4d4f;
     display: inline;
     font-size: 16px;
     font-weight: 500;
+    user-select: none;
   }
 }
 
@@ -31,6 +32,10 @@ $danger: #ff4d4f;
 .schoolList {
   margin: 0 25px;
   border-top: 1px solid $border;
+}
+
+.schoolListSection div {
+  cursor: default !important;
 }
 
 .schoolItem {

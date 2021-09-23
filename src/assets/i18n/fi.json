@@ -203,9 +203,11 @@
   },
   "schools": {
     "title": "Koulut",
-    "headerActive": "TODO",
-    "headerPending": "TODO",
-    "headerRejected": "TODO",
+    "header": {
+      "active": "TODO",
+      "pending": "TODO",
+      "rejected": "TODO"
+    },
     "empty": "TODO",
     "details": "TODO",
     "apply": {
